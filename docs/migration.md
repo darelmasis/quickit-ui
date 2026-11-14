@@ -4,7 +4,7 @@ Esta guía se basa en los cambios registrados en [CHANGELOG.md](../CHANGELOG.md)
 
 ## De 1.2.0 a 1.8.1
 
-El changelog no registra cambios incompatibles posteriores a `1.2.0`; las versiones siguientes documentan incorporaciones y correcciones. Actualiza el paquete y adopta las nuevas opciones solo si las necesitas:
+El changelog no marca cambios incompatibles posteriores a `1.2.0`. Sí incluye cambios de comportamiento y correcciones; revisa las entradas de cada versión si dependes de esos comportamientos. Actualiza el paquete y adopta las nuevas opciones solo si las necesitas:
 
 ```bash
 npm install quickit-ui@1.8.1
@@ -49,7 +49,7 @@ Para controlar la flecha en un overlay:
 </Dropdown>
 ```
 
-## Cambios incompatibles registrados antes de 1.2.0
+## Cambios incompatibles registrados hasta 1.2.0
 
 ### 1.1.0: valores predeterminados
 
@@ -59,9 +59,11 @@ El valor predeterminado de `variant` pasó a `"soft"` y el de `color` a `"neutra
 <Button variant="solid" color="primary">Guardar</Button>
 ```
 
-### 1.2.0: escalas de color
+### 1.2.0: cambios de API y escalas de color
 
 `primary` pasó de `sky` a `blue`, `success` de `emerald` a `green` y `danger` de `rose` a `red`; se añadió `secondary`, asignado a `purple`. Si sobrescribes clases o tokens de Tailwind directamente, actualiza los tonos que utilice tu aplicación.
+
+`CommandPalette` dejó de formar parte de la API pública a partir de `1.2.0`. Elimina sus importaciones y usos al migrar; no hay un reemplazo directo documentado. La versión `1.0.16` todavía la incluía.
 
 La personalización se realiza con los tokens nativos de Tailwind CSS 4:
 
@@ -72,9 +74,7 @@ La personalización se realiza con los tokens nativos de Tailwind CSS 4:
 }
 ```
 
-## APIs no incluidas en el changelog
-
-La API actual no exporta `CommandPalette`. El changelog consultado no registra la versión en que dejó de estar disponible, por lo que esta guía no atribuye su retirada a `1.2.0` ni a otra versión. Comprueba los exports de la versión que uses antes de migrar código que dependa de ese nombre.
+## Versiones sin historial suficiente
 
 Para migraciones anteriores a `1.0.16` o versiones que no aparecen en `CHANGELOG.md`, no hay aquí suficiente historial para afirmar cambios específicos.
 
