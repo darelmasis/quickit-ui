@@ -155,6 +155,7 @@ const PROP_TYPES = {
   showValueTooltip: { label: "Tooltip valor", type: "boolean" },
   dismissible: { label: "Descartable", type: "boolean" },
   hourCycle: { label: "Formato hora", options: ["12h", "24h"] },
+  "aria-label": { label: "Etiqueta accesible", type: "text" },
   stickyHeader: { label: "Cabecera fija", type: "boolean" },
   closeOnScroll: { label: "Cerrar al scroll", type: "boolean" },
   showCloseButton: { label: "Botón cerrar", type: "boolean" },
@@ -198,6 +199,7 @@ const DEFAULTS = {
   type: "single",
   hourCycle: "12h",
   orientation: "horizontal",
+  "aria-label": "Valor del rango",
   appearance: "text",
   underline: "hover",
   presence: "off",
@@ -375,8 +377,22 @@ const COMPONENT_CONFIG = {
     preview: (p) => <Switch {...p} label="Interruptor" />,
   },
   range: {
-    props: ["color", "disabled", "orientation", "showValueTooltip"],
-    preview: (p) => <Range {...p} />,
+    props: [
+      "color",
+      "disabled",
+      "orientation",
+      "showValueTooltip",
+      "aria-label",
+    ],
+    preview: (p) => (
+      <Range
+        {...p}
+        aria-label={
+          p["aria-label"] ??
+          (p["aria-labelledby"] ? undefined : "Valor del rango")
+        }
+      />
+    ),
   },
   avatar: {
     props: ["size", "shape", "presence"],
@@ -863,7 +879,14 @@ function PropControls({ config, currentProps, onChange, onReset, globalRadius, o
                             className="flex flex-col gap-1 text-xs text-neutral-500"
                           >
                             {schema.label || propName}
-                            {schema.type === "number" ? (
+                            {schema.type === "text" ? (
+                              <input
+                                type="text"
+                                value={value}
+                                onChange={(e) => onChange(propName, e.target.value)}
+                                className="min-w-[10rem] rounded-md border border-neutral-300 bg-white px-2 py-1.5 text-sm text-neutral-900 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100"
+                              />
+                            ) : schema.type === "number" ? (
                               <input
                                 type="number"
                                 min={schema.min}

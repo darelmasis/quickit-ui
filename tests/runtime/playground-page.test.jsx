@@ -44,4 +44,25 @@ describe("PlaygroundPage", () => {
       screen.getByRole("heading", { name: "Documentación de props", level: 2 }),
     ).toBeTruthy();
   });
+
+  it("names the Range preview and prioritizes a custom accessible label", async () => {
+    const user = userEvent.setup();
+    window.history.replaceState(null, "", "/playground#range");
+
+    renderWithProvider(<PlaygroundPage />);
+
+    const slider = screen.getByRole("slider", { name: "Valor del rango" });
+    expect(slider).toBeTruthy();
+
+    const labelInput = screen.getByRole("textbox", {
+      name: "Etiqueta accesible",
+    });
+    await user.clear(labelInput);
+    await user.type(labelInput, "Nivel de zoom");
+
+    expect(
+      screen.getByRole("slider", { name: "Nivel de zoom" }),
+    ).toBeTruthy();
+    expect(screen.queryByRole("slider", { name: "Valor del rango" })).toBeNull();
+  });
 });
