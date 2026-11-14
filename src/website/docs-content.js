@@ -87,7 +87,7 @@ function Card({ active }) {
       className={cn(
         "border p-4 transition-colors",
         getControlRadius("lg"),
-        active ? "border-primary-500 bg-primary-50" : "border-neutral-200",
+        active ? "border-blue-500 bg-blue-50" : "border-neutral-200",
       )}
     >
       Radio de avatar: {getAvatarRadius("rounded", "md")}
@@ -152,8 +152,10 @@ export const THEME_COLOR_MAP_SNIPPET = `| Color semántico | Color Tailwind |
 | light           | neutral       |
 | dark            | neutral       |`;
 
-export const THEME_CUSTOMIZE_SNIPPET = `@import "tailwindcss";
-@import "quickit-ui/styles.css";
+export const THEME_CUSTOMIZE_SNIPPET = `@import "quickit-ui/styles.css";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-blue-600: oklch(0.5 0.22 260);
@@ -161,73 +163,51 @@ export const THEME_CUSTOMIZE_SNIPPET = `@import "tailwindcss";
   --color-green-500: oklch(0.62 0.2 150);
 }`;
 
-export const THEME_CLASSES_PATTERN_SNIPPET = `// src/lib/theme/theme-classes/mi-componente.js
+export const THEME_CLASSES_PATTERN_SNIPPET = `// src/lib/theme/theme-classes/mi-componente.ts
 export const MI_COMPONENTE_THEME_CLASSES = {
   light: {
-    primary:   "bg-blue-600 text-white hover:bg-blue-700",
-    secondary: "bg-purple-600 text-white hover:bg-purple-700",
-    success:   "bg-green-600 text-white hover:bg-green-700",
-    danger:    "bg-red-600 text-white hover:bg-red-700",
-    neutral:   "bg-neutral-900 text-white hover:bg-neutral-800",
+    solid: {
+      primary: "bg-blue-600 text-white hover:bg-blue-700",
+    },
   },
   dark: {
-    primary:   "bg-blue-500 text-white hover:bg-blue-600",
-    secondary: "bg-purple-500 text-white hover:bg-purple-600",
-    success:   "bg-green-500 text-white hover:bg-green-600",
-    danger:    "bg-red-500 text-white hover:bg-red-600",
-    neutral:   "bg-neutral-100 text-neutral-900 hover:bg-white",
+    solid: {
+      primary: "bg-blue-300 text-neutral-950 hover:bg-blue-200",
+    },
   },
-};`;
+} as const;`;
 
-export const THEME_CLASSES_USAGE_SNIPPET = `import { useTheme } from "quickit-ui";
-import { MI_COMPONENTE_THEME_CLASSES } from "quickit-ui/theme-classes";
+export const THEME_CLASSES_USAGE_SNIPPET = `import {
+  ACTION_CONTROL_THEME_CLASSES,
+  useQuickitTheme,
+} from "quickit-ui";
 
-function MiComponente({ color = "primary" }) {
-  const { theme } = useTheme();
-  const classes = MI_COMPONENTE_THEME_CLASSES[theme][color];
-  return <button className={classes}>{color}</button>;
+function ThemedButton({ color = "primary", children }) {
+  const theme = useQuickitTheme();
+  const classes = ACTION_CONTROL_THEME_CLASSES[theme].solid[color];
+
+  return <button className={classes}>{children}</button>;
 }`;
 
 export const THEME_CLASSES_INDEX_SNIPPET = `src/lib/theme/theme-classes/
-├── index.js              # Barrel — re-exporta todos los módulos
-├── action-control.js
-├── action-control-active.js
-├── accordion.js
-├── alert.js
-├── avatar.js
-├── badge.js
-├── breadcrumb.js
-├── card.js
-├── checkbox.js
-├── data-table.js
-├── date-picker.js
-├── drawer.js
-├── empty-state.js
-├── form-control.js
-├── form-field.js
-├── form-field-autofill.js
-├── input-affix.js
-├── input-group.js
-├── label.js
-├── link-text.js
-├── modal.js
-├── popover.js
-├── progress.js
-├── radio.js
-├── range.js
-├── select.js
-├── skeleton.js
-├── switch.js
-├── tabs.js
-└── toaster.js`;
+├── index.ts
+├── action-control.ts
+├── action-control-active.ts
+├── date-picker.ts
+├── form-field.ts
+├── stepper.ts
+└── ...`;
 
 export const THEME_FOUC_VITE_SNIPPET = `<script>
   (function() {
     try {
       var key = 'quickit-ui-theme'; // Tu storageKey
-      var theme = localStorage.getItem(key);
-      var supportDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      if (theme === 'dark' || (!theme && supportDark)) {
+      var preference = localStorage.getItem(key);
+      var supportDark = typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (preference === 'dark' ||
+          (preference === 'system' && supportDark) ||
+          (!preference && supportDark)) {
         document.documentElement.classList.add('dark');
       }
     } catch (e) {}
@@ -242,9 +222,12 @@ export default function RootLayout({ children }) {
         <script dangerouslySetInnerHTML={{
           __html: \`(function() {
             try {
-              var theme = localStorage.getItem('quickit-ui-theme');
-              var supportDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-              if (theme === 'dark' || (!theme && supportDark)) {
+              var preference = localStorage.getItem('quickit-ui-theme');
+              var supportDark = typeof window.matchMedia === 'function' &&
+                window.matchMedia('(prefers-color-scheme: dark)').matches;
+              if (preference === 'dark' ||
+                  (preference === 'system' && supportDark) ||
+                  (!preference && supportDark)) {
                 document.documentElement.classList.add('dark');
               }
             } catch (e) {}
@@ -313,88 +296,87 @@ function ScrollbarInfo() {
 }`;
 
 export const QUICKIT_V1_RELEASE = {
-  version: "1.2.0",
-  date: "12 de julio de 2026",
+  version: "1.8.1",
+  date: "2 de agosto de 2026",
   summary:
-    "Quickit UI 1.2.0 reestructura el sistema de colores semánticos: primary→blue, secondary→purple, success→green, danger→red. Todas las clases de color se centralizan en theme-classes y el modo oscuro se maneja con objetos light/dark sin selectores CSS.",
+    "Quickit UI 1.8.1 añade arrowPosition para la flecha de Dropdown, Popover y Tooltip, y corrige su representación en las capas flotantes.",
   highlights: [
-    "Nuevo color semántico `secondary` mapeado a purple.",
-    "Mapa de colores reorganizado: primary→blue, success→green, danger→red, warning→amber, info→cyan.",
-    "31 archivos theme-classes centralizan todas las clases de color; ningún componente JSX contiene literales de color.",
+    "`Dropdown`, `Popover` y `Tooltip` aceptan `arrowPosition` (`left`, `center` o `right`).",
+    "La flecha de `TimePicker` queda desactivada para evitar desalineación con el campo.",
+    "El radio global del Playground también se aplica a componentes flotantes renderizados en portal.",
   ],
   notableChanges: [
-    "Modo oscuro vía objetos light/dark explícitos en cada theme-classes file, sin depender de la clase `.dark` de Tailwind.",
-    "Personalización vía `@theme` sobrescribiendo colores nativos de Tailwind (ej. `--color-blue-600`) sin variables intermedias.",
-    "5 nuevos theme-classes: input-group, input-affix, date-picker, avatar, toaster.",
+    "La flecha de los overlays se resuelve desde la paleta del tema y ya no depende de `getComputedStyle` en runtime.",
+    "`TimePicker` no muestra flecha.",
+    "El Playground propaga `--qk-radius` al elemento raíz para alcanzar overlays en portal.",
   ],
 };
 
 export const QUICKIT_V1_MIGRATION = {
-  fromVersion: "1.0.17",
-  toVersion: "1.2.0",
+  fromVersion: "1.2.0",
+  toVersion: "1.8.1",
   summary:
-    "La migración desde 1.0.17 a 1.2.0 cubre dos releases. Los cambios principales son los nuevos defaults globales (variant=\"soft\", color=\"neutral\") y la reorganización del mapa de colores semánticos.",
+    "El changelog registra incorporaciones y correcciones desde 1.2.0 hasta 1.8.1, sin declarar cambios incompatibles en ese intervalo. Revisa las opciones nuevas solo si las necesitas.",
   steps: [
     {
       title: "Actualiza el paquete",
       description:
-        "Sube directamente a `quickit-ui@1.2.0` y vuelve a instalar dependencias.",
-      beforeCode: "npm install quickit-ui@1.0.17",
-      afterCode: "npm install quickit-ui@1.2.0",
+        "Actualiza a la versión actual documentada.",
+      beforeCode: "npm install quickit-ui@1.2.0",
+      afterCode: "npm install quickit-ui@1.8.1",
       language: "bash",
     },
     {
-      title: "Defaults globales: variant=\"soft\", color=\"neutral\"",
+      title: "1.3.0 — Variante ghost para Badge y Alert",
       description:
-        "Todos los componentes ahora usan `variant=\"soft\"` y `color=\"neutral\"` por defecto. Si tu código dependía del comportamiento anterior, agrega props explícitas para mantener la apariencia anterior.",
-      beforeCode: `<Button>Guardar</Button>
-<Alert title="Info" />
-<Progress value={60} />`,
-      afterCode: `<Button variant="solid" color="primary">Guardar</Button>
-<Alert color="info" title="Info" />
-<Progress color="primary" value={60} />`,
+        "La variante `ghost` se añadió a `Badge` y `Alert`; es una opción nueva y no requiere cambiar usos existentes.",
+      beforeCode: `<Badge color="success">Activo</Badge>`,
+      afterCode: `<Badge color="success" variant="ghost">Activo</Badge>`,
       language: "jsx",
     },
     {
-      title: "Nueva variante soft",
+      title: "1.5.0 — Idioma en los providers",
       description:
-        "La variante `soft` ya está disponible en todos los action controls (Button, ButtonGroup, Link button). Combina borde + fondo sutil del color en reposo y se vuelve sólido en hover.",
-      beforeCode: `<Button variant="outline">Acción</Button>`,
-      afterCode: `<Button variant="soft">Acción</Button>`,
+        "Los providers aceptan `lang=\"es\"` o `lang=\"en\"` para los textos internos.",
+      beforeCode: `<QuickitThemeProvider defaultTheme="system">
+  <App />
+</QuickitThemeProvider>`,
+      afterCode: `<QuickitThemeProvider defaultTheme="system" lang="en">
+  <App />
+</QuickitThemeProvider>`,
       language: "jsx",
     },
     {
-      title: "Colores semánticos reorganizados",
+      title: "1.6.0 — Altura máxima de Select",
       description:
-        "v1.2.0 actualiza el mapa de colores semánticos. Los tonos `sky`, `emerald` y `rose` fueron reemplazados por `blue`, `green` y `red` respectivamente. Además se agrega `secondary` (purple). Si tu código usaba strings de color Tailwind directamente (ej. `border-sky-200`), debes actualizarlos.",
-      beforeCode: `<Badge color="primary">Etiqueta</Badge>
-{/* Antes: primary usaba sky */}
-<span className="border-sky-200 bg-sky-50">Personalizado</span>`,
-      afterCode: `<Badge color="primary">Etiqueta</Badge>
-{/* Ahora: primary usa blue. secondary está disponible */}
-<Badge color="secondary">Nuevo</Badge>
-<span className="border-blue-200 bg-blue-50">Personalizado</span>`,
+        "`Select` acepta `maxHeight` para ajustar el alto máximo de su menú.",
+      beforeCode: `<Select aria-label="Plan">
+  <option value="basic">Básico</option>
+</Select>`,
+      afterCode: `<Select aria-label="Plan" maxHeight="20rem">
+  <option value="basic">Básico</option>
+</Select>`,
       language: "jsx",
     },
     {
-      title: "Personalización vía @theme",
+      title: "1.8.1 — Posición de la flecha",
       description:
-        "Ya no existen variables CSS intermedias `--color-primary-*`. Para cambiar colores, sobrescribe directamente los colores nativos de Tailwind en `@theme`: `--color-blue-600` para primary, `--color-purple-500` para secondary, etc.",
-      beforeCode: `@theme {
-  --color-primary-500: oklch(0.64 0.18 202);
-}`,
-      afterCode: `@theme {
-  --color-blue-600: oklch(0.5 0.22 260);
-}`,
-      language: "css",
+        "`Dropdown`, `Popover` y `Tooltip` aceptan `arrowPosition` con los valores `left`, `center` y `right`.",
+      beforeCode: `<Dropdown showArrow>
+  <Dropdown.Trigger>Opciones</Dropdown.Trigger>
+  <Dropdown.Content><Dropdown.Item>Editar</Dropdown.Item></Dropdown.Content>
+</Dropdown>`,
+      afterCode: `<Dropdown showArrow arrowPosition="left">
+  <Dropdown.Trigger>Opciones</Dropdown.Trigger>
+  <Dropdown.Content><Dropdown.Item>Editar</Dropdown.Item></Dropdown.Content>
+</Dropdown>`,
+      language: "jsx",
     },
   ],
   checks: [
-    "Revisa componentes sin props explícitas de variant/color — ahora se renderizan con soft/neutral.",
-    "Si usabas Button solid primary como default, agrega variant=\"solid\" color=\"primary\" explícito.",
-    "Si tenías clases CSS con sky, emerald o rose, migra a blue, green, red.",
-    "Si sobrescribías --color-primary-* en @theme, ahora sobrescribe --color-blue-* (o el color Tailwind correspondiente).",
-    "Reemplaza referencias directas a --color-primary-* por --color-blue-* en tu CSS personalizado.",
+    "Los cambios de esta guía se limitan a versiones listadas en CHANGELOG.md.",
+    "La variante ghost, lang, Select.maxHeight y arrowPosition son opciones aditivas.",
+    "Los cambios de defaults y colores de 1.1.0/1.2.0 se describen por separado en la guía interna de migración.",
   ],
 };
 
@@ -547,7 +529,7 @@ function CustomControl() {
   return (
     <div 
       tabIndex={0}
-      className={focusRingEnabled ? "focus:ring-2 focus:ring-primary-500 outline-none" : "outline-none"}
+      className={focusRingEnabled ? "focus-visible:ring-2 focus-visible:ring-blue-500 outline-none" : "outline-none"}
     >
       Control personalizado con foco Quickit
     </div>
@@ -617,7 +599,7 @@ function PressFeedback() {
 export const WEBSITE_DOC_OVERVIEW_SECTIONS = [
   { id: "introduccion", label: "Introducción", group: "Primeros pasos" },
   { id: "instalacion", label: "Instalación", group: "Primeros pasos" },
-  { id: "migracion", label: "Migración 1.0.17 → 1.2.0", group: "Primeros pasos" },
+  { id: "migracion", label: "Migración 1.2.0 → 1.8.1", group: "Primeros pasos" },
   { id: "changelog", label: "Changelog", group: "Primeros pasos" },
   { id: "tema", label: "Tema", group: "Personalización" },
   { id: "comportamiento", label: "Comportamiento", group: "Personalización" },
@@ -713,7 +695,7 @@ export const WEBSITE_HOOKS = [
       { name: "value", type: "string | string[]", description: "Valor(es) de la pestaña activa." },
       { name: "size", type: "string", description: "Tamaño (xs, sm, md, lg)." },
       { name: "orientation", type: "\"horizontal\" | \"vertical\"", description: "Eje de disposición." },
-      { name: "setValue", type: "(val: any) => void", description: "Cambia la pestaña activa." },
+      { name: "setValue", type: "(value: string) => void", description: "Cambia la pestaña activa." },
     ],
   },
   {

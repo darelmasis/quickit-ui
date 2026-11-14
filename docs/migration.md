@@ -1,137 +1,88 @@
-# Migración
+# Guía de migración
 
-## 1.2.0 - 13 de julio de 2026
+Esta guía se basa en los cambios registrados en [CHANGELOG.md](../CHANGELOG.md). La versión actual del paquete es `1.8.1`. No se atribuye una fecha de migración a cambios que el changelog no identifica.
 
-Esta guía cubre la migración principal desde `0.2.4` hasta `1.2.0`. El salto sigue siendo directo en la mayoría de proyectos, pero conviene alinear tu código con las APIs y patrones que ahora quedan documentados como camino oficial.
+## De 1.2.0 a 1.8.1
 
-### Cambios a revisar
-
-- `Instalación y versión del paquete`
-  Sube directamente a `quickit-ui@1.2.0`.
-  Esta versión reúne la API estable de `1.0.0`, los ajustes posteriores de accesibilidad/docs, el empaquetado final del entry de estilos, una pasada compatible de hardening sobre tokens/forms/componentes complejos y la guía actualizada de orden de imports con Tailwind CSS 4.
-
-- `Breadcrumb`, `Tabs` y APIs compuestas
-  La documentación prioriza el uso de subcomponentes compuestos y casos comunes simplificados.
-  Si vienes de ejemplos viejos o wrappers propios, revisa `Breadcrumb.Item`, `Tabs.List`, `Tabs.Trigger`, `Tabs.Content`, `FormControl.Description` y `FormControl.Message`.
-
-- `CommandPalette`
-  Eliminado del paquete. Si dependías de este componente, implementa tu propia paleta de búsqueda o usa un input tipo search en el header de tu app.
-
-- `AvatarPresence`
-  Ahora es decorativo por defecto.
-  Si necesitas que lectores de pantalla anuncien el estado, pasa `label`.
-
-- `EmptyState`
-  `EmptyState.Actions` ahora usa un layout mobile-first: ocupa todo el ancho y apila acciones en pantallas pequeñas.
-  Además puedes usar `EmptyState.Icon` para componer un icono superior de forma explícita.
-
-- `FormControl`, formularios y selección
-  La documentación y el contrato se alinean en torno a `controlId`.
-  Si estabas usando `id` como base semántica del control hijo, revisa tus wrappers personalizados.
-
-- `Select`, `DatePicker`, `TimePicker`, `Range`
-  La documentación y los ejemplos ahora reflejan mejor los contratos de serialización, accesibilidad y callbacks.
-  Si tienes integraciones de formularios HTML o adapters de eventos, revisa los ejemplos actualizados.
-
-- `Tokens de color`
-  `QuickitSemanticColor` incluye acentos (`primary`, `secondary`), estados (`success`, `danger`, `warning`, `info`) y neutros (`neutral`, `light`, `dark`).
-  Puedes usar `QUICKIT_STATUS_COLORS`, `QUICKIT_ACCENT_COLORS` y `QUICKIT_NEUTRAL_COLORS` para galerías o wrappers más precisos.
-
-- `Range`
-  En modo doble, si pasas `name`, Quickit ahora serializa dos hidden inputs: `name` para el valor inicial y `endName` para el valor final.
-  Si dependías de que `Range range` no enviara valores en formularios HTML, omite `name` o controla la serialización manualmente.
-
-- `Switch`
-  `onCheckedChange` recibe un segundo argumento `event` compatible con el evento sintético de `onChange`.
-  El primer argumento `checked` no cambia, así que los handlers existentes siguen funcionando.
-
-### Pasos sugeridos
-
-1. Actualiza el paquete:
+El changelog no registra cambios incompatibles posteriores a `1.2.0`; las versiones siguientes documentan incorporaciones y correcciones. Actualiza el paquete y adopta las nuevas opciones solo si las necesitas:
 
 ```bash
-npm install quickit-ui@1.2.0
+npm install quickit-ui@1.8.1
 ```
 
-2. Revisa el uso de APIs compuestas y simplificadas:
+| Versión | Cambio documentado |
+| --- | --- |
+| `1.3.0` | Se añade la variante `ghost` a `Badge` y `Alert`. |
+| `1.5.0` | Los providers aceptan `lang`; se exporta `EmptyStateIcon`. |
+| `1.6.0` | `Select` añade `maxHeight`; el contenido de `Dropdown` se limita y permite scroll. |
+| `1.7.0` y `1.7.1` | Correcciones de visualización de la flecha en `Dropdown` y `Popover`. |
+| `1.8.1` | `Dropdown`, `Popover` y `Tooltip` añaden `arrowPosition`. La flecha de `TimePicker` queda desactivada. |
+
+Ejemplos de las props añadidas:
 
 ```jsx
-// Antes
-<Breadcrumb>
-  <Breadcrumb.List>
-    <Breadcrumb.Item>
-      <Breadcrumb.Link href="/">Home</Breadcrumb.Link>
-    </Breadcrumb.Item>
-    <Breadcrumb.Separator />
-    <Breadcrumb.Item>
-      <Breadcrumb.Current>Productos</Breadcrumb.Current>
-    </Breadcrumb.Item>
-  </Breadcrumb.List>
-</Breadcrumb>
+import { Alert, Badge, QuickitThemeProvider, Select } from "quickit-ui";
 
-// Ahora
-<Breadcrumb>
-  <Breadcrumb.List>
-    <Breadcrumb.Item href="/">Home</Breadcrumb.Item>
-    <Breadcrumb.Item current>Productos</Breadcrumb.Item>
-  </Breadcrumb.List>
-</Breadcrumb>
+function Example() {
+  return (
+    <QuickitThemeProvider defaultTheme="system" lang="es">
+      <>
+        <Badge variant="ghost">Activo</Badge>
+        <Alert variant="ghost" title="Aviso" />
+        <Select maxHeight="20rem">
+          <option value="one">Uno</option>
+        </Select>
+      </>
+    </QuickitThemeProvider>
+  );
+}
 ```
 
-3. Alinea `FormControl` con sus subcomponentes documentados:
+Para controlar la flecha en un overlay:
 
 ```jsx
-// Antes
-<FormControl invalid required>
-  <Label htmlFor="email">Correo</Label>
-  <Input id="email" type="email" />
-  <FormDescription>Usa tu correo principal.</FormDescription>
-  <FormMessage>El correo es obligatorio.</FormMessage>
-</FormControl>
-
-// Ahora
-<FormControl invalid required>
-  <Label htmlFor="email">Correo</Label>
-  <Input id="email" type="email" />
-  <FormControl.Description>
-    Usa tu correo principal.
-  </FormControl.Description>
-  <FormControl.Message>
-    El correo es obligatorio.
-  </FormControl.Message>
-</FormControl>
+<Dropdown showArrow arrowPosition="left">
+  <Dropdown.Trigger>Opciones</Dropdown.Trigger>
+  <Dropdown.Content>
+    <Dropdown.Item>Editar</Dropdown.Item>
+  </Dropdown.Content>
+</Dropdown>
 ```
 
-4. Si usas `EmptyState`, revisa el layout mobile-first y el icono superior:
+## Cambios incompatibles registrados antes de 1.2.0
+
+### 1.1.0: valores predeterminados
+
+El valor predeterminado de `variant` pasó a `"soft"` y el de `color` a `"neutral"`. Si necesitas conservar el aspecto anterior, especifica las props:
 
 ```jsx
-<EmptyState>
-  <EmptyState.Icon>
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5">
-      <path
-        d="M5 8h14M8 5h8M7 11h10v8H7z"
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth="2"
-      />
-    </svg>
-  </EmptyState.Icon>
-  <EmptyState.Title>Sin resultados</EmptyState.Title>
-  <EmptyState.Description>
-    No hay elementos por mostrar.
-  </EmptyState.Description>
-  <EmptyState.Actions>
-    <Button>Recargar</Button>
-  </EmptyState.Actions>
-</EmptyState>
+<Button variant="solid" color="primary">Guardar</Button>
 ```
 
-### Checklist recomendada
+### 1.2.0: escalas de color
+
+`primary` pasó de `sky` a `blue`, `success` de `emerald` a `green` y `danger` de `rose` a `red`; se añadió `secondary`, asignado a `purple`. Si sobrescribes clases o tokens de Tailwind directamente, actualiza los tonos que utilice tu aplicación.
+
+La personalización se realiza con los tokens nativos de Tailwind CSS 4:
+
+```css
+@theme {
+  --color-blue-600: oklch(0.5 0.2 240);
+  --color-purple-500: oklch(0.6 0.25 280);
+}
+```
+
+## APIs no incluidas en el changelog
+
+La API actual no exporta `CommandPalette`. El changelog consultado no registra la versión en que dejó de estar disponible, por lo que esta guía no atribuye su retirada a `1.2.0` ni a otra versión. Comprueba los exports de la versión que uses antes de migrar código que dependa de ese nombre.
+
+Para migraciones anteriores a `1.0.16` o versiones que no aparecen en `CHANGELOG.md`, no hay aquí suficiente historial para afirmar cambios específicos.
+
+## Validación sugerida
 
 ```bash
-npm run test
+npm run lint
+npm test
 npm run test:types
 npm run build
 npm run build:docs

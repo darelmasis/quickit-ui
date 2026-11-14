@@ -1,116 +1,67 @@
-# Architecture
+# Arquitectura
 
-## Separacion de responsabilidades
+## Separación de responsabilidades
 
-- `src/lib`: codigo de la libreria que eventualmente se publica
-- `src/docs`: app local de desarrollo y documentacion
-- `src/styles`: tokens y estilos base compartidos
+- `src/lib`: código fuente de la librería publicado desde el entry `src/lib/index.ts`.
+- `src/website`: aplicación del sitio, documentación, navegación, demos y ejemplos.
+- `src/lib/styles.css`: hoja de estilos fuente que Vite compila para el paquete.
+- `tests`: pruebas runtime y una fixture de consumidor para las declaraciones TypeScript.
 
-## Principios
+## Entradas públicas y empaquetado
 
-- cada componente debe tener una API pequena y consistente
-- accesibilidad y estados interactivos forman parte de la implementacion inicial
-- Floating UI sera la base para overlays y posicionamiento
-- la documentacion debe crecer junto con cada componente, no al final
-- el contrato publico de estilos es `import "quickit-ui/styles.css"`; el consumidor no debe compilar el CSS fuente de la libreria
-- `primary` y `secondary` son acentos reemplazables via `@theme`
-- la taxonomia de colores distingue acentos (`primary`, `secondary`), estados (`success`, `danger`, `warning`, `info`) y neutros (`neutral`, `light`, `dark`)
+`src/lib/index.ts` reexporta los módulos de `components`, `hooks`, `tokens`, `theme`, `utils` e `i18n`. Los componentes se agregan al barrel `src/lib/components/index.ts`; los módulos de los otros grupos se publican desde sus respectivos `index.ts`.
 
-## Estructura por componente
+Vite produce los archivos del paquete en `dist/`. El tipo público se mantiene manualmente en `src/lib/quickit-ui.d.ts` y `scripts/copy-types.mjs` lo copia al directorio de distribución. `package.json` define los entrypoints y el subpath `quickit-ui/styles.css`.
 
-La estructura minima sugerida es:
+Las páginas de documentación del sitio se encuentran bajo `src/website/sections`, los ejemplos bajo `src/website/examples` y el contenido de guías compartidas en `src/website/docs-content.js`.
 
-```text
-components/
-\- button/
-   |- Button.jsx
-   \- index.js
-```
+## Componentes
 
-Si un componente crece, puede sumar archivos para variantes, helpers, tests o historias sin contaminar el resto del arbol.
+Los componentes viven bajo `src/lib/components/<componente>/`. Sus exports públicos se centralizan en `src/lib/components/index.ts`; no se requiere un `index.js` por componente. Las implementaciones actuales combinan TypeScript y TSX, por lo que las extensiones y firmas deben seguir el módulo concreto en vez de una plantilla `.jsx` genérica.
 
-## Sistema de temas (theme-classes)
+Las APIs compuestas se exponen mediante propiedades estáticas cuando el componente las ofrece, por ejemplo `Tabs.List` y `FormControl.Description`. Los subcomponentes que también tengan export nombrado se deben verificar en el barrel antes de usarlos como tales.
 
-### Mapa de colores semánticos
+## Tokens y temas
 
-Cada color semántico se mapea a un color nativo de Tailwind v4 para que los consumidores puedan sobrescribirlos via `@theme` sin depender de variables CSS intermedias:
+`src/lib/tokens/index.ts` define las colecciones y tipos de tokens. `src/lib/theme/index.ts` reúne providers, hooks de políticas visuales, el controlador de tema, utilidades de radio y mapas de clases en `src/lib/theme/theme-classes/`.
 
-| Semántico  | Color Tailwind |
-|------------|---------------|
-| `neutral`  | `neutral`     |
-| `primary`  | `blue`        |
-| `secondary`| `purple`      |
-| `success`  | `green`       |
-| `danger`   | `red`         |
-| `warning`  | `amber`       |
-| `info`     | `cyan`        |
-| `light`    | `neutral`     |
-| `dark`     | `neutral`     |
+La taxonomía de colores usa `QuickitSemanticColor` para los colores de props. `QUICKIT_ACCENT_COLORS` contiene los colores utilizables como acentos —incluye `neutral` y colores de estado— y excluye `light` y `dark`; las colecciones de acentos, estados y neutros se solapan deliberadamente.
 
-### Patrón theme-classes
+Los archivos de `theme-classes` son módulos `.ts`, exportados por `src/lib/theme/theme-classes/index.ts`. La forma de sus mapas varía por componente; por ejemplo, `ACTION_CONTROL_THEME_CLASSES` organiza los valores por modo, variante y color. No todos los mapas tienen la forma `modo → color`.
 
-Todo string de clases de Tailwind que dependa del color semántico o del modo oscuro debe vivir en `src/lib/theme/theme-classes/`. Ningún componente JSX debe contener literales como `blue-600`, `hover:bg-red-500`, etc.
+`useQuickitTheme()` devuelve directamente el modo efectivo (`"light"` o `"dark"`). `QuickitThemeProvider` mantiene la preferencia (`"system"`, `"light"` o `"dark"`), persiste la selección y aplica la clase `.dark` al elemento raíz cuando el modo efectivo es oscuro. `QuickitProvider` configura las políticas visuales sin ofrecer el controlador persistente.
 
-Cada archivo exporta un objeto con dos variantes:
+## Estilos y Tailwind CSS 4
 
-```js
-export const COMPONENT_THEME_CLASSES = {
-  light: { colorName: "clase-para-light ..." },
-  dark:  { colorName: "clase-para-dark ..." },
-};
-```
-
-- **light** — clases para modo claro (ej. `bg-blue-600 text-white`)
-- **dark** — clases para modo oscuro (ej. `bg-blue-500 text-white`)
-
-Los componentes reciben el tema actual via hook o prop y eligen el objeto correspondiente:
-
-```js
-import { useTheme } from "@/lib/contexts/theme";
-import { BUTTON_THEME_CLASSES } from "@/lib/theme/theme-classes/button";
-
-function MyComponent({ color = "primary" }) {
-  const { theme } = useTheme();
-  const classes = BUTTON_THEME_CLASSES[theme][color];
-  return <button className={classes}>...</button>;
-}
-```
-
-### Archivos existentes
-
-Actualmente hay 31 archivos de theme-classes en `src/lib/theme/theme-classes/`:
-
-```
-action-control        checkbox    data-table     form-field        label        progress     skeleton
-action-control-active combobox    drawer         form-field-autofill link-text    radio        switch
-accordion             date-picker empty-state    input-affix        modal        range        tabs
-alert                 breadcrumb  form-control   input-group        popover      select       toaster
-avatar                card        badge
-```
-
-### Modo oscuro
-
-No se usa `@media (prefers-color-scheme: dark)` ni la clase `.dark` de Tailwind para cambiar colores. En su lugar, cada theme-classes file define explícitamente los valores `light` y `dark`. El `ThemeController` persiste la preferencia y los componentes leen el valor actual para seleccionar el set de clases adecuado. Esto permite temas dinámicos sin depender de selectores CSS de modo oscuro.
-
-### Cómo agregar un nuevo componente con soporte de tema
-
-1. Crear `src/lib/theme/theme-classes/mi-componente.js` con las variantes `light` y `dark` para cada color semántico.
-2. Exportarlo desde `src/lib/theme/theme-classes/index.js`.
-3. En el componente, importar las clases y seleccionar `CLASES[theme][color]`.
-4. Agregar el color semántico a `QUICKIT_SEMANTIC_COLORS` en `src/lib/tokens/index.js` si es necesario.
-
-### Personalización por el consumidor
-
-El usuario final cambia colores sobrescribiendo variables `@theme` en su CSS:
+Los consumidores importan la hoja publicada, no la hoja fuente:
 
 ```css
-@import "tailwindcss";
 @import "quickit-ui/styles.css";
+@import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+```
+
+Mantener Quickit antes de Tailwind permite que las utilidades de la aplicación queden después en la cascada. El tema de Quickit mapea los colores semánticos a familias nativas de Tailwind: `primary` a `blue`, `secondary` a `purple`, `success` a `green`, `danger` a `red`, `warning` a `amber`, `info` a `cyan`, y los neutros a `neutral`.
+
+La personalización se hace sobrescribiendo los tokens Tailwind que se usan en las clases, por ejemplo:
+
+```css
 @theme {
   --color-blue-600: oklch(0.5 0.2 240);
   --color-purple-500: oklch(0.6 0.25 280);
 }
 ```
 
-Como `primary` usa `blue`, cambiar `--color-blue-600` actualiza automáticamente todos los componentes con `color="primary"`. No existe una variable `--color-primary` intermedia.
+Cada variable modifica ese tono concreto. Si se busca sustituir una escala completa, hay que definir también los demás tonos de esa familia que utilizan las clases de los componentes.
+
+## Desarrollo
+
+```bash
+npm run dev
+npm run lint
+npm test
+npm run test:types
+npm run build
+npm run build:docs
+```

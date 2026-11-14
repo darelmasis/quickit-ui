@@ -41,6 +41,8 @@ Los colores `primary` (blue) y `secondary` (purple) se mapean directamente a col
 }
 ```
 
+Cada variable `--color-<familia>-<tono>` modifica solo ese tono. Para personalizar la escala completa, redefine también los demás tonos que usan las clases de los componentes.
+
 ### Taxonomía de colores
 
 La API de Quickit para props `color` usa `QuickitSemanticColor`:

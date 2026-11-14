@@ -350,7 +350,7 @@ export function CardButton({ active }) {
       className={cn(
         "border p-4 transition-colors",
         getControlRadius("lg"),
-        active ? "border-primary-500 bg-primary-50" : "border-neutral-200",
+        active ? "border-blue-500 bg-blue-50" : "border-neutral-200",
       )}
     >
       Accion
@@ -1299,7 +1299,7 @@ Reglas de integracion:
 | Pasa labels accesibles en icon buttons | Evita controles sin nombre. |
 | Usa `FormControl` para forms complejos | Centraliza ids, mensajes y estados. |
 | Monta un solo `Toaster` | Evita duplicar stacks globales. |
-| `CommandPalette` eliminado | Usa un input de búsqueda personalizado en su lugar. |
+| `CommandPalette` | No se exporta en la API actual; verifica los exports de la versión antes de migrar código legado. |
 
 ## 18. Accesibilidad
 
@@ -1310,7 +1310,6 @@ Quickit incorpora varias decisiones de accesibilidad:
 | Forms | `FormControl` conecta label, descripcion y mensaje. |
 | Switch | Usa `button role="switch"` y `aria-checked`. |
 | Range dual | Cada thumb tiene label accesible configurable. |
-| CommandPalette | Eliminado del paquete. |
 | DatePicker/TimePicker | Popovers con `role="dialog"` y labels. |
 | Modal/Drawer | Manejo de foco, escape, overlay y acciones. |
 | AvatarPresence | Decorativo por defecto para no anunciar ruido. |
@@ -1466,146 +1465,11 @@ import {
 } from "quickit-ui";
 ```
 
-## 20. Migracion
+## 20. Migración
 
-### De 1.7.1 a 1.8.0
+La guía mantenida para consumidores está en [`docs/migration.md`](docs/migration.md) y el historial de releases en [`CHANGELOG.md`](CHANGELOG.md). Ambos se basan en cambios registrados, sin asignar fechas a migraciones que el changelog no documenta.
 
-| Cambio | Detalle |
-| --- | --- |
-| `arrowPosition` | Nueva prop en `Dropdown`, `Popover` y `Tooltip` (`"left" \| "center" \| "right"`) para controlar la posición horizontal de la flecha. |
-| Flecha | El color y borde de la flecha ahora se derivan en runtime del panel que la contiene (coinciden siempre con el fondo y borde del elemento flotante, en cualquier tema/color). |
-| Playground | El radio global ahora también se aplica a los componentes flotantes (portal). |
-
-Comando:
-
-```bash
-npm install quickit-ui@1.8.0
-```
-
-### De 1.7.0 a 1.7.1
-
-| Cambio | Detalle |
-| --- | --- |
-| `Dropdown`/`Popover` | Corregida la flecha (`FloatingArrow`) duplicada: los estilos CSS se aplicaban a los dos `<path>`. Ahora el relleno va al path principal y el `stroke` solo al path con `clip-path`. |
-
-Comando:
-
-```bash
-npm install quickit-ui@1.7.1
-```
-
-### De 1.6.0 a 1.7.0
-
-| Cambio | Detalle |
-| --- | --- |
-| `Dropdown` | Corregida la flecha (`FloatingArrow`) que era recortada por el `overflow-y-auto` de la superficie flotante. El scroll ahora vive en un contenedor interno, por lo que la flecha se muestra correctamente. |
-
-Comando:
-
-```bash
-npm install quickit-ui@1.7.0
-```
-
-### De 1.5.0 a 1.6.0
-
-| Cambio | Detalle |
-| --- | --- |
-| `Select.maxHeight` | Nuevo prop `maxHeight` (string CSS) permite personalizar la altura máxima del dropdown. Por defecto `max-h-72 sm:max-h-96`. |
-| `Dropdown` | Añadido `max-h-72 overflow-y-auto` en la superficie flotante para limitar altura con muchas opciones. |
-
-Comando:
-
-```bash
-npm install quickit-ui@1.6.0
-```
-
-### De 1.4.0 a 1.5.0
-
-| Cambio | Detalle |
-| --- | --- |
-| Dropdown | Añadido `max-h-72 overflow-y-auto` en la superficie flotante para limitar altura y habilitar scroll con muchas opciones. |
-
-Comando:
-
-```bash
-npm install quickit-ui@1.5.0
-```
-
-### De 1.3.0 a 1.4.0
-
-| Cambio | Detalle |
-| --- | --- |
-| i18n | Nuevo sistema de internacionalización. `QuickitProvider` y `QuickitThemeProvider` aceptan `lang="es"` \| `"en"`. Los textos internos se traducen automáticamente. |
-| Tipos públicos | `EmptyStateIcon`, `dismissToast()`, `getCheckboxRadius()`, props faltantes de `Input` y `Textarea` ahora están declarados. |
-| Textarea + InputGroup | `Textarea` dentro de `InputGroup` hereda `color`, `shape` y `size` del contexto. |
-| Website | Los 3 sidebars del sitio ahora comparten diseño unificado. |
-
-Comando:
-
-```bash
-npm install quickit-ui@1.4.0
-```
-
-### De 1.2.0 a 1.3.0
-
-| Cambio | Detalle |
-| --- | --- |
-| `ghost` variant | Nueva variante `ghost` disponible en `Badge` y `Alert`. Muestra solo texto sin fondo ni borde, con fondo sutil en hover. |
-| Textarea font-size | `Textarea` ahora escala la tipografía según `size`: `lg` usa `text-base`, `xl`/`2xl` usan `text-lg`. |
-| Select color prop | El menú desplegable de `Select` ahora respeta el `color` prop para los items, en vez de usar siempre `neutral`. |
-| Fallback colors | Todos los componentes ahora usan `"neutral"` como color de fallback cuando se pasa un valor inválido (antes algunos usaban `"info"` o `"primary"`). |
-| Disabled opacity | `Tabs.Trigger` deshabilitado usa `opacity-60` (consistente con el resto de componentes, antes usaba `opacity-50`). |
-
-Comando:
-
-```bash
-npm install quickit-ui@1.3.0
-```
-
-### De 1.1.0 a 1.2.0
-
-| Cambio | Detalle |
-| --- | --- |
-| `secondary` | Nuevo color semántico mapeado a purple. Disponible en todos los componentes con prop `color`. |
-| `CommandPalette` | Eliminado del paquete. Implementa tu propia paleta de búsqueda o usa un input search. |
-
-Comando:
-
-```bash
-npm install quickit-ui@1.2.0
-```
-
-### Legacy: De 0.2.4 a 1.2.0
-
-Comando:
-
-```bash
-npm install quickit-ui@1.2.0
-```
-
-Cambios a revisar:
-
-| Area | Accion |
-| --- | --- |
-| Estilos | Usar `import "quickit-ui/styles.css"`. |
-| Colores | `primary` (blue), `secondary` (purple). Reemplazables via `@theme`. |
-| Breadcrumb | Preferir `Breadcrumb.Item href/current`. |
-| Tabs/FormControl | Preferir API compuesta `Tabs.List`, `FormControl.Description`, etc. |
-| CommandPalette | Eliminado del paquete en 1.2.0. |
-| EmptyState | Usar `EmptyState.Icon` y `EmptyState.Actions`. |
-| Range | Si usas `range` + `name`, ahora serializa ambos extremos. |
-| Switch | `onCheckedChange` recibe `(checked, event)`. |
-
-Checklist:
-
-```bash
-npm run lint
-npm run test
-npm run test:types
-npm run build
-npm run build:docs
-npm run pack:check
-```
+La versión actual es `1.8.1`. La API pública actual no exporta `CommandPalette`; el changelog disponible no especifica la versión en que dejó de estar disponible, por lo que no se debe atribuir esa retirada a una release concreta.
 
 ## 21. Guia Para Agentes O Implementadores
 
@@ -1619,7 +1483,7 @@ Si usas este manual como contexto para un agente:
 | Tocar tokens | `primary` y `secondary` son acentos reemplazables via `@theme`. Estados: `success/danger/warning/info`. |
 | Tocar forms | Revisar `FormControl`, `name`, hidden inputs y `aria-describedby`. |
 | Tocar overlays | Revisar foco, Escape, outside click, roles, portal y scroll lock. |
-| CommandPalette | Eliminado en 1.2.0; migrar a input search propio. |
+| CommandPalette | No está exportado por la API actual; el changelog no registra la versión de retirada. |
 | Tocar tipos | Actualizar `src/lib/quickit-ui.d.ts` y `tests/types/public-api.tsx`. |
 | Tocar defaults | `variant` ahora default a `"soft"`, `color` a `"neutral"` en todos los componentes. |
 | Tocar variante soft | Borde + fondo sutil del color seleccionado en reposo, sólido en hover. |

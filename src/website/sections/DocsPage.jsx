@@ -1319,12 +1319,13 @@ function GenericSectionPage({ sectionId }) {
               <p className="mt-3 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
                 Al cambiar{" "}
                 <code className="text-primary-500">--color-blue-600</code>,
-                todos los componentes con{" "}
+                se actualizan las utilidades que usan ese tono. Para cambiar
+                una escala completa, redefine también los tonos de esa familia
+                utilizados por los componentes. Los componentes con{" "}
                 <code className="text-primary-500">
                   color=&quot;primary&quot;
                 </code>{" "}
-                reflejan el nuevo tono automáticamente. No necesitas tocar las
-                definiciones de los componentes.
+                toman sus clases de la paleta azul configurada en Tailwind.
               </p>
             </div>
 
@@ -1346,10 +1347,11 @@ function GenericSectionPage({ sectionId }) {
                 <code className="text-primary-500">hover:bg-red-500</code>.
               </p>
               <p className="mt-2 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
-                Cada archivo exporta un objeto con dos variantes —
+                Los mapas separan los modos{" "}
                 <code className="text-primary-500">light</code> y{" "}
-                <code className="text-primary-500">dark</code>— y dentro de cada
-                una, una entrada por color semántico:
+                <code className="text-primary-500">dark</code>. La organización
+                depende del componente; algunos incluyen también variantes y
+                colores, y otros agrupan roles de estilo:
               </p>
               <div className="mt-4">
                 <WebsiteCodeBlock
@@ -1358,9 +1360,9 @@ function GenericSectionPage({ sectionId }) {
                 />
               </div>
               <p className="mt-3 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
-                El componente recibe el tema vía{" "}
-                <code className="text-primary-500">useTheme</code> y selecciona
-                el set de clases correspondiente:
+                <code className="text-primary-500">useQuickitTheme</code>
+                devuelve directamente el modo efectivo. El componente lo usa
+                para seleccionar el mapa correspondiente:
               </p>
               <div className="mt-4">
                 <WebsiteCodeBlock
@@ -1369,7 +1371,7 @@ function GenericSectionPage({ sectionId }) {
                 />
               </div>
               <p className="mt-3 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
-                Los archivos existentes son:
+                Ejemplos de módulos actuales:
               </p>
               <div className="mt-4">
                 <WebsiteCodeBlock
@@ -1387,24 +1389,20 @@ function GenericSectionPage({ sectionId }) {
                 Modo oscuro
               </h3>
               <p className="mt-2 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
-                Quickit no usa{" "}
-                <code className="text-primary-500">
-                  @media (prefers-color-scheme: dark)
-                </code>{" "}
-                ni la clase <code className="text-primary-500">.dark</code> de
-                Tailwind para cambiar colores. En su lugar, cada theme-classes
-                file define explícitamente los valores{" "}
+                En modo <code className="text-primary-500">system</code>, el
+                controlador consulta <code className="text-primary-500">prefers-color-scheme</code>.
+                Después aplica o retira la clase{" "}
+                <code className="text-primary-500">.dark</code> del elemento
+                raíz. Los mapas de <code className="text-primary-500">theme-classes</code>{" "}
+                también contienen valores diferenciados para{" "}
                 <code className="text-primary-500">light</code> y{" "}
-                <code className="text-primary-500">dark</code>. El{" "}
-                <code className="text-primary-500">ThemeController</code>{" "}
-                persiste la preferencia y los componentes leen el tema actual
-                para seleccionar el set de clases adecuado en tiempo real.
+                <code className="text-primary-500">dark</code>.
               </p>
               <p className="mt-2 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
-                Esto permite cambiar entre modo claro y oscuro sin depender de
-                selectores CSS, y funciona correctamente en entornos SPA donde
-                la clase <code className="text-primary-500">.dark</code> no está
-                disponible.
+                Si la aplicación usa utilidades Tailwind{" "}
+                <code className="text-primary-500">dark:</code>, declara la
+                variante basada en clase en su CSS global; el ejemplo de
+                instalación incluye esa configuración.
               </p>
             </div>
           </div>
