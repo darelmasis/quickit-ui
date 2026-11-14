@@ -1,5 +1,11 @@
 # Contributing
 
+## Development environment
+
+The published package keeps `engines.node` at `>=18` for consumers. Repository development, tests, and builds require Node.js `^20.19.0 || >=22.12.0` because Vite 8 does not support earlier Node releases.
+
+Run `npm run pack:check` to build from a clean `dist`, inspect and install the generated tarball in a temporary consumer, and verify ESM, CJS, TypeScript, and CSS-subpath imports.
+
 ## Language
 
 All code, comments, JSDoc, error messages, ARIA labels, and user-facing strings **must be in Spanish**.

@@ -24,8 +24,19 @@
   "engines": {
     "node": ">=18"
   },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "^20.19.0 || >=22.12.0",
+      "onFail": "error"
+    }
+  },
   "files": [
-    "dist"
+    "dist/quickit-ui.js",
+    "dist/quickit-ui.cjs",
+    "dist/quickit-ui.d.ts",
+    "dist/styles.css",
+    "dist/styles.css.d.ts"
   ],
   "main": "./dist/quickit-ui.cjs",
   "module": "./dist/quickit-ui.js",
@@ -38,6 +49,7 @@
       "require": "./dist/quickit-ui.cjs"
     },
     "./styles.css": {
+      "types": "./dist/styles.css.d.ts",
       "default": "./dist/styles.css"
     }
   },
@@ -52,8 +64,8 @@
     "build": "vite build && node scripts/copy-types.mjs",
     "build:docs": "vite build --mode docs",
     "lint": "eslint .",
-    "pack:check": "npm pack --dry-run",
-    "prepublishOnly": "npm run lint && npm run test && npm run test:types && npm run build && npm run pack:check",
+    "pack:check": "node scripts/verify-package.mjs",
+    "prepublishOnly": "npm run lint && npm run test && npm run test:types && npm run pack:check",
     "preview": "vite preview --host",
     "preview:docs": "vite preview --mode docs",
     "test": "vitest run",

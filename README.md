@@ -210,6 +210,8 @@ npm run test:types
 npm run pack:check
 ```
 
+`npm run pack:check` reconstruye `dist`, crea un tarball temporal, revisa su contenido y lo instala en un proyecto consumidor temporal. Después verifica imports ESM/CJS, declaraciones TypeScript y `quickit-ui/styles.css`.
+
 ## Migración y cambios
 
 - Changelog: [CHANGELOG.md](./CHANGELOG.md)
@@ -217,12 +219,14 @@ npm run pack:check
 
 Versión actual: `1.8.1`
 
-## Requisitos
+## Requisitos para consumidores
 
 - React `^18.2.0 || ^19.0.0`
 - React DOM `^18.2.0 || ^19.0.0`
 - Node.js `>=18`
 - Tailwind CSS 4
+
+El requisito de Node para consumir el paquete se mantiene en `>=18`. Para desarrollar Quickit UI y ejecutar sus herramientas de build, Vite 8 requiere Node.js `^20.19.0 || >=22.12.0`; CI valida Node 20.19, 22.12 y 24.
 
 ## Licencia
 

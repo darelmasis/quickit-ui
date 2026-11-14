@@ -1,6 +1,6 @@
 # Primeros pasos
 
-## Requisitos
+## Requisitos del proyecto consumidor
 
 - Node.js `>=18`
 - React y React DOM `^18.2.0` o `^19.0.0`

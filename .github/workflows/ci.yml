@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node-version: [18, 20, 22]
+        node-version: [20.19.0, 22.12.0, 24.x]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,5 +22,5 @@ jobs:
       - run: npm run lint
       - run: npm run test
       - run: npm run test:types
-      - run: npm run build
+      - run: npm run build:docs
       - run: npm run pack:check

@@ -11,7 +11,9 @@
 
 `src/lib/index.ts` reexporta los módulos de `components`, `hooks`, `tokens`, `theme`, `utils` e `i18n`. Los componentes se agregan al barrel `src/lib/components/index.ts`; los módulos de los otros grupos se publican desde sus respectivos `index.ts`.
 
-Vite produce los archivos del paquete en `dist/`. El tipo público se mantiene manualmente en `src/lib/quickit-ui.d.ts` y `scripts/copy-types.mjs` lo copia al directorio de distribución. `package.json` define los entrypoints y el subpath `quickit-ui/styles.css`.
+Vite produce los archivos del paquete en `dist/`: ESM, CJS y una sola hoja `styles.css`. El tipo público se mantiene manualmente en `src/lib/quickit-ui.d.ts` y `scripts/copy-types.mjs` copia las declaraciones al directorio de distribución. `package.json` define los entrypoints y el subpath `quickit-ui/styles.css`; el allowlist de `files` excluye source maps y artefactos internos.
+
+`npm run pack:check` reconstruye el directorio de distribución, crea un tarball, verifica su contenido e instala ese tarball en un consumidor temporal. El procedimiento valida imports ESM/CJS, tipos, el subpath CSS y que el CSS compile desde el paquete instalado.
 
 Las páginas de documentación del sitio se encuentran bajo `src/website/sections`, los ejemplos bajo `src/website/examples` y el contenido de guías compartidas en `src/website/docs-content.js`.
 
@@ -56,6 +58,8 @@ La personalización se hace sobrescribiendo los tokens Tailwind que se usan en l
 Cada variable modifica ese tono concreto. Si se busca sustituir una escala completa, hay que definir también los demás tonos de esa familia que utilizan las clases de los componentes.
 
 ## Desarrollo
+
+El manifiesto conserva `engines.node >=18` para consumidores. El desarrollo y build del repositorio requieren `^20.19.0 || >=22.12.0`, según el mínimo de Vite 8.
 
 ```bash
 npm run dev

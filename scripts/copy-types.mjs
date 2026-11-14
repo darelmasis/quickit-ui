@@ -4,7 +4,6 @@ import { fileURLToPath } from "node:url";
 
 const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const distDir = path.join(rootDir, "dist");
-const quickitCssPath = path.join(distDir, "quickit-ui.css");
 
 await mkdir(distDir, { recursive: true });
 await copyFile(
@@ -14,8 +13,4 @@ await copyFile(
 await copyFile(
   path.join(rootDir, "src", "lib", "styles.css.d.ts"),
   path.join(distDir, "styles.css.d.ts"),
-);
-await copyFile(
-  quickitCssPath,
-  path.join(distDir, "styles.css"),
 );

@@ -49,7 +49,7 @@ export default defineConfig(({ command, mode }) => {
               formats: ["es", "cjs"],
               fileName: (format) =>
                 format === "cjs" ? "quickit-ui.cjs" : "quickit-ui.js",
-              cssFileName: "quickit-ui",
+              cssFileName: "styles",
             },
             rollupOptions: {
               external: ["react", "react-dom"],
