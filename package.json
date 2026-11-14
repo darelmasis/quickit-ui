@@ -1,7 +1,7 @@
 {
   "name": "quickit-ui",
   "private": false,
-  "version": "1.8.1",
+  "version": "1.9.0",
   "description": "Reusable React UI component library with light and dark mode support.",
   "license": "MIT",
   "repository": {

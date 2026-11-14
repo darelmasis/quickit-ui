@@ -1,6 +1,6 @@
 # Quickit UI Manual Completo
 
-Version documentada: `1.8.1`
+Version documentada: `1.9.0`
 
 Este manual resume la libreria instalable `quickit-ui` y su sistema de documentacion. Esta pensado para que una persona o un agente pueda entender Quickit UI sin leer todo el repositorio.
 
@@ -20,7 +20,7 @@ La libreria publica:
 | Contrato | Valor |
 | --- | --- |
 | Paquete | `quickit-ui` |
-| Version actual | `1.8.1` |
+| Version actual | `1.9.0` |
 | Modulo | ESM |
 | React peer dependency | `^18.2.0 || ^19.0.0` |
 | React DOM peer dependency | `^18.2.0 || ^19.0.0` |
@@ -1469,7 +1469,7 @@ import {
 
 La guía mantenida para consumidores está en [`docs/migration.md`](docs/migration.md) y el historial de releases en [`CHANGELOG.md`](CHANGELOG.md). Ambos se basan en cambios registrados, sin asignar fechas a migraciones que el changelog no documenta.
 
-La versión actual es `1.8.1`. La API pública actual no exporta `CommandPalette`; el changelog disponible no especifica la versión en que dejó de estar disponible, por lo que no se debe atribuir esa retirada a una release concreta.
+La versión actual es `1.9.0`. `CommandPalette` dejó de formar parte de la API pública desde `1.2.0`; no está disponible como export actual.
 
 ## 21. Guia Para Agentes O Implementadores
 

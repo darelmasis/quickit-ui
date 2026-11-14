@@ -18,7 +18,7 @@ Elevar Quickit hasta convertirlo en una librería consistente, accesible, segura
 - El paquete público es `quickit-ui`, en formato ESM.
 - El contrato CSS público es `quickit-ui/styles.css`.
 - React y React DOM son peer dependencies compatibles con React 18.2 y 19.
-- El manual de referencia documenta la versión 1.8.1.
+- El manual de referencia documenta la versión 1.9.0.
 - El website consume la librería real: los ejemplos deben representar el runtime publicado, no una API hipotética.
 - Los contratos públicos, nombres históricos y comportamientos existentes deben tratarse como compatibilidad que hay que verificar antes de cambiar.
 

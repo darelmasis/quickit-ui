@@ -296,34 +296,34 @@ function ScrollbarInfo() {
 }`;
 
 export const QUICKIT_V1_RELEASE = {
-  version: "1.8.1",
-  date: "2 de agosto de 2026",
+  version: "1.9.0",
+  date: "14 de noviembre de 2026",
   summary:
-    "Quickit UI 1.8.1 añade arrowPosition para la flecha de Dropdown, Popover y Tooltip, y corrige su representación en las capas flotantes.",
+    "Quickit UI 1.9.0 añade ButtonGroupDivider como export nombrado, manteniendo ButtonGroup.Divider.",
   highlights: [
-    "`Dropdown`, `Popover` y `Tooltip` aceptan `arrowPosition` (`left`, `center` o `right`).",
-    "La flecha de `TimePicker` queda desactivada para evitar desalineación con el campo.",
-    "El radio global del Playground también se aplica a componentes flotantes renderizados en portal.",
+    "`ButtonGroupDivider` puede importarse directamente desde `quickit-ui`.",
+    "`ButtonGroup.Divider` sigue disponible; no se requiere migración.",
+    "`Stepper`, `DatePicker` y `Range` reciben mejoras de accesibilidad y foco.",
   ],
   notableChanges: [
-    "La flecha de los overlays se resuelve desde la paleta del tema y ya no depende de `getComputedStyle` en runtime.",
-    "`TimePicker` no muestra flecha.",
-    "El Playground propaga `--qk-radius` al elemento raíz para alcanzar overlays en portal.",
+    "Los consumidores pueden usar el export nombrado o la propiedad compuesta existente.",
+    "Los pasos del `Stepper` comunican estado y posición; el disparador del `DatePicker` tiene un objetivo táctil mayor.",
+    "`Range` muestra el foco del thumb activo durante la navegación por teclado.",
   ],
 };
 
 export const QUICKIT_V1_MIGRATION = {
   fromVersion: "1.2.0",
-  toVersion: "1.8.1",
+  toVersion: "1.9.0",
   summary:
-    "El changelog registra incorporaciones y correcciones desde 1.2.0 hasta 1.8.1, sin declarar cambios incompatibles en ese intervalo. Revisa las opciones nuevas solo si las necesitas.",
+    "El changelog registra incorporaciones y correcciones desde 1.2.0 hasta 1.9.0, sin declarar cambios incompatibles en ese intervalo. Revisa las opciones nuevas solo si las necesitas.",
   steps: [
     {
       title: "Actualiza el paquete",
       description:
         "Actualiza a la versión actual documentada.",
       beforeCode: "npm install quickit-ui@1.2.0",
-      afterCode: "npm install quickit-ui@1.8.1",
+      afterCode: "npm install quickit-ui@1.9.0",
       language: "bash",
     },
     {
@@ -370,6 +370,18 @@ export const QUICKIT_V1_MIGRATION = {
   <Dropdown.Trigger>Opciones</Dropdown.Trigger>
   <Dropdown.Content><Dropdown.Item>Editar</Dropdown.Item></Dropdown.Content>
 </Dropdown>`,
+      language: "jsx",
+    },
+    {
+      title: "1.9.0 — Export de ButtonGroupDivider",
+      description:
+        "`ButtonGroupDivider` se puede importar por nombre. `ButtonGroup.Divider` permanece disponible, así que este cambio no requiere modificar código existente.",
+      beforeCode: `import { ButtonGroup } from "quickit-ui";
+
+<ButtonGroup.Divider />`,
+      afterCode: `import { ButtonGroup, ButtonGroupDivider } from "quickit-ui";
+
+<ButtonGroupDivider />`,
       language: "jsx",
     },
   ],
@@ -599,7 +611,7 @@ function PressFeedback() {
 export const WEBSITE_DOC_OVERVIEW_SECTIONS = [
   { id: "introduccion", label: "Introducción", group: "Primeros pasos" },
   { id: "instalacion", label: "Instalación", group: "Primeros pasos" },
-  { id: "migracion", label: "Migración 1.2.0 → 1.8.1", group: "Primeros pasos" },
+  { id: "migracion", label: "Migración 1.2.0 → 1.9.0", group: "Primeros pasos" },
   { id: "changelog", label: "Changelog", group: "Primeros pasos" },
   { id: "tema", label: "Tema", group: "Personalización" },
   { id: "comportamiento", label: "Comportamiento", group: "Personalización" },

@@ -190,6 +190,10 @@ const Range = forwardRef(function Range(
       draggingThumb !== null ||
       interactionTooltipVisible
     );
+  const focusIndicatorForThumb = (thumb: "start" | "end") =>
+    focusRingEnabled && focusedThumb === thumb
+      ? "ring-2 ring-neutral-500 ring-offset-2 dark:ring-neutral-400"
+      : null;
 
   const formatTooltipValue = (nextValue, thumb) => {
     if (typeof tooltipFormatter === "function") {
@@ -637,6 +641,7 @@ const Range = forwardRef(function Range(
                       RANGE_PRIMITIVES.thumb,
                     ),
                     ui.thumb,
+                    focusIndicatorForThumb("start"),
                     draggingThumb === "start" && "cursor-grabbing",
                     hoveredThumb === "start" && "",
                   )}
@@ -652,6 +657,7 @@ const Range = forwardRef(function Range(
                   RANGE_PRIMITIVES.thumb,
                 ),
                 ui.thumb,
+                focusIndicatorForThumb("start"),
                 draggingThumb === "start" && "cursor-grabbing",
                 hoveredThumb === "start" && "",
                 "absolute z-10",
@@ -696,6 +702,7 @@ const Range = forwardRef(function Range(
                       RANGE_PRIMITIVES.thumb,
                     ),
                     ui.thumb,
+                    focusIndicatorForThumb("end"),
                     draggingThumb === "end" && "cursor-grabbing",
                     hoveredThumb === "end" && "",
                   )}
@@ -711,6 +718,7 @@ const Range = forwardRef(function Range(
                   RANGE_PRIMITIVES.thumb,
                 ),
                 ui.thumb,
+                focusIndicatorForThumb("end"),
                 draggingThumb === "end" && "cursor-grabbing",
                 hoveredThumb === "end" && "",
                 "absolute z-10",
@@ -801,6 +809,7 @@ const Range = forwardRef(function Range(
                       RANGE_PRIMITIVES.thumb,
                     ),
                     ui.thumb,
+                    focusIndicatorForThumb("start"),
                     draggingThumb !== null && "cursor-grabbing",
                   )}
                 />
@@ -815,6 +824,7 @@ const Range = forwardRef(function Range(
                   RANGE_PRIMITIVES.thumb,
                 ),
                 ui.thumb,
+                focusIndicatorForThumb("start"),
                 draggingThumb !== null && "cursor-grabbing",
                 "absolute z-10",
                 isVertical

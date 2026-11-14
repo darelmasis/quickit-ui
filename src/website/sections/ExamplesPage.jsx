@@ -38,8 +38,8 @@ function LazyFlow({ children }) {
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
           setIsNearViewport(true);
           observer.disconnect();
         }

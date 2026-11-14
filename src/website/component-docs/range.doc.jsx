@@ -7,14 +7,14 @@ export function RangePreview() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <p className="text-xs font-medium text-neutral-500">Valor único</p>
-        <Range defaultValue={40} />
+        <Range aria-label="Valor único" defaultValue={40} />
       </div>
       <div className="flex flex-col gap-2">
         <p className="text-xs font-medium text-neutral-500">Rango (inicio/fin)</p>
-        <Range range defaultValue={[20, 75]} color="primary" />
+        <Range aria-label="Rango de valores" range defaultValue={[20, 75]} color="primary" />
       </div>
       <div className="h-40">
-        <Range orientation="vertical" defaultValue={60} step={10} className="h-full" />
+        <Range aria-label="Valor vertical" orientation="vertical" defaultValue={60} step={10} className="h-full" />
       </div>
     </div>
   );
@@ -23,16 +23,16 @@ function RangePreviewCanvas() {
   return <div className="w-full max-w-md flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400">Valor único</p>
-        <Range defaultValue={40} />
+        <Range aria-label="Valor único" defaultValue={40} />
       </div>
       <div className="flex flex-col gap-2">
         <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400">Rango (inicio/fin)</p>
-        <Range range defaultValue={[20, 75]} color="primary" />
+        <Range aria-label="Rango de valores" range defaultValue={[20, 75]} color="primary" />
       </div>
       <div className="flex flex-col gap-2">
         <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400">Vertical</p>
         <div className="h-40">
-          <Range orientation="vertical" defaultValue={60} step={10} className="h-full" />
+          <Range aria-label="Valor vertical" orientation="vertical" defaultValue={60} step={10} className="h-full" />
         </div>
       </div>
     </div>;
@@ -48,13 +48,13 @@ export const rangeDoc = {
     title: "Básico",
     description: "Slider de valor único.",
     preview: <div className="w-full max-w-md">
-        <Range defaultValue={50} min={0} max={100} step={5} />
+        <Range aria-label="Valor" defaultValue={50} min={0} max={100} step={5} />
       </div>,
     code: `import { Range } from "quickit-ui";
 
 export function RangeBasico() {
   return (
-    <Range defaultValue={50} min={0} max={100} step={5} />
+    <Range aria-label="Valor" defaultValue={50} min={0} max={100} step={5} />
   );
 }`
   }, {
@@ -62,22 +62,22 @@ export function RangeBasico() {
     title: "Colores",
     description: "Usa tokens semánticos para mantener consistencia.",
     preview: <div className="flex flex-col gap-3">
-          <Range defaultValue={10} color="neutral" />
-          <Range defaultValue={20} color="primary" />
-          <Range defaultValue={25} color="secondary" />
-          <Range defaultValue={40} color="success" />
-          <Range defaultValue={50} color="danger" />
+          <Range aria-label="Valor neutral" defaultValue={10} color="neutral" />
+          <Range aria-label="Valor primario" defaultValue={20} color="primary" />
+          <Range aria-label="Valor secundario" defaultValue={25} color="secondary" />
+          <Range aria-label="Valor de éxito" defaultValue={40} color="success" />
+          <Range aria-label="Valor de peligro" defaultValue={50} color="danger" />
         </div>,
     code: `import { Range } from "quickit-ui";
 
 export function RangeColores() {
   return (
     <div className="flex flex-col gap-3">
-      <Range defaultValue={10} color="neutral" />
-      <Range defaultValue={20} color="primary" />
-      <Range defaultValue={25} color="secondary" />
-      <Range defaultValue={40} color="success" />
-      <Range defaultValue={50} color="danger" />
+      <Range aria-label="Valor neutral" defaultValue={10} color="neutral" />
+      <Range aria-label="Valor primario" defaultValue={20} color="primary" />
+      <Range aria-label="Valor secundario" defaultValue={25} color="secondary" />
+      <Range aria-label="Valor de éxito" defaultValue={40} color="success" />
+      <Range aria-label="Valor de peligro" defaultValue={50} color="danger" />
     </div>
   );
 }`
@@ -86,7 +86,7 @@ export function RangeColores() {
     title: "Rango doble (inicio/fin)",
     description: "Activa range para renderizar dos thumbs y seleccionar un intervalo.",
     preview: <div className="flex flex-col gap-4">
-          <Range range defaultValue={[15, 65]} />
+          <Range aria-label="Intervalo de valores" range defaultValue={[15, 65]} />
           <Range range name="priceMin" endName="priceMax" defaultValue={[30, 90]} color="primary" startLabel="Precio mínimo" endLabel="Precio máximo" showValueTooltip />
         </div>,
     code: `import { Range } from "quickit-ui";
@@ -94,7 +94,7 @@ export function RangeColores() {
 export function RangeDoble() {
   return (
     <div className="flex flex-col gap-4">
-      <Range range defaultValue={[15, 65]} />
+      <Range aria-label="Intervalo de valores" range defaultValue={[15, 65]} />
       <Range
         range
         name="priceMin"
@@ -113,14 +113,14 @@ export function RangeDoble() {
     title: "Vertical y rueda del mouse",
     description: "Con orientation=\"vertical\" puedes cambiar con la rueda (por defecto activo).",
     preview: <div className="h-44">
-          <Range orientation="vertical" defaultValue={50} step={10} className="h-full" />
+          <Range aria-label="Valor vertical" orientation="vertical" defaultValue={50} step={10} className="h-full" />
         </div>,
     code: `import { Range } from "quickit-ui";
 
 export function RangeVertical() {
   return (
     <div className="h-44">
-      <Range orientation="vertical" defaultValue={50} step={10} className="h-full" />
+      <Range aria-label="Valor vertical" orientation="vertical" defaultValue={50} step={10} className="h-full" />
     </div>
   );
 }`

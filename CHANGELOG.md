@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.9.0] — 2026-11-14
+
+### Added
+- `ButtonGroupDivider` se exporta directamente desde `quickit-ui`, además de estar disponible como `ButtonGroup.Divider`.
+
+### Fixed
+- `Stepper`: los pasos anuncian nombre, posición y estado accesibles; se ajusta el contraste de sus variantes.
+- `DatePicker`: se amplía el objetivo táctil del botón que abre el calendario.
+- `Range`: el thumb enfocado muestra un indicador visual al navegar con teclado.
+
 ## [1.8.1] — 2026-08-02
 
 ### Added

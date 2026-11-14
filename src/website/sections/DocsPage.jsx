@@ -655,10 +655,13 @@ function GenericSectionPage({ sectionId }) {
           <div className="flex flex-col gap-6 text-sm leading-7 text-neutral-600 dark:text-neutral-400">
             <p>
               <strong className="font-semibold text-neutral-950 dark:text-neutral-50">
-                Esto no es una librería de componentes.
+                Quickit es una librería de componentes para React que se instala
+                desde npm con <code className="font-mono text-xs">npm install quickit-ui</code>.
               </strong>{" "}
-              Es la forma de construir tu propia librería. Copias el código, lo
-              tienes completo y lo modificas como necesites.
+              Importa componentes como <code className="font-mono text-xs">Button</code>{" "}
+              desde <code className="font-mono text-xs">quickit-ui</code> y carga
+              sus estilos una sola vez con{" "}
+              <code className="font-mono text-xs">import "quickit-ui/styles.css"</code>.
             </p>
             <ul className="flex flex-col gap-4">
               <li>

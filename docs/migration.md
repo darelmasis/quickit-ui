@@ -1,13 +1,13 @@
 # Guía de migración
 
-Esta guía se basa en los cambios registrados en [CHANGELOG.md](../CHANGELOG.md). La versión actual del paquete es `1.8.1`. No se atribuye una fecha de migración a cambios que el changelog no identifica.
+Esta guía se basa en los cambios registrados en [CHANGELOG.md](../CHANGELOG.md). La versión actual del paquete es `1.9.0`. No se atribuye una fecha de migración a cambios que el changelog no identifica.
 
-## De 1.2.0 a 1.8.1
+## De 1.2.0 a 1.9.0
 
-El changelog no marca cambios incompatibles posteriores a `1.2.0`. Sí incluye cambios de comportamiento y correcciones; revisa las entradas de cada versión si dependes de esos comportamientos. Actualiza el paquete y adopta las nuevas opciones solo si las necesitas:
+El changelog no marca cambios incompatibles posteriores a `1.2.0`. Sí incluye cambios de comportamiento y correcciones; revisa las entradas de cada versión si dependes de esos comportamientos. `1.9.0` añade un export alternativo y no requiere migración. Actualiza el paquete y adopta las nuevas opciones solo si las necesitas:
 
 ```bash
-npm install quickit-ui@1.8.1
+npm install quickit-ui@1.9.0
 ```
 
 | Versión | Cambio documentado |
@@ -17,6 +17,7 @@ npm install quickit-ui@1.8.1
 | `1.6.0` | `Select` añade `maxHeight`; el contenido de `Dropdown` se limita y permite scroll. |
 | `1.7.0` y `1.7.1` | Correcciones de visualización de la flecha en `Dropdown` y `Popover`. |
 | `1.8.1` | `Dropdown`, `Popover` y `Tooltip` añaden `arrowPosition`. La flecha de `TimePicker` queda desactivada. |
+| `1.9.0` | Se añade `ButtonGroupDivider` como export nombrado; `ButtonGroup.Divider` se mantiene. |
 
 Ejemplos de las props añadidas:
 

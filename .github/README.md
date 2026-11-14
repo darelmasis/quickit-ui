@@ -66,7 +66,7 @@ No ejecutes varios agentes sobre los mismos archivos al mismo tiempo. Pide al Le
 
 ### 4. Mantén una regla central
 
-El código real del repositorio define el comportamiento. El manual de Quickit documenta la versión 1.8.1 y aporta contexto, pero cada agente debe verificar el checkout actual antes de cambiar código, tipos, exports o ejemplos.
+El código real del repositorio define el comportamiento. El manual de Quickit documenta la versión 1.9.0 y aporta contexto, pero cada agente debe verificar el checkout actual antes de cambiar código, tipos, exports o ejemplos.
 
 ## Recomendación de primer trabajo
 

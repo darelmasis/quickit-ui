@@ -84,7 +84,19 @@ export const AVATAR_PRESENCE_STATUS_LABELS: Record<string, string> = {
   offline: "Offline",
 };
 
-export const USER_CHIP_SIZE_CLASSES: Record<string, Record<string, any>> = {
+interface UserChipSizeClasses {
+  root: string;
+  title: string;
+  description: string;
+  details: {
+    role: string;
+    email: string;
+    username: string;
+    separator: string;
+  };
+}
+
+export const USER_CHIP_SIZE_CLASSES: Record<string, UserChipSizeClasses> = {
   sm: {
     root: "gap-2 rounded-[var(--qk-radius-lg)] px-2.5 py-2",
     title: "text-sm",

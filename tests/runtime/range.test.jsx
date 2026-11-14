@@ -127,8 +127,19 @@ describe("Range", () => {
 
     await user.tab();
     expect(document.activeElement).toBe(startSlider);
+    expect(
+      [...startSlider.parentElement.querySelectorAll("*")].filter((element) =>
+        element.classList.contains("ring-2"),
+      ),
+    ).toHaveLength(1);
+
     await user.tab();
     expect(document.activeElement).toBe(endSlider);
+    expect(
+      [...endSlider.parentElement.querySelectorAll("*")].filter((element) =>
+        element.classList.contains("ring-2"),
+      ),
+    ).toHaveLength(1);
   });
 
   it("expone un nombre accesible y permite enfocar el slider con teclado", async () => {
@@ -143,6 +154,7 @@ describe("Range", () => {
           max={100}
           step={5}
           defaultValue={40}
+          showValueTooltip={false}
         />
       </>,
     );
@@ -151,6 +163,68 @@ describe("Range", () => {
     await user.tab();
 
     expect(document.activeElement).toBe(slider);
+    expect(
+      [...slider.parentElement.querySelectorAll("*")].some((element) =>
+        element.classList.contains("ring-2"),
+      ),
+    ).toBe(true);
+  });
+
+  it("expone nombre y límites, y recibe ArrowRight/ArrowLeft al tener foco", async () => {
+    const user = userEvent.setup();
+    const onKeyDown = vi.fn();
+
+    renderWithProvider(
+      <Range
+        aria-label="Volumen"
+        min={10}
+        max={20}
+        step={5}
+        defaultValue={15}
+        onKeyDown={onKeyDown}
+      />,
+    );
+
+    const slider = screen.getByRole("slider", { name: "Volumen" });
+    expect(slider.min).toBe("10");
+    expect(slider.max).toBe("20");
+    expect(slider.value).toBe("15");
+    expect(slider.getAttribute("aria-valuetext")).toBe("15");
+
+    await user.tab();
+    expect(document.activeElement).toBe(slider);
+
+    await user.keyboard("{ArrowRight}");
+    await user.keyboard("{ArrowLeft}");
+    expect(onKeyDown.mock.calls.map(([event]) => event.key)).toEqual([
+      "ArrowRight",
+      "ArrowLeft",
+    ]);
+  });
+
+  it("mantiene value controlado y notifica los cambios sincrónicos", () => {
+    const onValueChange = vi.fn();
+
+    renderWithProvider(
+      <Range
+        aria-label="Zoom"
+        min={0}
+        max={100}
+        step={5}
+        value={40}
+        onValueChange={onValueChange}
+      />,
+    );
+
+    const slider = screen.getByRole("slider", { name: "Zoom" });
+    expect(slider.min).toBe("0");
+    expect(slider.max).toBe("100");
+    expect(slider.value).toBe("40");
+
+    fireEvent.change(slider, { target: { value: "45" } });
+
+    expect(onValueChange).toHaveBeenCalledWith(45);
+    expect(slider.value).toBe("40");
   });
 
   it("expone el estado disabled del slider", () => {

@@ -46,12 +46,18 @@ describe("ExamplesPage", () => {
           this.target = target;
         }
 
-        disconnect() {}
+        disconnect() {
+          this.disconnected = true;
+        }
       },
     );
 
     renderWithProvider(<ExamplesPage />);
 
+    const schedulingContainer = document
+      .getElementById("scheduling")
+      .querySelector("[aria-busy]");
+    expect(schedulingContainer.getAttribute("aria-busy")).toBe("true");
     expect(
       screen.queryByRole("slider", { name: "Duración (minutos)" }),
     ).toBeNull();
@@ -66,6 +72,22 @@ describe("ExamplesPage", () => {
       ]);
     });
 
+    expect(schedulingContainer.getAttribute("aria-busy")).toBe("false");
+    expect(schedulingObserver.disconnected).toBe(true);
+    expect(
+      await screen.findByRole("slider", { name: "Duración (minutos)" }),
+    ).toBeTruthy();
+  });
+
+  it("renders examples eagerly when IntersectionObserver is unavailable", async () => {
+    vi.stubGlobal("IntersectionObserver", undefined);
+
+    renderWithProvider(<ExamplesPage />);
+
+    const schedulingContainer = document
+      .getElementById("scheduling")
+      .querySelector("[aria-busy]");
+    expect(schedulingContainer.getAttribute("aria-busy")).toBe("false");
     expect(
       await screen.findByRole("slider", { name: "Duración (minutos)" }),
     ).toBeTruthy();
