@@ -5,18 +5,21 @@ export default function WebsiteSection({
   description,
 }) {
   return (
-    <section id={id} className="scroll-mt-20 first:mt-0 mt-10 border-b border-neutral-200 pb-2 first:border-b-0 dark:border-neutral-700">
+    <section
+      id={id}
+      className="scroll-mt-24 border-b border-neutral-200 py-8 first:pt-0 last:border-b-0 dark:border-neutral-800"
+    >
       <div className="max-w-3xl">
-        <h2 className="text-3xl font-semibold tracking-tight text-neutral-950 dark:text-neutral-50">
+        <h2 className="text-2xl font-semibold tracking-tight text-neutral-950 sm:text-3xl dark:text-neutral-50">
           {title}
         </h2>
         {description ? (
-          <p className="mt-4 text-base leading-7 text-neutral-500 dark:text-neutral-400">
+          <p className="mt-3 text-base leading-7 text-neutral-600 dark:text-neutral-400">
             {description}
           </p>
         ) : null}
       </div>
-      <div className="mt-6">{children}</div>
+      <div className="mt-7">{children}</div>
     </section>
   );
 }

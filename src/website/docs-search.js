@@ -2,7 +2,7 @@ import {
   WEBSITE_COMPONENT_GROUPS,
   WEBSITE_DOC_OVERVIEW_SECTIONS,
   WEBSITE_HOOKS,
-} from "@/website/docs-content";
+} from "@/website/docs-metadata";
 import {
   getWebsiteDocsSectionRoute,
   getWebsiteHookRoute,

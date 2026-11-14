@@ -1,6 +1,13 @@
+import {
+  WEBSITE_COMPONENT_GROUPS,
+  WEBSITE_DOC_OVERVIEW_SECTIONS,
+  WEBSITE_HOOKS,
+} from "@/website/docs-metadata";
+
 const WEBSITE_DOC_SECTION_SEGMENTS = {
   introduccion: "introduction",
   instalacion: "installation",
+  accesibilidad: "accessibility",
   migracion: "migration",
   changelog: "changelog",
   tema: "theme",
@@ -17,6 +24,8 @@ const WEBSITE_DOC_SECTION_ALIASES = {
   introduction: "introduccion",
   instalacion: "instalacion",
   installation: "instalacion",
+  accessibility: "accesibilidad",
+  accesibilidad: "accesibilidad",
   migracion: "migracion",
   migration: "migracion",
   "migracion-1-0-0": "migracion",
@@ -104,4 +113,53 @@ export function resolveWebsiteDocsPath(pathname) {
   }
 
   return getWebsiteDocsSectionRoute(sectionId || "introduccion");
+}
+
+export function isKnownWebsiteDocsPath(pathname) {
+  const segments = pathname.split("/").filter(Boolean);
+
+  if (segments[0] !== "docs") {
+    return false;
+  }
+
+  if (segments.length === 1) {
+    return true;
+  }
+
+  if (segments[1] === "components" || segments[1] === "componentes") {
+    if (segments.length === 2) {
+      return true;
+    }
+
+    if (segments.length !== 3) {
+      return false;
+    }
+
+    return WEBSITE_COMPONENT_GROUPS.some((group) =>
+      group.items.some((component) => component.slug === segments[2]),
+    );
+  }
+
+  if (segments[1] === "hooks") {
+    if (segments.length === 2) {
+      return true;
+    }
+
+    if (segments.length !== 3) {
+      return false;
+    }
+
+    return WEBSITE_HOOKS.some(
+      (hook) => hookToSlug(hook.name) === segments[2],
+    );
+  }
+
+  if (segments.length !== 2) {
+    return false;
+  }
+
+  const sectionId = getWebsiteDocsSectionIdFromSegment(segments[1]);
+  return WEBSITE_DOC_OVERVIEW_SECTIONS.some(
+    (section) => section.id === sectionId,
+  );
 }

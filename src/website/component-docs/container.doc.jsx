@@ -55,4 +55,40 @@ export const containerDoc = {
       description: "Polymorphic: permite renderizar como cualquier elemento o componente (section, article, main, etc.).",
     },
   ],
+  examples: [
+    {
+      id: "ejemplos-seccion",
+      title: "Sección de contenido",
+      description:
+        "Usa Container para mantener un ancho de lectura consistente en una sección.",
+      preview: (
+        <Container size="md" className="py-4">
+          <section>
+            <h4 className="font-semibold text-neutral-950 dark:text-neutral-50">
+              Centro de ayuda
+            </h4>
+            <p className="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+              Encuentra instrucciones para configurar tu espacio de trabajo.
+            </p>
+          </section>
+        </Container>
+      ),
+      code: `import { Container } from "quickit-ui";
+
+export function HelpSection() {
+  return (
+    <Container size="md" className="py-4">
+      <section>
+        <h4 className="font-semibold text-neutral-950 dark:text-neutral-50">
+          Centro de ayuda
+        </h4>
+        <p className="mt-2 text-sm leading-6 text-neutral-600 dark:text-neutral-400">
+          Encuentra instrucciones para configurar tu espacio de trabajo.
+        </p>
+      </section>
+    </Container>
+  );
+}`,
+    },
+  ],
 };

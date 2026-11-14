@@ -1,8 +1,8 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { QuickitThemeProvider } from "@/lib";
-import { COMPONENT_DOCS } from "@/website/component-docs";
 import DocsPage from "@/website/sections/DocsPage";
+import { WEBSITE_COMPONENT_GROUPS } from "@/website/docs-metadata";
 import { WEBSITE_THEME_STORAGE_KEY } from "@/website/site-config";
 
 function renderDocsPath(pathname) {
@@ -55,7 +55,11 @@ describe("DocsPage smoke", () => {
   }, 30000);
 
   it("renders every component docs page", async () => {
-    for (const slug of Object.keys(COMPONENT_DOCS)) {
+    const componentSlugs = WEBSITE_COMPONENT_GROUPS.flatMap((group) =>
+      group.items.map(({ slug }) => slug),
+    );
+
+    for (const slug of componentSlugs) {
       const view = renderDocsPath(`/docs/components/${slug}`);
       expect(await screen.findByRole("heading", { level: 1 })).toBeTruthy();
       view.unmount();

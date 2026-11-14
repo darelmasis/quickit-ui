@@ -1,15 +1,24 @@
 import { cn } from "@/lib/utils";
 
-export default function WebsiteSidebar({ className, children, ...props }) {
+export default function WebsiteSidebar({
+  className,
+  children,
+  mobile = false,
+  ...props
+}) {
   return (
     <aside
       className={cn(
-        "hidden border-r border-neutral-200 bg-white dark:border-neutral-800 dark:bg-neutral-950 lg:fixed lg:top-14 lg:block lg:h-[calc(100vh-3.5rem)] lg:w-60 lg:overflow-y-auto scrollbar-hidden [mask-image:linear-gradient(transparent_0px,#000_32px,#000_calc(100%-32px),transparent)]",
+        mobile
+          ? "block w-full border-0 bg-transparent dark:bg-transparent"
+          : "hidden border-r border-neutral-200 bg-neutral-50 dark:border-neutral-800 dark:bg-neutral-950 lg:fixed lg:top-14 lg:block lg:h-[calc(100vh-3.5rem)] lg:w-64 lg:overflow-y-auto scrollbar-hidden",
         className,
       )}
       {...props}
     >
-      <div className="p-3 pb-8 pt-8">{children}</div>
+      <div className={cn("pb-8", mobile ? "p-4" : "px-3 pt-6")}>
+        {children}
+      </div>
     </aside>
   );
 }

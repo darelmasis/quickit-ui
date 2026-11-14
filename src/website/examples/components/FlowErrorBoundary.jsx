@@ -1,4 +1,5 @@
 import { Component } from "react";
+import { Alert, Button } from "@/lib";
 
 export default class FlowErrorBoundary extends Component {
   constructor(props) {
@@ -12,15 +13,27 @@ export default class FlowErrorBoundary extends Component {
 
   componentDidCatch(error) {
     console.error(`[ExamplesPage] flow render failed: ${this.props.flowId}`, error);
+    this.props.onError?.();
   }
 
   render() {
     if (this.state.hasError) {
       return (
-        <div className="rounded-2xl border border-red-200 bg-red-50/70 px-4 py-3 text-sm text-red-900 dark:border-red-900/50 dark:bg-red-950/20 dark:text-red-100">
-          Este flujo no pudo renderizarse. Revisa la consola para diagnosticar el
-          componente que falló.
-        </div>
+        <Alert
+          color="danger"
+          title="No se pudo mostrar este ejemplo"
+          description="El resto de la página sigue disponible. Recarga para volver a intentar cargar esta demostración."
+          actions={
+            <Button
+              size="sm"
+              variant="outline"
+              color="neutral"
+              onClick={() => window.location.reload()}
+            >
+              Recargar página
+            </Button>
+          }
+        />
       );
     }
 

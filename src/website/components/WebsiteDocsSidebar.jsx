@@ -33,15 +33,17 @@ function getSectionState(section, currentPath) {
   };
 }
 
-function SidebarLink({ href, isActive, children }) {
+function SidebarLink({ href, isActive, isCurrent, children }) {
   return (
     <Link
       href={href}
       underline="none"
+      aria-current={isCurrent ? "page" : undefined}
       className={cn(
-        "relative flex h-8 w-full items-center rounded-md px-3 text-[0.8125rem] transition-colors no-underline",
-        isActive                            ? "bg-neutral-200 font-medium text-neutral-900 dark:bg-neutral-700 dark:text-neutral-50"
-                            : "text-neutral-500 hover:bg-neutral-200 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-700 dark:hover:text-neutral-100",
+        "relative flex min-h-9 w-full items-center rounded-md px-3 text-[0.8125rem] no-underline transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600",
+        isActive
+          ? "bg-primary-50 font-medium text-primary-800 dark:bg-primary-950/40 dark:text-primary-200"
+          : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-neutral-50",
       )}
     >
       {children}
@@ -54,6 +56,7 @@ export default function WebsiteDocsSidebar({
   currentComponentSlug,
   sections,
   currentPath,
+  mobile = false,
 }) {
   const [openSections, setOpenSections] = useState(() => new Set());
   const [filter, setFilter] = useState("");
@@ -113,7 +116,7 @@ export default function WebsiteDocsSidebar({
   );
 
   return (
-    <WebsiteSidebar>
+    <WebsiteSidebar mobile={mobile}>
       <div className="flex flex-col gap-6">
           <div>
             <Button
@@ -178,6 +181,7 @@ export default function WebsiteDocsSidebar({
                             <SidebarLink
                               href={baseHref}
                               isActive={isActive || isChildActive}
+                              isCurrent={isActive}
                             >
                               {section.label}
                             </SidebarLink>
@@ -236,12 +240,15 @@ export default function WebsiteDocsSidebar({
                                           key={child.id}
                                           href={child.href}
                                           underline="none"
+                                          aria-current={
+                                            isCurrentChild ? "page" : undefined
+                                          }
                                           className={cn(
                                             SIDEBAR_LINK_CLASSES,
-                                            "h-7",
+                                            "min-h-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600",
                                             isCurrentChild
-                                              ? "bg-neutral-200 font-medium text-neutral-900 dark:bg-neutral-700 dark:text-neutral-50"
-                                              : "text-neutral-500 hover:bg-neutral-200 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-700 dark:hover:text-neutral-100",
+                                              ? "bg-primary-50 font-medium text-primary-800 dark:bg-primary-950/40 dark:text-primary-200"
+                                              : "text-neutral-600 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-50",
                                           )}
                                         >
                                           {child.label}
@@ -267,6 +274,8 @@ export default function WebsiteDocsSidebar({
               <Input
                 type="search"
                 placeholder="Filtrar componentes..."
+                name="docs-component-filter"
+                aria-label="Filtrar componentes"
                 value={filter}
                 onChange={(e) => setFilter(e.target.value)}
                 clearButton
@@ -299,7 +308,7 @@ export default function WebsiteDocsSidebar({
               <div className="min-h-0 overflow-hidden">
                 <div className="flex flex-col gap-0.5">
                   <Show when={filteredComponents.length === 0}>
-                    <p className="px-3 py-2 text-sm text-neutral-400 dark:text-neutral-500">
+                    <p className="px-3 py-2 text-sm text-neutral-600 dark:text-neutral-400">
                       Sin resultados
                     </p>
                   </Show>
@@ -309,11 +318,15 @@ export default function WebsiteDocsSidebar({
                         key={`${item.slug}-${index}`}
                         href={getWebsiteComponentRoute(item.slug)}
                         underline="none"
+                        aria-current={
+                          currentComponentSlug === item.slug ? "page" : undefined
+                        }
                         className={cn(
                           SIDEBAR_LINK_CLASSES,
+                          "min-h-9 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600",
                           currentComponentSlug === item.slug
-                      ? "bg-neutral-200 font-medium text-neutral-900 dark:bg-neutral-700 dark:text-neutral-50"
-                      : "text-neutral-500 hover:bg-neutral-200 hover:text-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-700 dark:hover:text-neutral-100",
+                            ? "bg-primary-50 font-medium text-primary-800 dark:bg-primary-950/40 dark:text-primary-200"
+                            : "text-neutral-700 hover:bg-neutral-100 hover:text-neutral-950 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-neutral-50",
                         )}
                       >
                         <span className="flex items-center gap-2">

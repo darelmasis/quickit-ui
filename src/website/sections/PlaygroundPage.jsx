@@ -1,9 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
+import { Component, useContext, useEffect, useMemo, useState } from "react";
 import {
   Accordion,
   Alert,
   Avatar,
-  AvatarGroup,
   Badge,
   Breadcrumb,
   Button,
@@ -39,11 +38,11 @@ import {
   Toaster,
   Tooltip,
   UserChip,
+  QuickitThemeContext,
   useQuickitTheme,
 } from "@/lib";
 import { normalizeQuickitRadius } from "@/lib/theme/radius";
 import { toast } from "@/lib/components/toaster/toast-store";
-import { PlusIcon } from "@/lib/assets/icons";
 import { cn } from "@/lib/utils";
 import WebsiteLayout from "@/website/components/WebsiteLayout";
 import WebsiteSidebar from "@/website/components/WebsiteSidebar";
@@ -51,8 +50,9 @@ import {
   sidebarLinkCn,
   SIDEBAR_GROUP_CLASSES,
 } from "@/website/components/sidebar-constants";
-import { WEBSITE_COMPONENT_GROUPS } from "@/website/docs-content";
+import { WEBSITE_COMPONENT_GROUPS } from "@/website/docs-metadata";
 import WebsiteCodeBlock from "@/website/components/WebsiteCodeBlock";
+import { serializePlaygroundCode } from "@/website/playground-serializer";
 
 const SIZE_OPTIONS_FULL = ["xs", "sm", "md", "lg", "xl", "2xl"];
 const SIZE_OPTIONS_LG = ["sm", "md", "lg"];
@@ -104,7 +104,7 @@ const COLOR_ACCESSIBLE_NAMES = {
 };
 
 const PROP_GROUPS = {
-  appearance: { label: "Apariencia", props: ["size", "color", "variant", "shape", "orientation", "appearance", "underline", "presence", "hourCycle"] },
+  appearance: { label: "Apariencia", props: ["size", "color", "variant", "shape", "orientation", "appearance", "underline", "hourCycle"] },
   state: { label: "Estado", props: ["disabled", "loading", "fullWidth", "invalid", "required", "indeterminate"] },
   behavior: { label: "Comportamiento", props: ["clearButton", "passwordToggle", "dismissible", "showValueTooltip", "stickyHeader", "closeOnScroll", "showCloseButton", "interactive", "showArrow", "collapsible", "center", "animated", "placement", "position", "type", "trigger", "outsideClick", "closeOnEscape", "selectionMode", "optional"] },
 };
@@ -143,10 +143,6 @@ const PROP_TYPES = {
   orientation: { label: "Orientación", options: ["horizontal", "vertical"] },
   appearance: { label: "Apariencia", options: ["text", "button"] },
   underline: { label: "Subrayado", options: ["always", "hover", "none"] },
-  presence: {
-    label: "Presencia",
-    options: ["off", "online", "away", "busy", "offline"],
-  },
   clearButton: { label: "Botón limpiar", type: "boolean" },
   passwordToggle: { label: "Toggle contraseña", type: "boolean" },
   invalid: { label: "Inválido", type: "boolean" },
@@ -202,7 +198,6 @@ const DEFAULTS = {
   "aria-label": "Valor del rango",
   appearance: "text",
   underline: "hover",
-  presence: "off",
   center: false,
   animated: true,
   outsideClick: true,
@@ -212,18 +207,42 @@ const DEFAULTS = {
   count: 10,
 };
 
+const CODE_DEFAULTS = {
+  button: {
+    size: "md",
+    color: "neutral",
+    variant: "soft",
+    shape: "default",
+    fullWidth: false,
+    loading: false,
+    disabled: false,
+  },
+  accordion: { collapsible: true },
+  "data-table": { stickyHeader: true },
+  "time-picker": { clearButton: true },
+  range: { showValueTooltip: true },
+  popover: { showArrow: true },
+  modal: { closeOnEscape: true, outsideClick: true, showCloseButton: true },
+  drawer: { closeOnEscape: true, outsideClick: true, showCloseButton: true },
+  container: { center: true },
+};
+
 const CHILDREN_EXAMPLES = {
   button: "Botón",
   badge: "Etiqueta",
   "button-group": `<Button>Uno</Button>\n<Button>Dos</Button>\n<Button>Tres</Button>`,
   link: "Texto del enlace",
-  select: `<option value="1">Opción A</option>\n<option value="2">Opción B</option>`,
+  select:
+    `<option value="1">Opción A</option>\n` +
+    `<option value="2">Opción B</option>\n` +
+    `<option value="3">Opción C</option>`,
   breadcrumb:
     `<Breadcrumb.Item href="#">Inicio</Breadcrumb.Item>\n` +
-    `<Breadcrumb.Item href="#">Sección</Breadcrumb.Item>`,
-  avatar: `<Avatar.Fallback>UI</Avatar.Fallback>`,
+    `<Breadcrumb.Item href="#">Sección</Breadcrumb.Item>\n` +
+    `<Breadcrumb.Item current>Página</Breadcrumb.Item>`,
+  avatar: `<Avatar.Fallback>ER</Avatar.Fallback>`,
   tooltip: `<Button>Pasa el mouse</Button>`,
-  popover: `<div className="p-3">Contenido del popover.</div>`,
+  popover: `<Button>Abrir popover</Button>`,
   accordion:
     `<Accordion.Item value="1">\n` +
     `  <Accordion.Trigger>Sección 1</Accordion.Trigger>\n` +
@@ -240,6 +259,9 @@ const CHILDREN_EXAMPLES = {
     `</Dropdown.Trigger>\n` +
     `<Dropdown.Content>\n` +
     `  <Dropdown.Item>Perfil</Dropdown.Item>\n` +
+    `  <Dropdown.Item>Configuración</Dropdown.Item>\n` +
+    `  <Dropdown.Separator />\n` +
+    `  <Dropdown.Item>Cerrar sesión</Dropdown.Item>\n` +
     `</Dropdown.Content>`,
   modal:
     `<Modal.Trigger>\n` +
@@ -247,9 +269,12 @@ const CHILDREN_EXAMPLES = {
     `</Modal.Trigger>\n` +
     `<Modal.Content>\n` +
     `  <Modal.Header>\n` +
-    `    <Modal.Title>Título</Modal.Title>\n` +
+    `    <Modal.Title>Título del modal</Modal.Title>\n` +
     `  </Modal.Header>\n` +
-    `  <Modal.Body>Contenido.</Modal.Body>\n` +
+    `  <Modal.Body>Contenido del modal.</Modal.Body>\n` +
+    `  <Modal.Actions>\n` +
+    `    <Modal.Action>Cerrar</Modal.Action>\n` +
+    `  </Modal.Actions>\n` +
     `</Modal.Content>`,
   drawer:
     `<Drawer.Trigger>\n` +
@@ -257,17 +282,20 @@ const CHILDREN_EXAMPLES = {
     `</Drawer.Trigger>\n` +
     `<Drawer.Content>\n` +
     `  <Drawer.Header>\n` +
-    `    <Drawer.Title>Título</Drawer.Title>\n` +
+    `    <Drawer.Title>Título del panel</Drawer.Title>\n` +
     `  </Drawer.Header>\n` +
-    `  <Drawer.Body>Contenido.</Drawer.Body>\n` +
+    `  <Drawer.Body>Contenido del panel.</Drawer.Body>\n` +
+    `  <Drawer.Actions>\n` +
+    `    <Drawer.Action>Cerrar</Drawer.Action>\n` +
+    `  </Drawer.Actions>\n` +
     `</Drawer.Content>`,
   "form-control": `<Label>Nombre</Label>\n<Input placeholder="Ingresa tu nombre" />`,
   label: "Texto de etiqueta",
   container: "Contenido del contenedor",
   card:
-    `<Card.Header>Título</Card.Header>\n` +
-    `<Card.Body>Contenido</Card.Body>\n` +
-    `<Card.Footer>Pie</Card.Footer>`,
+    `<Card.Header>Título de tarjeta</Card.Header>\n` +
+    `<Card.Body>Contenido de la tarjeta.</Card.Body>\n` +
+    `<Card.Footer>Pie de tarjeta</Card.Footer>`,
   divider: "",
 };
 
@@ -285,13 +313,7 @@ const COMPONENT_CONFIG = {
     sizeOptions: SIZE_OPTIONS_FULL,
     variantOptions: VARIANT_OPTIONS_SOG,
     shapeOptions: SHAPE_OPTIONS_BUTTON,
-    preview: (p) => (
-      <div className="flex flex-wrap items-center gap-3">
-        <Button {...p}>Botón</Button>
-        <Button {...p}><PlusIcon className="size-4" />Icono</Button>
-        <Button {...p} shape="square" aria-label="Añadir"><PlusIcon className="size-4" /></Button>
-      </div>
-    ),
+    preview: (p) => <Button {...p}>Botón</Button>,
   },
   badge: {
     props: ["size", "color", "variant"],
@@ -313,6 +335,7 @@ const COMPONENT_CONFIG = {
   },
   link: {
     props: ["color", "appearance", "underline", "disabled"],
+    codeProps: { href: "#" },
     preview: (p) => (
       <Link {...p} href="#" onClick={(e) => e.preventDefault()}>
         Texto del enlace
@@ -330,17 +353,20 @@ const COMPONENT_CONFIG = {
     ],
     sizeOptions: SIZE_OPTIONS_LG,
     shapeOptions: SHAPE_OPTIONS_INPUT,
+    codeProps: { placeholder: "Escribe algo..." },
     preview: (p) => <Input {...p} placeholder="Escribe algo..." />,
   },
   textarea: {
     props: ["size", "color", "shape", "disabled"],
     sizeOptions: SIZE_OPTIONS_LG,
     shapeOptions: SHAPE_OPTIONS_INPUT,
+    codeProps: { placeholder: "Texto multilínea..." },
     preview: (p) => <Textarea {...p} placeholder="Texto multilínea..." />,
   },
   select: {
     props: ["size", "color", "disabled"],
     sizeOptions: SIZE_OPTIONS_LG,
+    codeProps: { placeholder: "Seleccionar..." },
     preview: (p) => (
       <Select {...p} placeholder="Seleccionar...">
         <option value="1">Opción A</option>
@@ -352,28 +378,32 @@ const COMPONENT_CONFIG = {
   checkbox: {
     props: ["size", "color", "indeterminate", "disabled"],
     sizeOptions: SIZE_OPTIONS_MD,
+    codeProps: { label: "Casilla" },
     preview: (p) => <Checkbox {...p} label="Casilla" />,
   },
   radio: {
     props: ["size", "color", "disabled"],
     sizeOptions: SIZE_OPTIONS_MD,
+    codeProps: {
+      name: "pg-radio",
+      value: "a",
+      defaultChecked: true,
+      label: "Opción A",
+    },
     preview: (p) => (
-      <div className="flex flex-col gap-2">
-        <Radio
-          {...p}
-          name="pg-radio"
-          value="a"
-          defaultChecked
-          label="Opción A"
-        />
-        <Radio {...p} name="pg-radio" value="b" label="Opción B" />
-        <Radio {...p} name="pg-radio" value="c" label="Opción C" />
-      </div>
+      <Radio
+        {...p}
+        name="pg-radio"
+        value="a"
+        defaultChecked
+        label="Opción A"
+      />
     ),
   },
   switch: {
     props: ["size", "color", "disabled"],
     sizeOptions: SIZE_OPTIONS_MD,
+    codeProps: { label: "Interruptor" },
     preview: (p) => <Switch {...p} label="Interruptor" />,
   },
   range: {
@@ -395,70 +425,34 @@ const COMPONENT_CONFIG = {
     ),
   },
   avatar: {
-    props: ["size", "shape", "presence"],
+    props: ["size", "shape"],
     sizeOptions: SIZE_OPTIONS_FULL,
     shapeOptions: SHAPE_OPTIONS_AVATAR,
-    preview: ({ presence, ...p }) => (
-      <div className="flex flex-col items-center gap-6">
-        <div className="flex items-center gap-4">
-          <Avatar {...p}>
-            <Avatar.Image src="https://i.pravatar.cc/48?img=11" alt="Elena Ruiz" />
-            <Avatar.Fallback>ER</Avatar.Fallback>
-            {presence !== "off" && <Avatar.Presence status={presence} />}
-          </Avatar>
-          <UserChip
-            {...p}
-            name="Elena Ruiz"
-            description="elenaruiz@email.com"
-            avatar={
-              <Avatar size="sm">
-                <Avatar.Image src="https://i.pravatar.cc/24?img=11" alt="Elena Ruiz" />
-                <Avatar.Fallback>ER</Avatar.Fallback>
-              </Avatar>
-            }
-            presence={presence !== "off" ? presence : undefined}
-          />
-        </div>
-        <AvatarGroup>
-          <Avatar size="sm" shape="circle">
-            <Avatar.Image src="https://i.pravatar.cc/24?img=45" alt="Ana Rivera" />
-            <Avatar.Fallback>AN</Avatar.Fallback>
-          </Avatar>
-          <Avatar size="sm" shape="circle">
-            <Avatar.Image src="https://i.pravatar.cc/24?img=47" alt="Bruno Rivas" />
-            <Avatar.Fallback>BR</Avatar.Fallback>
-          </Avatar>
-          <Avatar size="sm" shape="circle">
-            <Avatar.Image src="https://i.pravatar.cc/24?img=51" alt="Clara López" />
-            <Avatar.Fallback>CL</Avatar.Fallback>
-          </Avatar>
-          <Avatar size="sm" shape="circle">
-            <Avatar.Image src="https://i.pravatar.cc/24?img=70" alt="Diego Mora" />
-            <Avatar.Fallback>DM</Avatar.Fallback>
-          </Avatar>
-        </AvatarGroup>
-      </div>
+    preview: (p) => (
+      <Avatar {...p}>
+        <Avatar.Fallback>ER</Avatar.Fallback>
+      </Avatar>
     ),
   },
   progress: {
     props: ["size", "color"],
     sizeOptions: SIZE_OPTIONS_LG,
+    codeProps: { value: 60 },
     preview: (p) => <Progress {...p} value={60} />,
   },
   skeleton: {
     props: [],
-    preview: () => (
-      <div className="flex flex-col gap-3" style={{ width: 200 }}>
-        <Skeleton shape="circle" className="size-10" />
-        <Skeleton shape="line" className="h-4" />
-        <Skeleton shape="line" className="h-4 w-3/4" />
-      </div>
-    ),
+    codeProps: { shape: "line", className: "h-4 w-3/4" },
+    preview: () => <Skeleton shape="line" className="h-4 w-3/4" />,
   },
   alert: {
     props: ["color", "variant", "dismissible"],
     variantOptions: VARIANT_OPTIONS_SO,
     colorOptions: ["neutral", "info", "success", "danger", "warning"],
+    codeProps: {
+      title: "Título de alerta",
+      description: "Este es un mensaje de alerta.",
+    },
     preview: (p) => (
       <Alert
         {...p}
@@ -469,6 +463,10 @@ const COMPONENT_CONFIG = {
   },
   "empty-state": {
     props: [],
+    codeProps: {
+      title: "Sin resultados",
+      description: "Ajusta la búsqueda o los filtros.",
+    },
     preview: () => (
       <EmptyState
         title="Sin resultados"
@@ -488,41 +486,36 @@ const COMPONENT_CONFIG = {
   },
   card: {
     props: ["color"],
+    codeProps: { className: "max-w-sm" },
     preview: (p) => (
       <Card {...p} className="max-w-sm">
         <Card.Header>Título de tarjeta</Card.Header>
-        <Card.Body>
-          <p className="text-sm text-neutral-600 dark:text-neutral-400">
-            Contenido de la tarjeta.
-          </p>
-        </Card.Body>
+        <Card.Body>Contenido de la tarjeta.</Card.Body>
         <Card.Footer>Pie de tarjeta</Card.Footer>
       </Card>
     ),
   },
   divider: {
     props: [],
-    preview: () => (
-      <div className="w-full max-w-[400px]">
-        <p className="mb-3 text-sm text-neutral-600 dark:text-neutral-400">
-          Texto antes del divisor
-        </p>
-        <Divider />
-        <p className="mt-3 text-sm text-neutral-600 dark:text-neutral-400">
-          Texto después del divisor
-        </p>
-      </div>
-    ),
+    preview: () => <Divider />,
   },
   stepper: {
     props: ["color", "orientation"],
+    codeProps: {
+      steps: [
+        { title: "Paso 1", description: "Completado" },
+        { title: "Paso 2", description: "En progreso" },
+        { title: "Paso 3", description: "Pendiente" },
+      ],
+      activeStep: 1,
+    },
     preview: (p) => (
       <Stepper
         {...p}
         steps={[
           { title: "Paso 1", description: "Completado" },
           { title: "Paso 2", description: "En progreso" },
-          { title: " Paso 3", description: "Pendiente" },
+          { title: "Paso 3", description: "Pendiente" },
         ]}
         activeStep={1}
       />
@@ -531,6 +524,7 @@ const COMPONENT_CONFIG = {
   tooltip: {
     props: ["placement"],
     placementOptions: PLACEMENT_TOOLTIP,
+    codeProps: { content: "Contenido del tooltip" },
     preview: (p) => (
       <Tooltip {...p} content="Contenido del tooltip">
         <Button>Pasa el mouse</Button>
@@ -540,40 +534,23 @@ const COMPONENT_CONFIG = {
   popover: {
     props: ["placement", "trigger", "interactive", "showArrow"],
     placementOptions: PLACEMENT_TOOLTIP,
+    codeProps: { content: "Contenido del popover." },
     preview: (p) => (
-      <Popover
-        {...p}
-        content={
-          <div className="p-1 text-sm text-neutral-600 dark:text-neutral-400">
-            Contenido del popover.
-          </div>
-        }
-      >
+      <Popover {...p} content="Contenido del popover.">
         <Button>Abrir popover</Button>
       </Popover>
     ),
   },
   accordion: {
     props: ["type", "collapsible"],
+    codeProps: { defaultValue: "1" },
     preview: (p) => (
       <div className="w-full max-w-[400px]">
         <Accordion {...p} defaultValue="1">
           <Accordion.Item value="1">
             <Accordion.Trigger>Sección 1</Accordion.Trigger>
             <Accordion.Content>
-              <p>Contenido de la primera sección del acordeón.</p>
-            </Accordion.Content>
-          </Accordion.Item>
-          <Accordion.Item value="2">
-            <Accordion.Trigger>Sección 2</Accordion.Trigger>
-            <Accordion.Content>
-              <p>Contenido de la segunda sección del acordeón.</p>
-            </Accordion.Content>
-          </Accordion.Item>
-          <Accordion.Item value="3">
-            <Accordion.Trigger>Sección 3</Accordion.Trigger>
-            <Accordion.Content>
-              <p>Contenido de la tercera sección del acordeón.</p>
+              Contenido de la sección.
             </Accordion.Content>
           </Accordion.Item>
         </Accordion>
@@ -583,29 +560,21 @@ const COMPONENT_CONFIG = {
   tabs: {
     props: ["size", "color", "orientation"],
     sizeOptions: SIZE_OPTIONS_FULL,
+    codeProps: { defaultValue: "tab1" },
     preview: (p) => (
       <div style={{ width: 400 }}>
         <Tabs {...p} defaultValue="tab1">
           <Tabs.List>
             <Tabs.Trigger value="tab1">Pestaña 1</Tabs.Trigger>
-            <Tabs.Trigger value="tab2">Pestaña 2</Tabs.Trigger>
-            <Tabs.Trigger value="tab3">Pestaña 3</Tabs.Trigger>
-            <Tabs.Trigger value="tab4">Pestaña 4</Tabs.Trigger>
-            <Tabs.Trigger value="tab5">Pestaña 5</Tabs.Trigger>
-            <Tabs.Trigger value="tab6">Pestaña 6</Tabs.Trigger>
           </Tabs.List>
           <Tabs.Content value="tab1">Contenido de pestaña 1</Tabs.Content>
-          <Tabs.Content value="tab2">Contenido de pestaña 2</Tabs.Content>
-          <Tabs.Content value="tab3">Contenido de pestaña 3</Tabs.Content>
-          <Tabs.Content value="tab4">Contenido de pestaña 4</Tabs.Content>
-          <Tabs.Content value="tab5">Contenido de pestaña 5</Tabs.Content>
-          <Tabs.Content value="tab6">Contenido de pestaña 6</Tabs.Content>
         </Tabs>
       </div>
     ),
   },
   pagination: {
     props: ["count", "color", "disabled"],
+    codeProps: { defaultPage: 1 },
     preview: (p) => <Pagination {...p} count={p.count ?? 10} defaultPage={1} />,
   },
   dropdown: {
@@ -684,6 +653,17 @@ const COMPONENT_CONFIG = {
   },
   "data-table": {
     props: ["color", "stickyHeader", "loading"],
+    codeProps: {
+      columns: [
+        { key: "name", header: "Nombre", sortable: true },
+        { key: "role", header: "Rol" },
+      ],
+      data: [
+        { id: 1, name: "Ana", role: "Ingeniera" },
+        { id: 2, name: "Roberto", role: "Diseñador" },
+        { id: 3, name: "Carlos", role: "Gerente" },
+      ],
+    },
     preview: (p) => (
       <DataTable
         {...p}
@@ -754,25 +734,30 @@ const COMPONENT_CONFIG = {
     props: ["size", "shape"],
     sizeOptions: SIZE_OPTIONS_MD,
     shapeOptions: SHAPE_OPTIONS_AVATAR,
+    codeProps: {
+      name: "Elena Ruiz",
+      src: "https://i.pravatar.cc/120?img=11",
+      initials: "ER",
+      details: {
+        role: "Design Lead",
+        email: "elena@ejemplo.com",
+        username: "elena",
+      },
+      presence: "online",
+    },
     preview: (p) => (
-      <div className="flex flex-col items-center gap-4">
-        <UserChip
-          {...p}
-          name="Elena Ruiz"
-          src="https://i.pravatar.cc/120?img=11"
-          initials="ER"
-          details={{ role: "Design Lead", email: "elena@ejemplo.com", username: "elena" }}
-          presence="online"
-        />
-        <UserChip
-          {...p}
-          name="Carlos López"
-          src="https://i.pravatar.cc/120?img=22"
-          initials="CL"
-          details={{ role: "Desarrollador", email: "carlos@ejemplo.com" }}
-          presence="online"
-        />
-      </div>
+      <UserChip
+        {...p}
+        name="Elena Ruiz"
+        src="https://i.pravatar.cc/120?img=11"
+        initials="ER"
+        details={{
+          role: "Design Lead",
+          email: "elena@ejemplo.com",
+          username: "elena",
+        }}
+        presence="online"
+      />
     ),
   },
 };
@@ -805,6 +790,32 @@ const ALL_ITEMS = WEBSITE_COMPONENT_GROUPS.flatMap((g) =>
   })),
 ).sort((a, b) => a.name.localeCompare(b.name));
 
+class PlaygroundPreviewErrorBoundary extends Component {
+  state = { hasError: false };
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return (
+        <Alert
+          color="danger"
+          title="No se pudo mostrar la vista previa"
+          description="Restablece las propiedades e inténtalo de nuevo."
+        />
+      );
+    }
+
+    return this.props.children;
+  }
+}
+
+function PlaygroundPreview({ config, props }) {
+  return config.preview(props);
+}
+
 function PropControls({ config, currentProps, onChange, onReset, globalRadius, onGlobalRadiusChange, hasRadiusSupport }) {
   const groups = getPropGroups(config?.props ?? []);
   return (
@@ -816,7 +827,7 @@ function PropControls({ config, currentProps, onChange, onReset, globalRadius, o
             const checkboxItems = items.filter((n) => PROP_TYPES[n]?.type === "boolean");
             return (
               <div key={groupKey} className="flex flex-col gap-3">
-                <h2 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
                   {PROP_GROUPS[groupKey].label}
                 </h2>
                 <Show when={selectItems.length > 0}>
@@ -938,7 +949,7 @@ function PropControls({ config, currentProps, onChange, onReset, globalRadius, o
         </For>
         <Show when={hasRadiusSupport}>
           <div className="flex flex-col gap-3">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-400">
               Global
             </h2>
             <div className="flex flex-wrap items-end gap-4">
@@ -976,6 +987,7 @@ function PropControls({ config, currentProps, onChange, onReset, globalRadius, o
 
 export default function PlaygroundPage() {
   const systemTheme = useQuickitTheme();
+  const themeContext = useContext(QuickitThemeContext);
   const [selected, setSelected] = useState(() => {
     if (typeof window === "undefined") return "button";
     const hash = window.location.hash.slice(1);
@@ -995,8 +1007,15 @@ export default function PlaygroundPage() {
     };
   }, [globalRadius]);
 
-  const isDarkPreview =
-    previewTheme === "dark" || (previewTheme === "system" && systemTheme === "dark");
+  const resolvedPreviewTheme =
+    previewTheme === "system" ? systemTheme : previewTheme;
+  const isDarkPreview = resolvedPreviewTheme === "dark";
+  const previewThemeLabel =
+    previewTheme === "system"
+      ? `Sistema, ${isDarkPreview ? "oscuro" : "claro"}`
+      : isDarkPreview
+        ? "Oscuro"
+        : "Claro";
 
   const selectComponent = (slug) => {
     setSelected(slug);
@@ -1028,6 +1047,9 @@ export default function PlaygroundPage() {
     });
     return result;
   }, [config, props]);
+  const constrainFullWidthPreview =
+    currentProps.fullWidth &&
+    (selected === "button" || selected === "button-group");
 
   const [filter, setFilter] = useState("");
   const filteredGroups = useMemo(() => {
@@ -1057,26 +1079,29 @@ export default function PlaygroundPage() {
   const updateProp = (name, value) =>
     setProps((prev) => ({ ...prev, [name]: value }));
 
-  const generatedCode = useMemo(() => {
-    const info = componentInfo;
-    const tagName = info?.name || selected;
-    const visibleProps = Object.entries(currentProps);
-    const propsStr = visibleProps
-      .map(([k, v]) => {
-        if (v === true) return k;
-        return `${k}="${v}"`;
-      })
-      .join(" ");
-    const hasChildren = CHILDREN_EXAMPLES[selected];
-    if (hasChildren) {
-      const childrenText = hasChildren
-        .split("\n")
-        .map((line) => `  ${line}`)
-        .join("\n");
-      return `import { ${tagName} } from "quickit-ui"\n\n<${tagName}${propsStr ? ` ${propsStr}` : ""}>\n${childrenText}\n</${tagName}>`;
+  const generatedCodeResult = useMemo(() => {
+    const tagName = componentInfo?.name || selected;
+    const codeProps = { ...config?.codeProps, ...currentProps };
+
+    try {
+      return {
+        code: serializePlaygroundCode({
+          componentName: tagName,
+          props: codeProps,
+          allowedProps: [
+            ...(config?.props ?? []),
+            ...Object.keys(config?.codeProps ?? {}),
+          ],
+          defaults: CODE_DEFAULTS[selected],
+          children: config?.children ?? CHILDREN_EXAMPLES[selected],
+        }),
+        error: null,
+      };
+    } catch (error) {
+      if (!(error instanceof Error)) throw error;
+      return { code: null, error: error.message };
     }
-    return `import { ${tagName} } from "quickit-ui"\n\n<${tagName}${propsStr ? ` ${propsStr}` : ""} />`;
-  }, [selected, currentProps, componentInfo]);
+  }, [selected, currentProps, componentInfo, config]);
 
   return (
     <WebsiteLayout
@@ -1086,6 +1111,8 @@ export default function PlaygroundPage() {
             <Input
               type="search"
               placeholder="Filtrar componentes..."
+              name="playground-component-filter"
+              aria-label="Filtrar componentes"
               value={filter}
               onChange={(e) => setFilter(e.target.value)}
               clearButton
@@ -1093,7 +1120,7 @@ export default function PlaygroundPage() {
           </div>
           <div className="flex flex-col gap-0.5">
             <Show when={!!filter && filteredGroups.length === 0}>
-              <p className="px-3 py-2 text-sm text-neutral-400 dark:text-neutral-500">
+              <p className="px-3 py-2 text-sm text-neutral-600 dark:text-neutral-400">
                 Sin resultados
               </p>
             </Show>
@@ -1156,42 +1183,68 @@ export default function PlaygroundPage() {
               }
             >
               {config ? (
-                <div className="relative">
+                <div
+                  className="relative"
+                  role="region"
+                  aria-label={`Vista previa de ${componentInfo.name}`}
+                >
                   <div
                     className={cn(
-                      "relative flex min-h-[200px] items-center justify-center overflow-hidden rounded-xl border-2 border-dashed p-8",
+                      "relative flex min-h-[200px] items-center justify-center overflow-hidden rounded-lg border p-8",
                       isDarkPreview
                         ? "border-neutral-700 bg-neutral-800"
-                        : "border-neutral-200 bg-neutral-50 dark:border-neutral-700 dark:bg-neutral-800",
+                        : "border-neutral-200 bg-neutral-50",
                     )}
                     style={{ "--qk-radius": normalizeQuickitRadius(globalRadius) }}
                   >
-                    {/* Fondo decorativo con patrón de puntos */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0"
-                      style={{
-                        backgroundImage:
-                          "radial-gradient(circle, rgb(120 120 120) 1px, transparent 1px)",
-                        backgroundSize: "16px 16px",
-                        opacity: isDarkPreview ? 0.3 : 0.5,
-                      }}
-                    />
-                    <div className={cn("relative z-10", isDarkPreview && "dark")}>
-                      {config.preview(currentProps)}
-                    </div>
+                    <QuickitThemeContext.Provider
+                      value={{ ...themeContext, theme: resolvedPreviewTheme }}
+                    >
+                      <div
+                        className={cn(
+                          "relative z-10",
+                          isDarkPreview && "dark",
+                          constrainFullWidthPreview && "w-full max-w-md",
+                        )}
+                      >
+                        <PlaygroundPreviewErrorBoundary
+                          key={`${selected}-${JSON.stringify(currentProps)}`}
+                        >
+                          <PlaygroundPreview config={config} props={currentProps} />
+                        </PlaygroundPreviewErrorBoundary>
+                      </div>
+                    </QuickitThemeContext.Provider>
                   </div>
-                  <button
-                    type="button"
+                  <Button
+                    size="sm"
+                    shape="circle"
+                    color={isDarkPreview ? "dark" : "light"}
+                    variant="outline"
+                    activeMotion={false}
+                    className="absolute right-3 top-3 z-20"
+                    aria-label={`Cambiar tema de vista previa. Actual: ${previewThemeLabel}`}
                     onClick={() =>
                       setPreviewTheme((t) =>
                         t === "light" ? "dark" : t === "dark" ? "system" : "light",
                       )
                     }
-                    className="absolute right-3 top-3 z-10 flex size-7 items-center justify-center rounded-md border border-neutral-200 bg-white/80 text-neutral-500 backdrop-blur transition-colors hover:bg-neutral-100 dark:border-neutral-700 dark:bg-neutral-800/80 dark:text-neutral-400 dark:hover:bg-neutral-700"
-                    title={isDarkPreview ? "Tema: oscuro" : "Tema: claro"}
+                    title={`Tema de vista previa: ${previewThemeLabel}`}
                   >
-                    {previewTheme === "dark" ? (
+                    {previewTheme === "system" ? (
+                      <svg
+                        aria-hidden="true"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="size-3.5"
+                      >
+                        <rect x="3" y="4" width="18" height="13" rx="2" />
+                        <path d="M8 21h8M12 17v4" />
+                      </svg>
+                    ) : isDarkPreview ? (
                       <svg aria-hidden="true" viewBox="0 0 384 512" className="size-3.5">
                         <path fill="currentColor" d="M223.5 32C100 32 0 132.3 0 256S100 480 223.5 480c60.6 0 115.5-24.2 155.8-63.4 5-4.9 6.3-12.5 3.1-18.7s-10.1-9.7-17-8.5c-9.8 1.7-19.8 2.6-30.1 2.6-96.9 0-175.5-78.8-175.5-176 0-65.8 36-123.1 89.3-153.3 6.1-3.5 9.2-10.5 7.7-17.3s-7.3-11.9-14.3-12.5c-6.3-.5-12.6-.8-19-.8z" />
                       </svg>
@@ -1200,7 +1253,7 @@ export default function PlaygroundPage() {
                         <path fill="currentColor" d="M361.5 1.2c5 2.1 8.6 6.6 9.6 11.9L391 121l107.9 19.8c5.3 1 9.8 4.6 11.9 9.6s1.5 10.7-1.6 15.2L446.9 256l62.3 90.3c3.1 4.5 3.7 10.2 1.6 15.2s-6.6 8.6-11.9 9.6L391 391l-19.9 107.9c-1 5.3-4.6 9.8-9.6 11.9s-10.7 1.5-15.2-1.6L256 446.9l-90.3 62.3c-4.5 3.1-10.2 3.7-15.2 1.6s-8.6-6.6-9.6-11.9L121 391 13.1 371.1c-5.3-1-9.8-4.6-11.9-9.6s-1.5-10.7 1.6-15.2L65.1 256 2.8 165.7c-3.1-4.5-3.7-10.2-1.6-15.2s6.6-8.6 11.9-9.6L121 121l19.9-107.9c1-5.3 4.6-9.8 9.6-11.9s10.7-1.5 15.2 1.6L256 65.1 346.3 2.8c4.5-3.1 10.2-3.7 15.2-1.6z" />
                       </svg>
                     )}
-                  </button>
+                  </Button>
                 </div>
               ) : (
                 <EmptyState
@@ -1221,7 +1274,18 @@ export default function PlaygroundPage() {
             />
 
             <Show when={config && !isLogic}>
-              <WebsiteCodeBlock code={generatedCode} language="jsx" />
+              {generatedCodeResult.error ? (
+                <Alert
+                  color="danger"
+                  title="No se pudo generar el código"
+                  description={generatedCodeResult.error}
+                />
+              ) : (
+                <WebsiteCodeBlock
+                  code={generatedCodeResult.code}
+                  language="jsx"
+                />
+              )}
             </Show>
 
             <Show when={config?.props?.length > 0}>

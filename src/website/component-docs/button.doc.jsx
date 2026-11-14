@@ -1,7 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Button } from "@/lib";
+import { Button, Input, Label } from "@/lib";
 import { QUICKIT_BUTTON_SHAPES, QUICKIT_BUTTON_VARIANTS, QUICKIT_CONTROL_SIZES, QUICKIT_SEMANTIC_COLORS } from "@/lib/tokens";
-import { WEBSITE_BUTTON_DOC } from "@/website/docs-content";
+import { BUTTON_REFERENCE_DOC } from "./button-reference";
 const BUTTON_PREVIEW_CODE = `import { Button } from "quickit-ui";
 
 export function ButtonPreview() {
@@ -16,40 +16,40 @@ function ButtonPreviewCanvas() {
 }
 export const buttonDoc = {
   name: "Button",
-  description: WEBSITE_BUTTON_DOC.description,
+  description: BUTTON_REFERENCE_DOC.description,
   previewCode: BUTTON_PREVIEW_CODE,
   preview: <ButtonPreviewCanvas />,
-  installCode: WEBSITE_BUTTON_DOC.installCode,
+  installCode: BUTTON_REFERENCE_DOC.installCode,
   examples: [{
     id: "ejemplos-formulario",
     title: "Formulario de acción",
     description: "Ejemplo realista de botones en un formulario con acciones primaria y secundaria.",
     preview: <div className="flex flex-col gap-4 p-4">
         <div className="flex flex-col gap-2">
-          <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">Nombre</label>
-          <input type="text" placeholder="Tu nombre" className="rounded-lg border border-neutral-300 px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100" />
+          <Label htmlFor="button-demo-name">Nombre</Label>
+          <Input id="button-demo-name" placeholder="Tu nombre" />
         </div>
         <div className="flex flex-col gap-2">
-          <label className="text-sm font-medium text-neutral-700 dark:text-neutral-300">Email</label>
-          <input type="email" placeholder="tu@email.com" className="rounded-lg border border-neutral-300 px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100" />
+          <Label htmlFor="button-demo-email">Email</Label>
+          <Input id="button-demo-email" type="email" placeholder="tu@email.com" />
         </div>
         <div className="flex items-center justify-end gap-3 pt-2">
           <Button color="neutral" variant="ghost">Cancelar</Button>
           <Button color="primary" variant="solid">Guardar cambios</Button>
         </div>
       </div>,
-    code: `import { Button } from "quickit-ui";
+    code: `import { Button, Input, Label } from "quickit-ui";
 
 export function ButtonFormulario() {
   return (
     <div className="flex flex-col gap-4 p-4">
       <div className="flex flex-col gap-2">
-        <label className="text-sm font-medium">Nombre</label>
-        <input type="text" placeholder="Tu nombre" className="rounded-lg border px-3 py-2 text-sm" />
+        <Label htmlFor="button-demo-name">Nombre</Label>
+        <Input id="button-demo-name" placeholder="Tu nombre" />
       </div>
       <div className="flex flex-col gap-2">
-        <label className="text-sm font-medium">Email</label>
-        <input type="email" placeholder="tu@email.com" className="rounded-lg border px-3 py-2 text-sm" />
+        <Label htmlFor="button-demo-email">Email</Label>
+        <Input id="button-demo-email" type="email" placeholder="tu@email.com" />
       </div>
       <div className="flex items-center justify-end gap-3 pt-2">
         <Button color="neutral" variant="ghost">Cancelar</Button>
@@ -277,7 +277,7 @@ export function ButtonPressEffect() {
   }, {
     id: "ejemplos-props",
     title: "Props",
-    props: WEBSITE_BUTTON_DOC.props,
-    notes: WEBSITE_BUTTON_DOC.notes
+    props: BUTTON_REFERENCE_DOC.props,
+    notes: BUTTON_REFERENCE_DOC.notes
   }]
 };

@@ -11,7 +11,7 @@ createRoot(document.getElementById("root")).render(
       defaultTheme="system"
       pressEffect="transform"
       // focusRing={{ enabled: false }}
-      lang="en"
+      lang="es"
       storageKey={WEBSITE_THEME_STORAGE_KEY}
     >
       <WebsiteApp />

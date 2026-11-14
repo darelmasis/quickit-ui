@@ -1,26 +1,28 @@
-import { Alert, Badge, Button, EmptyState, toast } from "@/lib";
-import { CopyIcon } from "@/lib/assets/icons";
+import { Alert, Badge, Button, EmptyState } from "@/lib";
+import { useState } from "react";
 
 export function NotificationsInboxFlow() {
+  const [notice, setNotice] = useState("");
+
   return (
     <div className="grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
-      <div className="flex flex-col gap-3 rounded-2xl border border-neutral-200 p-4 dark:border-neutral-800">
-        <h3 className="font-semibold">Inbox operativo</h3>
+      <div className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
+        <h3 className="font-semibold">Actividad reciente</h3>
         <Alert
           color="warning"
           variant="outline"
-          title="Webhook con retraso"
-          description="Se detectó latencia en eventos de facturación."
+          title="Evento pendiente"
+          description="Hay una actualización de facturación por revisar."
         />
         <div className="flex flex-col gap-2">
           {[
-            { id: 1, title: "Nuevo signup", kind: "success" },
+            { id: 1, title: "Nuevo registro", kind: "success" },
             { id: 2, title: "Pago rechazado", kind: "danger" },
             { id: 3, title: "Cambio de plan", kind: "info" },
           ].map((item) => (
             <div
               key={item.id}
-              className="flex items-center justify-between rounded-xl border border-neutral-200 px-3 py-2 dark:border-neutral-800"
+              className="flex items-center justify-between rounded-md border border-neutral-200 px-3 py-2 dark:border-neutral-800"
             >
               <span className="text-sm">{item.title}</span>
               <Badge size="sm" variant="soft" color={item.kind}>
@@ -31,37 +33,40 @@ export function NotificationsInboxFlow() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-neutral-200 p-4 dark:border-neutral-800">
-        <h3 className="font-semibold">Estado vacío + acciones</h3>
+      <div className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-4 dark:border-neutral-800">
+        <h3 className="font-semibold">Estado vacío</h3>
         <EmptyState align="center">
-          <EmptyState.Icon>
-            <CopyIcon className="size-5" />
-          </EmptyState.Icon>
           <EmptyState.Title>No hay notificaciones pendientes</EmptyState.Title>
           <EmptyState.Description>
-            Cuando llegue algo nuevo aparecerá en este panel.
+            La acción actualiza el mensaje de demostración, sin consultar un servicio.
           </EmptyState.Description>
           <EmptyState.Actions>
             <Button
               size="sm"
               variant="outline"
               color="neutral"
-              onClick={() =>
-                toast({
-                  title: "Inbox sincronizado",
-                  description: "No se detectaron nuevos eventos.",
-                  kind: "success",
-                })
-              }
+              onClick={() => setNotice("La bandeja de ejemplo está actualizada.")}
             >
-              Refrescar
+              Actualizar vista
             </Button>
-            <Button size="sm" color="primary">
-              Configurar reglas
+            <Button
+              size="sm"
+              color="primary"
+              onClick={() => setNotice("La configuración de reglas no está conectada.")}
+            >
+              Ver reglas
             </Button>
           </EmptyState.Actions>
         </EmptyState>
       </div>
+      {notice && (
+        <Alert
+          className="lg:col-span-2"
+          color="info"
+          title="Demostración local"
+          description={notice}
+        />
+      )}
     </div>
   );
 }

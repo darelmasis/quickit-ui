@@ -1,5 +1,8 @@
 import { WEBSITE_ROUTES } from "@/website/site-config";
-import { resolveWebsiteDocsPath } from "@/website/docs-navigation";
+import {
+  isKnownWebsiteDocsPath,
+  resolveWebsiteDocsPath,
+} from "@/website/docs-navigation";
 
 export function normalizeWebsitePathname(pathname) {
   if (!pathname) {
@@ -18,6 +21,21 @@ export function resolveWebsitePath(pathname) {
   return resolveWebsiteDocsPath(normalizedPath);
 }
 
+export function isKnownWebsitePath(pathname) {
+  const normalizedPath = resolveWebsitePath(pathname);
+
+  if (
+    normalizedPath === WEBSITE_ROUTES.landing ||
+    normalizedPath === WEBSITE_ROUTES.docs ||
+    normalizedPath === WEBSITE_ROUTES.examples ||
+    normalizedPath === WEBSITE_ROUTES.playground
+  ) {
+    return true;
+  }
+
+  return isKnownWebsiteDocsPath(normalizedPath);
+}
+
 export function getWebsiteScrollTargetId(hash) {
   if (!hash) {
     return null;
@@ -29,17 +47,70 @@ export function getWebsiteScrollTargetId(hash) {
 export function scrollToWebsiteHash(hash, behavior = "smooth") {
   if (!hash) {
     window.scrollTo({ top: 0, left: 0, behavior });
-    return;
+    return true;
   }
 
   const element = document.getElementById(getWebsiteScrollTargetId(hash));
 
-  if (element) {
-    element.scrollIntoView({ block: "start", behavior });
-    return;
+  if (!element) {
+    return false;
   }
 
-  window.scrollTo({ top: 0, left: 0, behavior });
+  const header = document.querySelector("[data-website-header]");
+  const headerOffset = header?.getBoundingClientRect().bottom ?? 0;
+  const mobileNavigationOffset =
+    document
+      .querySelector("[data-website-mobile-nav]")
+      ?.getBoundingClientRect().bottom ?? 0;
+  const stickyOffset = Math.max(headerOffset, mobileNavigationOffset);
+  const targetTop =
+    element.getBoundingClientRect().top +
+    window.scrollY -
+    Math.max(0, stickyOffset) -
+    8;
+
+  window.scrollTo({ top: Math.max(0, targetTop), left: 0, behavior });
+
+  const heading = element.matches("h1, h2, h3, h4, h5, h6")
+    ? element
+    : element.querySelector("h1, h2, h3, h4, h5, h6") ?? element;
+
+  if (!heading.hasAttribute("tabindex")) {
+    heading.setAttribute("tabindex", "-1");
+  }
+
+  heading.focus({ preventScroll: true });
+  return true;
+}
+
+export function waitForWebsiteHash(hash, behavior = "smooth") {
+  if (!hash || scrollToWebsiteHash(hash, behavior)) {
+    if (!hash) {
+      scrollToWebsiteHash(hash, behavior);
+    }
+
+    return () => {};
+  }
+
+  let timeoutId;
+  const observer = new MutationObserver(() => {
+    if (scrollToWebsiteHash(hash, behavior)) {
+      cleanup();
+    }
+  });
+
+  const cleanup = () => {
+    observer.disconnect();
+    window.clearTimeout(timeoutId);
+  };
+
+  observer.observe(document.documentElement, {
+    childList: true,
+    subtree: true,
+  });
+  timeoutId = window.setTimeout(cleanup, 15000);
+
+  return cleanup;
 }
 
 export function shouldHandleWebsiteClick(event) {

@@ -17,7 +17,7 @@ export default function WebsiteCodeBlock({
       <div className="absolute right-2 top-2 z-10 opacity-0 transition-opacity group-hover:opacity-100">
         <Tooltip content={copied ? "Código copiado" : "Copiar código"} placement="top" showArrow={false}>
           <Button
-            aria-label={copied ? "Codigo copiado" : "Copiar codigo"}
+            aria-label={copied ? "Código copiado" : "Copiar código"}
             title={copied ? "Copiado" : "Copiar"}
             shape="circle"
             size="sm"
