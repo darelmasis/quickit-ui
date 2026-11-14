@@ -116,6 +116,13 @@ export declare const QUICKIT_AVATAR_RADIUS_TOKENS: Record<
   string,
   Record<string, string>
 >;
+export declare const AVATAR_RADIUS_BY_SIZE: Record<
+  string,
+  Record<string, string>
+>;
+export declare const CHECKBOX_RADIUS_BY_SIZE: Record<string, string>;
+export declare const CONTROL_RADIUS_BY_SIZE: Record<string, string>;
+export declare const DEFAULT_CONTROL_RADIUS: string;
 export declare const QUICKIT_EASE_DEFAULT: "cubic-bezier(0.22, 1, 0.36, 1)";
 
 export type QuickitThemeMode = "light" | "dark";
@@ -151,6 +158,7 @@ export type QuickitPressEffect =
   (typeof QUICKIT_PRESS_EFFECTS)[number];
 
 export type QuickitLang = "es" | "en";
+export declare const QuickitLangContext: React.Context<QuickitLang>;
 export declare function useTXT(): Record<string, string | ((...args: unknown[]) => string)>;
 export declare function useQuickitLang(): QuickitLang;
 export declare const TXT_ES: Record<string, string | ((...args: unknown[]) => string)>;
@@ -208,7 +216,34 @@ export interface QuickitThemeConfig {
   radius: string;
   theme: string;
 }
+export declare const QuickitThemeContext: React.Context<QuickitThemeConfig>;
 export declare function resolveQuickitThemeMode(theme: string): string;
+export declare function normalizeQuickitCustomScrollbar(value: unknown): boolean;
+export declare function normalizeQuickitFocusRingConfig(focusRing: unknown): {
+  disabledComponents: QuickitFocusRingComponent[];
+  enabled: boolean;
+};
+export declare function normalizeQuickitPressEffect(pressEffect: unknown): string;
+export declare function normalizeQuickitRadius(value: unknown): string;
+export declare function normalizeQuickitRippleConfig(ripple: unknown): {
+  disabledComponents: QuickitRippleComponent[];
+  enabled: boolean;
+};
+export declare function isQuickitFocusRingEnabled(
+  focusRingConfig:
+    | { disabledComponents: string[]; enabled: boolean }
+    | undefined,
+  component: string,
+): boolean;
+export declare function isQuickitRippleEnabled(
+  rippleConfig:
+    | { disabledComponents: string[]; enabled: boolean }
+    | undefined,
+  component: string,
+): boolean;
+export declare function stripQuickitFocusRingClasses(
+  value: string | string[],
+): string | string[];
 
 export interface QuickitFocusRingConfig {
   disabledComponents?: QuickitFocusRingComponent[];
@@ -425,9 +460,11 @@ export declare const Link: React.ForwardRefExoticComponent<
 export type ButtonGroupOrientation = "horizontal" | "vertical";
 
 export interface ButtonGroupProps extends React.HTMLAttributes<HTMLDivElement> {
+  color?: QuickitSemanticColor;
   fullWidth?: boolean;
   orientation?: ButtonGroupOrientation;
   size?: QuickitControlSize;
+  variant?: QuickitButtonVariant;
 }
 export interface ButtonGroupDividerProps
   extends React.HTMLAttributes<HTMLDivElement> {
@@ -537,7 +574,7 @@ export type AvatarComponent = React.ForwardRefExoticComponent<
 export declare const Avatar: AvatarComponent;
 
 export interface EmptyStateProps
-  extends React.HTMLAttributes<HTMLDivElement> {
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   align?: "center" | "start";
   description?: React.ReactNode;
   icon?: React.ReactNode;
@@ -574,7 +611,8 @@ export type EmptyStateComponent = React.ForwardRefExoticComponent<
 export declare const EmptyState: EmptyStateComponent;
 
 export type AlertDismissReason = "manual" | "auto";
-export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface AlertProps
+  extends Omit<React.HTMLAttributes<HTMLDivElement>, "title"> {
   actions?: React.ReactNode;
   autoDismiss?: number;
   color?: "neutral" | "info" | "success" | "danger" | "warning";

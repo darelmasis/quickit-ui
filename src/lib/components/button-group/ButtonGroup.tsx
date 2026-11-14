@@ -1,13 +1,23 @@
-import { Children, cloneElement, forwardRef, isValidElement } from "react";
+import {
+  Children,
+  cloneElement,
+  forwardRef,
+  isValidElement,
+  type HTMLAttributes,
+} from "react";
 import { cn } from "@/lib/utils";
 import Button from "@/lib/components/button/Button";
 
-function ButtonGroupDivider({ orientation = "horizontal", className }: {
+function ButtonGroupDivider({
+  orientation = "horizontal",
+  className,
+  ...props
+}: HTMLAttributes<HTMLDivElement> & {
   orientation?: "horizontal" | "vertical";
-  className?: string;
 }) {
   return (
     <div
+      {...props}
       aria-hidden="true"
       className={cn(
         "bg-neutral-200 dark:bg-neutral-700",
@@ -152,4 +162,5 @@ const ButtonGroup = forwardRef(function ButtonGroup(
 
 ButtonGroup.Divider = ButtonGroupDivider;
 
+export { ButtonGroupDivider };
 export default ButtonGroup;

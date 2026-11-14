@@ -1,15 +1,21 @@
 import * as React from "react";
 import "quickit-ui/styles.css";
 import {
+  AVATAR_RADIUS_BY_SIZE,
   Alert,
   Avatar,
   AvatarFallback,
   AvatarPresence,
   Badge,
   Button,
+  ButtonGroup,
+  ButtonGroupDivider,
+  CHECKBOX_RADIUS_BY_SIZE,
+  CONTROL_RADIUS_BY_SIZE,
   Checkbox,
   Container,
   DataTable,
+  DEFAULT_CONTROL_RADIUS,
   Default,
   Dropdown,
   Drawer,
@@ -36,7 +42,17 @@ import {
   QUICKIT_STATUS_COLORS,
   QUICKIT_THEME_OPTIONS,
   QuickitProvider,
+  QuickitLangContext,
+  QuickitThemeContext,
   QuickitThemeProvider,
+  isQuickitFocusRingEnabled,
+  isQuickitRippleEnabled,
+  normalizeQuickitCustomScrollbar,
+  normalizeQuickitFocusRingConfig,
+  normalizeQuickitPressEffect,
+  normalizeQuickitRadius,
+  normalizeQuickitRippleConfig,
+  stripQuickitFocusRingClasses,
   useBreakpoint,
   useQuickitFocusRing,
   useQuickitPressEffect,
@@ -58,6 +74,7 @@ import {
   UserChip,
   useDropdown,
   type ButtonProps,
+  type ButtonGroupDividerProps,
   type LinkProps,
   type QuickitBreakpoint,
   type QuickitBreakpoints,
@@ -82,6 +99,12 @@ const buttonProps: ButtonProps = {
   size: QUICKIT_CONTROL_SIZES[1],
   shape: QUICKIT_BUTTON_SHAPES[0],
 };
+const dividerProps: ButtonGroupDividerProps = {
+  id: "named-divider",
+  orientation: "vertical",
+};
+const staticDivider: typeof ButtonGroup.Divider = ButtonGroupDivider;
+const namedDivider: typeof ButtonGroupDivider = ButtonGroup.Divider;
 const linkProps: LinkProps = {
   href: "#",
   appearance: "button",
@@ -100,6 +123,20 @@ const pressEffect: QuickitPressEffect = QUICKIT_PRESS_EFFECTS[0];
 const rippleComponent: QuickitRippleComponent = QUICKIT_RIPPLE_COMPONENTS[0];
 const controllerValue: QuickitThemeControllerValue | null = null;
 const themeOption: QuickitThemeOption = QUICKIT_THEME_OPTIONS[0];
+const focusRingConfig = normalizeQuickitFocusRingConfig(true);
+const rippleConfig = normalizeQuickitRippleConfig(true);
+void AVATAR_RADIUS_BY_SIZE;
+void CHECKBOX_RADIUS_BY_SIZE;
+void CONTROL_RADIUS_BY_SIZE;
+void DEFAULT_CONTROL_RADIUS;
+void QuickitLangContext;
+void QuickitThemeContext;
+void isQuickitFocusRingEnabled(focusRingConfig, "button");
+void isQuickitRippleEnabled(rippleConfig, "button");
+void normalizeQuickitCustomScrollbar(true);
+void normalizeQuickitPressEffect("none");
+void normalizeQuickitRadius("sharp");
+void stripQuickitFocusRingClasses("focus-visible:ring-2");
 
 function DropdownStatePreview() {
   const { open, close } = useDropdown();
@@ -131,6 +168,10 @@ function ConsumerPreviewInner() {
       <span>{String(buttonRipple)}</span>
       <span>{themeSetting}</span>
       <Button {...buttonProps} pressEffect="ripple">Guardar</Button>
+      <ButtonGroup color="primary" variant="outline">
+        <ButtonGroupDivider {...dividerProps} />
+        <ButtonGroup.Divider orientation="horizontal" />
+      </ButtonGroup>
       <Link {...linkProps} ripple={false}>Ir a docs</Link>
       <Badge color="success">Activo</Badge>
       <Alert
@@ -305,4 +346,6 @@ export function ConsumerPreview() {
   );
 }
 
+void staticDivider;
+void namedDivider;
 void React.createElement(ConsumerPreview);

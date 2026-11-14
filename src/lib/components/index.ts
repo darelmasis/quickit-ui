@@ -1,6 +1,9 @@
 export { Avatar, AvatarFallback, AvatarGroup, AvatarImage, AvatarPresence, Initials, UserChip } from "./avatar/Avatar";
 export { getInitials } from "./avatar/get-initials";
-export { default as ButtonGroup } from "./button-group/ButtonGroup";
+export {
+  default as ButtonGroup,
+  ButtonGroupDivider,
+} from "./button-group/ButtonGroup";
 export { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "./accordion/Accordion";
 export { Alert, AlertActions, AlertDescription, AlertTitle } from "./alert/Alert";
 export { Badge } from "./badge/Badge";

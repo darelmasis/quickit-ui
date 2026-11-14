@@ -185,6 +185,8 @@ export function BtnGroupDivider() {
       defaultValue: "undefined",
       description: "Clases adicionales."
     }],
-    notes: ["ButtonGroup.Divider separa secciones dentro del grupo."]
+    notes: [
+      "ButtonGroup.Divider separa secciones dentro del grupo y también está disponible como export ButtonGroupDivider.",
+    ]
   }]
 };
