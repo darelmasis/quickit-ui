@@ -45,6 +45,13 @@ const Stepper = forwardRef(function Stepper({
           const done = index < activeStep;
           const current = index === activeStep;
           const descId = description ? `${uid}-step-desc-${index}` : undefined;
+          const titleId = `${uid}-step-title-${index}`;
+          const statusId = `${uid}-step-status-${index}`;
+          const statusLabel = done
+            ? TXT.STEPPER_STEP_COMPLETED(index + 1, steps.length)
+            : current
+              ? TXT.STEPPER_STEP_CURRENT(index + 1, steps.length)
+              : TXT.STEPPER_STEP_PENDING(index + 1, steps.length);
           const clickable =
             Boolean(onStepChange) && (step?.clickable !== false);
 
@@ -85,13 +92,14 @@ const Stepper = forwardRef(function Stepper({
                   type="button"
                   disabled={!clickable}
                   aria-current={current ? "step" : undefined}
+                  aria-labelledby={`${titleId} ${statusId}`}
                   aria-describedby={descId}
                   className={cn(
                     "flex size-8 sm:size-10 shrink-0 items-center justify-center rounded-full border-2 text-xs sm:text-sm font-semibold transition-colors",
                     done && ui.dotCurrent,
                     current && ui.dotCurrent,
                     !done && !current && ui.dot,
-                    clickable && "cursor-pointer hover:opacity-90",
+                    clickable && "cursor-pointer hover:brightness-95",
                     !clickable && "cursor-default",
                   )}
                   onClick={() => {
@@ -105,9 +113,12 @@ const Stepper = forwardRef(function Stepper({
                   ) : (
                     index + 1
                   )}
+                  <span id={statusId} className="sr-only">
+                    {statusLabel}
+                  </span>
                 </button>
                 <div className={cn("min-w-0", !isVertical && "max-w-[8rem] sm:max-w-[10rem]")}>
-                  <div className={cn("text-xs sm:text-sm font-medium", current ? ui.titleCurrent : ui.title)}>{title}</div>
+                  <div id={titleId} className={cn("text-xs sm:text-sm font-medium", current ? ui.titleCurrent : ui.title)}>{title}</div>
                   {description ? (
                     <p id={descId} className={cn("mt-0.5 text-[0.7rem] sm:text-xs", current ? ui.descriptionCurrent : ui.description)}>{description}</p>
                   ) : null}

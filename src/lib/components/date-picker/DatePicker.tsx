@@ -647,7 +647,7 @@ export const DatePicker = forwardRef(function DatePicker(
         aria-expanded={calendarOpen}
         disabled={resolvedDisabled}
         className={cn(
-          "absolute right-2 top-1/2 z-[1] -translate-y-1/2 rounded-md p-0.5 text-neutral-500 dark:text-neutral-400",
+          "absolute right-2 top-1/2 z-[1] -translate-y-1/2 rounded-md p-1 text-neutral-500 dark:text-neutral-400",
           "pointer-events-auto hover:text-neutral-700 dark:hover:text-neutral-200",
         )}
         onClick={(e) => {

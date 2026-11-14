@@ -44,6 +44,12 @@ export const TXT_ES = {
   MODAL_FALLBACK_LABEL: "Modal",
   DRAWER_FALLBACK_LABEL: "Drawer",
   STEPPER_LABEL: "Progreso",
+  STEPPER_STEP_COMPLETED: (step: number, total: number) =>
+    `Paso ${step} de ${total}, completado`,
+  STEPPER_STEP_CURRENT: (step: number, total: number) =>
+    `Paso actual ${step} de ${total}`,
+  STEPPER_STEP_PENDING: (step: number, total: number) =>
+    `Paso ${step} de ${total}, pendiente`,
   AM: "AM",
   PM: "PM",
   MONTHS_SHORT: [

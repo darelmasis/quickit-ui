@@ -1,4 +1,5 @@
 import { fireEvent, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Range } from "@/lib";
 import { renderWithProvider } from "./test-utils";
@@ -59,8 +60,7 @@ describe("Range", () => {
     renderWithProvider(<Range defaultValue={40} step={5} onValueChange={onValueChange} />);
 
     const input = screen.getByRole("slider");
-    const root = input.parentElement;
-    fireEvent.wheel(root, { deltaY: -120 });
+    fireEvent.wheel(input, { deltaY: -120 });
     expect(onValueChange).toHaveBeenLastCalledWith(45);
   });
 
@@ -72,14 +72,13 @@ describe("Range", () => {
     );
 
     const input = screen.getByRole("slider");
-    const root = input.parentElement;
     const wheelEvent = new WheelEvent("wheel", {
       bubbles: true,
       cancelable: true,
       deltaY: -120,
     });
 
-    root.dispatchEvent(wheelEvent);
+    input.dispatchEvent(wheelEvent);
 
     expect(wheelEvent.defaultPrevented).toBe(false);
     expect(onValueChange).not.toHaveBeenCalled();
@@ -105,7 +104,9 @@ describe("Range", () => {
     expect(input.value).toBe("55");
   });
 
-  it("diferencia accesiblemente los thumbs en modo dual", () => {
+  it("diferencia accesiblemente los thumbs y su orden de foco en modo dual", async () => {
+    const user = userEvent.setup();
+
     renderWithProvider(
       <>
         <span id="range-label">Precio</span>
@@ -117,12 +118,45 @@ describe("Range", () => {
       </>,
     );
 
-    expect(
-      screen.getByRole("slider", { name: /precio valor mínimo/i }),
-    ).toBeTruthy();
-    expect(
-      screen.getByRole("slider", { name: /precio valor máximo/i }),
-    ).toBeTruthy();
+    const startSlider = screen.getByRole("slider", {
+      name: /precio valor mínimo/i,
+    });
+    const endSlider = screen.getByRole("slider", {
+      name: /precio valor máximo/i,
+    });
+
+    await user.tab();
+    expect(document.activeElement).toBe(startSlider);
+    await user.tab();
+    expect(document.activeElement).toBe(endSlider);
+  });
+
+  it("expone un nombre accesible y permite enfocar el slider con teclado", async () => {
+    const user = userEvent.setup();
+
+    renderWithProvider(
+      <>
+        <span id="volume-label">Volumen</span>
+        <Range
+          aria-labelledby="volume-label"
+          min={0}
+          max={100}
+          step={5}
+          defaultValue={40}
+        />
+      </>,
+    );
+
+    const slider = screen.getByRole("slider", { name: "Volumen" });
+    await user.tab();
+
+    expect(document.activeElement).toBe(slider);
+  });
+
+  it("expone el estado disabled del slider", () => {
+    renderWithProvider(<Range aria-label="Volumen" disabled defaultValue={40} />);
+
+    expect(screen.getByRole("slider", { name: "Volumen" }).disabled).toBe(true);
   });
 
   it("serializa ambos valores en formularios cuando recibe name en modo dual", () => {

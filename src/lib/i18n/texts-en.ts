@@ -46,6 +46,12 @@ export const TXT_EN: TXTType = {
   MODAL_FALLBACK_LABEL: "Modal",
   DRAWER_FALLBACK_LABEL: "Drawer",
   STEPPER_LABEL: "Progress",
+  STEPPER_STEP_COMPLETED: (step: number, total: number) =>
+    `Step ${step} of ${total}, completed`,
+  STEPPER_STEP_CURRENT: (step: number, total: number) =>
+    `Current step, ${step} of ${total}`,
+  STEPPER_STEP_PENDING: (step: number, total: number) =>
+    `Step ${step} of ${total}, pending`,
   AM: "AM",
   PM: "PM",
   MONTHS_SHORT: [
