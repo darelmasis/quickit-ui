@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { For, Link, Input, Show } from "@/lib";
 import WebsiteLayout from "@/website/components/WebsiteLayout";
 import WebsiteSidebar from "@/website/components/WebsiteSidebar";
@@ -9,6 +9,64 @@ import {
 import FlowErrorBoundary from "@/website/examples/components/FlowErrorBoundary";
 import FlowSection from "@/website/examples/components/FlowSection";
 import { EXAMPLE_FLOWS } from "@/website/examples/flows";
+
+function FlowPlaceholder({ loading = false }) {
+  return (
+    <div
+      role={loading ? "status" : undefined}
+      aria-hidden={loading ? undefined : true}
+      className="min-h-48 rounded-lg bg-neutral-100/70 dark:bg-neutral-900/70"
+    >
+      {loading && (
+        <span className="sr-only">Cargando ejemplo...</span>
+      )}
+    </div>
+  );
+}
+
+function LazyFlow({ children }) {
+  const containerRef = useRef(null);
+  const [isNearViewport, setIsNearViewport] = useState(
+    () => typeof IntersectionObserver === "undefined",
+  );
+
+  useEffect(() => {
+    const container = containerRef.current;
+
+    if (!container || isNearViewport) {
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "600px 0px" },
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [isNearViewport]);
+
+  return (
+    <div
+      ref={containerRef}
+      aria-busy={!isNearViewport}
+      className="min-h-48"
+    >
+      {isNearViewport ? (
+        <Suspense fallback={<FlowPlaceholder loading />}>
+          {children}
+        </Suspense>
+      ) : (
+        <FlowPlaceholder />
+      )}
+    </div>
+  );
+}
 
 function ExamplesSidebar() {
   const [filter, setFilter] = useState("");
@@ -33,25 +91,27 @@ function ExamplesSidebar() {
           clearButton
         />
       </div>
-      <p className={SIDEBAR_GROUP_CLASSES}>Flujos reales</p>
-      <div className="mt-3 flex flex-col gap-0.5" role="tablist">
-        <Show when={filteredFlows.length === 0}>
-          <p className="px-3 py-2 text-sm text-neutral-400 dark:text-neutral-500">
-            Sin resultados
-          </p>
-        </Show>
-        <For each={filteredFlows}>
-          {(flow) => (
-            <Link
-              key={flow.id}
-              href={`#${flow.id}`}
-              className={sidebarLinkCn(false)}
-            >
-              {flow.label}
-            </Link>
-          )}
-        </For>
-      </div>
+      <nav aria-label="Navegación de flujos reales">
+        <p className={SIDEBAR_GROUP_CLASSES}>Flujos reales</p>
+        <div className="mt-3 flex flex-col gap-0.5">
+          <Show when={filteredFlows.length === 0}>
+            <p className="px-3 py-2 text-sm text-neutral-400 dark:text-neutral-500">
+              Sin resultados
+            </p>
+          </Show>
+          <For each={filteredFlows}>
+            {(flow) => (
+              <Link
+                key={flow.id}
+                href={`#${flow.id}`}
+                className={sidebarLinkCn(false)}
+              >
+                {flow.label}
+              </Link>
+            )}
+          </For>
+        </div>
+      </nav>
     </WebsiteSidebar>
   );
 }
@@ -98,7 +158,9 @@ export default function ExamplesPage() {
                 description={flow.description}
               >
                 <FlowErrorBoundary flowId={flow.id}>
-                  <FlowComponent />
+                  <LazyFlow>
+                    <FlowComponent />
+                  </LazyFlow>
                 </FlowErrorBoundary>
               </FlowSection>
             );

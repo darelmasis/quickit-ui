@@ -91,6 +91,18 @@ const COLOR_SWATCH_MAP = {
   dark: "bg-neutral-800",
 };
 
+const COLOR_ACCESSIBLE_NAMES = {
+  primary: "primario",
+  secondary: "secundario",
+  neutral: "neutro",
+  success: "de éxito",
+  danger: "de peligro",
+  warning: "de advertencia",
+  info: "de información",
+  light: "claro",
+  dark: "oscuro",
+};
+
 const PROP_GROUPS = {
   appearance: { label: "Apariencia", props: ["size", "color", "variant", "shape", "orientation", "appearance", "underline", "presence", "hourCycle"] },
   state: { label: "Estado", props: ["disabled", "loading", "fullWidth", "invalid", "required", "indeterminate"] },
@@ -788,9 +800,9 @@ function PropControls({ config, currentProps, onChange, onReset, globalRadius, o
             const checkboxItems = items.filter((n) => PROP_TYPES[n]?.type === "boolean");
             return (
               <div key={groupKey} className="flex flex-col gap-3">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+                <h2 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
                   {PROP_GROUPS[groupKey].label}
-                </h4>
+                </h2>
                 <Show when={selectItems.length > 0}>
                   <div className="flex flex-wrap items-end gap-4">
                     <For each={selectItems}>
@@ -810,18 +822,25 @@ function PropControls({ config, currentProps, onChange, onReset, globalRadius, o
                                     ? config.placementOptions
                                     : undefined;
 
-                        return (
-                          <label
-                            key={propName}
-                            className="flex flex-col gap-1 text-xs text-neutral-500"
-                          >
-                            {schema.label || propName}
-                            {propName === "color" ? (
-                              <div className="flex flex-wrap items-center gap-1.5">
+                        if (propName === "color") {
+                          const label = schema.label || propName;
+                          return (
+                            <div
+                              key={propName}
+                              className="flex flex-col gap-1 text-xs text-neutral-500"
+                            >
+                              <span>{label}</span>
+                              <div
+                                role="group"
+                                aria-label={label}
+                                className="flex flex-wrap items-center gap-1.5"
+                              >
                                 {(options ?? schema.options).map((opt) => (
                                   <Tooltip key={opt} content={opt} placement="top" showArrow={false}>
                                     <button
                                       type="button"
+                                      aria-label={`Seleccionar el color ${COLOR_ACCESSIBLE_NAMES[opt] ?? opt}`}
+                                      aria-pressed={value === opt}
                                       onClick={() => onChange(propName, opt)}
                                       className={cn(
                                         "size-6 rounded-full transition-all duration-150",
@@ -834,7 +853,17 @@ function PropControls({ config, currentProps, onChange, onReset, globalRadius, o
                                   </Tooltip>
                                 ))}
                               </div>
-                            ) : schema.type === "number" ? (
+                            </div>
+                          );
+                        }
+
+                        return (
+                          <label
+                            key={propName}
+                            className="flex flex-col gap-1 text-xs text-neutral-500"
+                          >
+                            {schema.label || propName}
+                            {schema.type === "number" ? (
                               <input
                                 type="number"
                                 min={schema.min}
@@ -886,9 +915,9 @@ function PropControls({ config, currentProps, onChange, onReset, globalRadius, o
         </For>
         <Show when={hasRadiusSupport}>
           <div className="flex flex-col gap-3">
-            <h4 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+            <h2 className="text-xs font-semibold uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
               Global
-            </h4>
+            </h2>
             <div className="flex flex-wrap items-end gap-4">
               <label className="flex flex-col gap-1 text-xs text-neutral-500">
                 Radio (border-radius)

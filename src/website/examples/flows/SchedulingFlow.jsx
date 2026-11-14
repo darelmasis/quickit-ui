@@ -1,9 +1,10 @@
 import { Badge, Button, DatePicker, EmptyState, Range, TimePicker } from "@/lib";
 import { CopyIcon } from "@/lib/assets/icons";
-import { useState } from "react";
+import { useId, useState } from "react";
 
 export function SchedulingFlow() {
   const [duration, setDuration] = useState(45);
+  const durationLabelId = useId();
 
   return (
     <div className="grid gap-4 lg:grid-cols-[1fr_0.9fr]">
@@ -15,12 +16,21 @@ export function SchedulingFlow() {
         </div>
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between">
-            <p className="text-sm text-neutral-500 dark:text-neutral-400">Duración (minutos)</p>
+            <p id={durationLabelId} className="text-sm text-neutral-500 dark:text-neutral-400">
+              Duración (minutos)
+            </p>
             <Badge variant="soft" color="primary">
               {duration} min
             </Badge>
           </div>
-          <Range value={duration} min={15} max={120} step={15} onValueChange={setDuration} />
+          <Range
+            aria-labelledby={durationLabelId}
+            value={duration}
+            min={15}
+            max={120}
+            step={15}
+            onValueChange={setDuration}
+          />
         </div>
         <Button color="primary">Reservar ventana</Button>
       </div>

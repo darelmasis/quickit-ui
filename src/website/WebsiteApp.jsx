@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Default, Match, RenderSwitch } from "@/lib";
 import { WEBSITE_ROUTES, getWebsiteSection } from "@/website/site-config";
 import WebsiteHeader from "@/website/components/WebsiteHeader";
@@ -9,10 +9,13 @@ import {
   shouldHandleWebsiteClick,
 } from "@/website/router";
 import LandingPage from "@/website/sections/LandingPage";
-import DocsPage from "@/website/sections/DocsPage";
-import ExamplesPage from "@/website/sections/ExamplesPage";
-import PlaygroundPage from "@/website/sections/PlaygroundPage";
 import NotFoundPage from "@/website/sections/NotFoundPage";
+
+const DocsPage = lazy(() => import("@/website/sections/DocsPage"));
+const ExamplesPage = lazy(() => import("@/website/sections/ExamplesPage"));
+const PlaygroundPage = lazy(() =>
+  import("@/website/sections/PlaygroundPage"),
+);
 
 export default function WebsiteApp() {
   const [activePath, setActivePath] = useState(() =>
@@ -100,23 +103,35 @@ export default function WebsiteApp() {
   return (
     <div className="min-h-screen bg-white text-neutral-950 dark:bg-neutral-950 dark:text-neutral-50">
       <WebsiteHeader activePath={getWebsiteSection(activePath)} />
-      <RenderSwitch value={getWebsiteSection(activePath)}>
-        <Match when={WEBSITE_ROUTES.landing}>
-          <LandingPage />
-        </Match>
-        <Match when={WEBSITE_ROUTES.docs}>
-          <DocsPage currentPath={activePath} />
-        </Match>
-        <Match when={WEBSITE_ROUTES.examples}>
-          <ExamplesPage />
-        </Match>
-        <Match when={WEBSITE_ROUTES.playground}>
-          <PlaygroundPage />
-        </Match>
-        <Default>
-          <NotFoundPage />
-        </Default>
-      </RenderSwitch>
+      <Suspense
+        fallback={
+          <div
+            role="status"
+            aria-live="polite"
+            className="flex min-h-[calc(100vh-3.5rem)] items-center justify-center text-sm text-neutral-500 dark:text-neutral-400"
+          >
+            Cargando página...
+          </div>
+        }
+      >
+        <RenderSwitch value={getWebsiteSection(activePath)}>
+          <Match when={WEBSITE_ROUTES.landing}>
+            <LandingPage />
+          </Match>
+          <Match when={WEBSITE_ROUTES.docs}>
+            <DocsPage currentPath={activePath} />
+          </Match>
+          <Match when={WEBSITE_ROUTES.examples}>
+            <ExamplesPage />
+          </Match>
+          <Match when={WEBSITE_ROUTES.playground}>
+            <PlaygroundPage />
+          </Match>
+          <Default>
+            <NotFoundPage />
+          </Default>
+        </RenderSwitch>
+      </Suspense>
     </div>
   );
 }

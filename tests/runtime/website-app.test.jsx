@@ -31,7 +31,13 @@ describe("WebsiteApp", () => {
       </QuickitThemeProvider>,
     );
 
-    expect(await screen.findByRole("heading", { name: "Instalación" })).toBeTruthy();
+    expect(
+      await screen.findByRole(
+        "heading",
+        { name: "Instalación" },
+        { timeout: 10000 },
+      ),
+    ).toBeTruthy();
     expect(window.location.pathname).toBe("/docs/installation");
   }, 15000);
 

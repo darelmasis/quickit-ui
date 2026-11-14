@@ -1,10 +1,4 @@
-import { OnboardingAuthFlow } from "./OnboardingAuthFlow";
-import { DashboardTableFlow } from "./DashboardTableFlow";
-import { SettingsThemeFlow } from "./SettingsThemeFlow";
-import { NotificationsInboxFlow } from "./NotificationsInboxFlow";
-import { CheckoutFlow } from "./CheckoutFlow";
-import { SchedulingFlow } from "./SchedulingFlow";
-import { TeamAdminFlow } from "./TeamAdminFlow";
+import { lazy } from "react";
 
 export const EXAMPLE_FLOWS = [
   {
@@ -12,50 +6,78 @@ export const EXAMPLE_FLOWS = [
     label: "Onboarding + Auth",
     title: "Onboarding y autenticación",
     description: "Registro, login y validaciones del inicio de producto.",
-    Component: OnboardingAuthFlow,
+    Component: lazy(() =>
+      import("./OnboardingAuthFlow").then(({ OnboardingAuthFlow }) => ({
+        default: OnboardingAuthFlow,
+      })),
+    ),
   },
   {
     id: "dashboard-table",
     label: "Dashboard + Tabla",
     title: "Dashboard operativo con tabla",
     description: "Filtros, tabla, estados y paginación en un panel real.",
-    Component: DashboardTableFlow,
+    Component: lazy(() =>
+      import("./DashboardTableFlow").then(({ DashboardTableFlow }) => ({
+        default: DashboardTableFlow,
+      })),
+    ),
   },
   {
     id: "settings-theme",
     label: "Settings + Theme",
     title: "Pantalla de ajustes y tema",
     description: "Preferencias reales de UI con confirmaciones y guardado.",
-    Component: SettingsThemeFlow,
+    Component: lazy(() =>
+      import("./SettingsThemeFlow").then(({ SettingsThemeFlow }) => ({
+        default: SettingsThemeFlow,
+      })),
+    ),
   },
   {
     id: "notifications-inbox",
     label: "Notificaciones",
     title: "Inbox de notificaciones de producto",
     description: "Alertas reales, estado vacío y acciones de seguimiento.",
-    Component: NotificationsInboxFlow,
+    Component: lazy(() =>
+      import("./NotificationsInboxFlow").then(
+        ({ NotificationsInboxFlow }) => ({
+          default: NotificationsInboxFlow,
+        }),
+      ),
+    ),
   },
   {
     id: "checkout-payment",
     label: "Checkout",
     title: "Checkout y pago",
     description: "Flujo de pago con pasos, validación y confirmación.",
-    Component: CheckoutFlow,
+    Component: lazy(() =>
+      import("./CheckoutFlow").then(({ CheckoutFlow }) => ({
+        default: CheckoutFlow,
+      })),
+    ),
   },
   {
     id: "scheduling",
     label: "Scheduling",
     title: "Agendado y disponibilidad",
     description: "Date/Time picker + duración + estado sin disponibilidad.",
-    Component: SchedulingFlow,
+    Component: lazy(() =>
+      import("./SchedulingFlow").then(({ SchedulingFlow }) => ({
+        default: SchedulingFlow,
+      })),
+    ),
   },
   {
     id: "team-admin",
     label: "Team Admin",
     title: "Administración de equipo",
     description: "Miembros, roles, acciones y panel lateral de permisos.",
-    Component: TeamAdminFlow,
+    Component: lazy(() =>
+      import("./TeamAdminFlow").then(({ TeamAdminFlow }) => ({
+        default: TeamAdminFlow,
+      })),
+    ),
   },
-
-
 ];
