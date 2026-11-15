@@ -1,14 +1,21 @@
 # Changelog
 
-## [1.9.0] — 2026-11-14
+## [1.9.0] — 2026-11-15
 
 ### Added
 - `ButtonGroupDivider` se exporta directamente desde `quickit-ui`, además de estar disponible como `ButtonGroup.Divider`.
+- `Card` y `Stepper` aceptan `color`; `Progress` acepta `valueText`; `Alert` permite personalizar las props del botón de cierre.
+- `TimePicker` añade etiquetas configurables para el diálogo y sus acciones.
+
+### Changed
+- `TimePicker` reemplaza las listas desplegables de hora y minuto por controles de incremento/decremento y añade el atajo «Ahora».
+- Los textos accesibles de varios controles de formulario se localizan automáticamente según `lang`.
 
 ### Fixed
 - `Stepper`: los pasos anuncian nombre, posición y estado accesibles; se ajusta el contraste de sus variantes.
-- `DatePicker`: se amplía el objetivo táctil del botón que abre el calendario.
-- `Range`: el thumb enfocado muestra un indicador visual al navegar con teclado.
+- `DatePicker`: mejora la previsualización visual de rangos y el área de interacción del calendario.
+- `Range`: se corrigen las etiquetas accesibles de sus controles y la actualización de valores en interacciones de puntero; el thumb enfocado muestra un indicador visual al navegar con teclado.
+- `FormControl` y componentes de formulario: se mantienen sincronizadas las relaciones accesibles entre etiqueta, descripción, mensaje y control.
 
 ## [1.8.1] — 2026-08-02
 
