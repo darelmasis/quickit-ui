@@ -7,7 +7,7 @@ export function EmptyStatePreview() {
   return (
     <EmptyState align="center">
       <EmptyState.Icon>
-        <CopyIcon className="size-5" />
+        <span aria-hidden="true">▧</span>
       </EmptyState.Icon>
       <EmptyState.Title>Sin resultados</EmptyState.Title>
       <EmptyState.Description>Prueba otro filtro.</EmptyState.Description>
@@ -50,13 +50,12 @@ export const emptyStateDoc = {
           </EmptyState.Actions>
         </EmptyState>,
     code: `import { Button, EmptyState } from "quickit-ui";
-import { CopyIcon } from "quickit-ui/icons";
 
 export function EmptyStateBasico() {
   return (
     <EmptyState align="center">
       <EmptyState.Icon>
-        <CopyIcon className="size-5" />
+        <span aria-hidden="true">▧</span>
       </EmptyState.Icon>
       <EmptyState.Title>Sin resultados</EmptyState.Title>
       <EmptyState.Description>Prueba otro filtro.</EmptyState.Description>
@@ -82,13 +81,12 @@ export function EmptyStateBasico() {
           </EmptyState.Actions>
         </EmptyState>,
     code: `import { Button, EmptyState } from "quickit-ui";
-import { CopyIcon } from "quickit-ui/icons";
 
 export function EmptyStateLayout() {
   return (
     <EmptyState align="start">
       <EmptyState.Icon>
-        <CopyIcon className="size-5" />
+        <span aria-hidden="true">▧</span>
       </EmptyState.Icon>
       <EmptyState.Title>Sin proyectos</EmptyState.Title>
       <EmptyState.Description>Comienza creando uno nuevo.</EmptyState.Description>

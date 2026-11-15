@@ -16,7 +16,7 @@ Reducir riesgos para Quickit y para los proyectos que instalan el paquete, sin p
 
 - renderizado de contenido y uso de HTML;
 - URLs, enlaces y atributos de navegación;
-- demos interactivas y playground;
+- demos interactivas y ejemplos de integración;
 - dependencias directas/transitivas;
 - scripts npm y configuración de build;
 - contenido incluido en el tarball;

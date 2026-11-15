@@ -5,7 +5,6 @@ const PROFILE_HREF = "/docs/components/avatar";
 const SETTINGS_HREF = "/examples/flows/settings-theme";
 const SAFE_LINK_PROPS = { onClick: (event) => event.preventDefault() };
 const DROPDOWN_PREVIEW_CODE = `import { Button, Dropdown } from "quickit-ui";
-import { ChevronDownIcon } from "quickit-ui/icons";
 
 export function DropdownPreview() {
   return (
@@ -13,7 +12,7 @@ export function DropdownPreview() {
       <Dropdown.Trigger asChild>
         <Button color="neutral" variant="outline" size="sm">
           Acciones
-          <ChevronDownIcon className="h-3 w-3" />
+          <span aria-hidden="true">⌄</span>
         </Button>
       </Dropdown.Trigger>
       <Dropdown.Content>
@@ -202,8 +201,8 @@ export function DropdownLinks() {
       description: "Callback de apertura."
     }, {
       name: "placement",
-      type: "string",
-      defaultValue: `"bottom-end"`,
+      type: `"top-start" | "top-end" | "bottom-start" | "bottom-end"`,
+      defaultValue: `"bottom-start"`,
       description: "Posición del panel."
     }, {
       name: "offsetX",

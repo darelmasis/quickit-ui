@@ -52,6 +52,20 @@ function normalizeRangeTuple(rawValue, min, max) {
   return [fallback, fallback];
 }
 
+function dispatchRangeValueChange(input, value) {
+  const valueSetter = Object.getOwnPropertyDescriptor(
+    window.HTMLInputElement.prototype,
+    "value",
+  )?.set;
+
+  if (!valueSetter) {
+    throw new Error("No se pudo actualizar el valor del control Range.");
+  }
+
+  valueSetter.call(input, String(value));
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
 const Range = forwardRef(function Range(
   {
     allowWheel = true,
@@ -110,6 +124,21 @@ const Range = forwardRef(function Range(
   ].filter(Boolean).join(" ") || undefined;
   const startThumbLabelId = `${resolvedId}-start-label`;
   const endThumbLabelId = `${resolvedId}-end-label`;
+  const ariaLabelId = `${resolvedId}-aria-label`;
+  const startThumbLabelledBy = [
+    labelledBy,
+    !labelledBy && ariaLabel ? ariaLabelId : null,
+    startThumbLabelId,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const endThumbLabelledBy = [
+    labelledBy,
+    !labelledBy && ariaLabel ? ariaLabelId : null,
+    endThumbLabelId,
+  ]
+    .filter(Boolean)
+    .join(" ");
   const resolvedStartName = startName ?? name;
   const resolvedEndName = endName ?? (name ? `${name}End` : undefined);
   const isVertical = orientation === "vertical";
@@ -281,6 +310,7 @@ const Range = forwardRef(function Range(
       : (pointerEvent.clientX - rect.left) / rect.width;
     const rawValue = min + Math.min(1, Math.max(0, ratio)) * (max - min);
     const nextPointerValue = snapToStep(rawValue, min, max, wheelStep);
+    const sliderInputs = root.querySelectorAll('input[type="range"]');
 
     if (isDual) {
       const closestThumb =
@@ -295,15 +325,15 @@ const Range = forwardRef(function Range(
 
       if (closestThumb === "start") {
         const nextStart = Math.min(nextPointerValue, endValue);
-        emitValue([nextStart, endValue], "start");
+        dispatchRangeValueChange(sliderInputs[0], nextStart);
       } else {
         const nextEnd = Math.max(nextPointerValue, startValue);
-        emitValue([startValue, nextEnd], "end");
+        dispatchRangeValueChange(sliderInputs[1], nextEnd);
       }
       return;
     }
 
-    emitValue(nextPointerValue, "start");
+    dispatchRangeValueChange(sliderInputs[0], nextPointerValue);
   };
 
   const handleWheel = useCallback((event) => {
@@ -404,6 +434,11 @@ const Range = forwardRef(function Range(
     >
       {isDual ? (
         <>
+          {ariaLabel && !labelledBy ? (
+            <span id={ariaLabelId} className="sr-only">
+              {ariaLabel}
+            </span>
+          ) : null}
           <span id={startThumbLabelId} className="sr-only">
             {startLabel}
           </span>
@@ -472,7 +507,7 @@ const Range = forwardRef(function Range(
             name={undefined}
             aria-describedby={describedBy}
             aria-label={undefined}
-            aria-labelledby={labelledBy ? `${labelledBy} ${startThumbLabelId}` : startThumbLabelId}
+            aria-labelledby={startThumbLabelledBy}
             aria-valuetext={formatAriaValueText(startValue, "start")}
             required={resolvedRequired}
             disabled={resolvedDisabled}
@@ -547,7 +582,7 @@ const Range = forwardRef(function Range(
             name={undefined}
             aria-describedby={describedBy}
             aria-label={undefined}
-            aria-labelledby={labelledBy ? `${labelledBy} ${endThumbLabelId}` : endThumbLabelId}
+            aria-labelledby={endThumbLabelledBy}
             aria-valuetext={formatAriaValueText(endValue, "end")}
             required={resolvedRequired}
             disabled={resolvedDisabled}

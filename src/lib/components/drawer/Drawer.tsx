@@ -26,7 +26,7 @@ import { QUICKIT_EASE_DEFAULT } from "@/lib/tokens";
 import { useTXT } from "@/lib/i18n";
 import { DrawerContext, useDrawerContext } from "./drawer-context";
 
-const ANIMATION_DURATION = 160;
+const ANIMATION_DURATION = 240;
 const OVERLAY_DURATION = 180;
 const drawerOverlay = createOverlayStack("drawer", 60);
 

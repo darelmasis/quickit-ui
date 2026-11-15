@@ -100,6 +100,11 @@ export function ProgressTamanos() {
       defaultValue: "100",
       description: "Valor máximo."
     }, {
+      name: "valueText",
+      type: "string",
+      defaultValue: "undefined",
+      description: "Texto accesible que describe el valor actual del progreso."
+    }, {
       name: "color",
       type: "QuickitSemanticColor",
       defaultValue: `"neutral"`,

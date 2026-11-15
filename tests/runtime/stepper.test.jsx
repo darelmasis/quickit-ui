@@ -136,4 +136,20 @@ describe("Stepper", () => {
     await user.click(pendingStep);
     expect(onStepChange).not.toHaveBeenCalled();
   });
+
+  it("localizes generated step names and forwards navigation attributes", () => {
+    renderWithProvider(
+      <Stepper
+        aria-label="Custom progress"
+        data-testid="localized-stepper"
+        steps={[{}]}
+      />,
+      { lang: "en" },
+    );
+
+    expect(screen.getByRole("navigation", { name: "Custom progress" }).getAttribute("data-testid"))
+      .toBe("localized-stepper");
+    expect(screen.getByRole("button", { name: "Step 1 Current step, 1 of 1" }))
+      .toBeTruthy();
+  });
 });

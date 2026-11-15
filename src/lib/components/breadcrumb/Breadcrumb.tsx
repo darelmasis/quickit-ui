@@ -3,6 +3,7 @@ import { Link } from "@/lib/components/link/Link";
 import { useQuickitControlState } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 import { ChevronRightIcon } from "@/lib/assets/icons";
+import { useTXT } from "@/lib/i18n";
 
 const BREADCRUMB_PRIMITIVES = {
   nav: "flex items-center",
@@ -59,6 +60,7 @@ const Breadcrumb = forwardRef(function Breadcrumb(
   { children, className, ...props },
   ref,
 ) {
+  const TXT = useTXT();
   const hasExplicitList = Children.toArray(children).some(
     (child) => isValidElement(child) && child.type === BreadcrumbList,
   );
@@ -66,7 +68,7 @@ const Breadcrumb = forwardRef(function Breadcrumb(
   return (
     <nav
       ref={ref}
-      aria-label="Breadcrumb"
+      aria-label={TXT.BREADCRUMB_LABEL}
       className={cn(BREADCRUMB_PRIMITIVES.nav, className)}
       {...props}
     >

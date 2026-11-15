@@ -39,4 +39,17 @@ describe("Breadcrumb", () => {
     expect(screen.getByRole("link", { name: "Home" })).toBeTruthy();
     expect(screen.getByText("Proyecto").getAttribute("aria-current")).toBe("page");
   });
+
+  it("localizes the navigation landmark label", () => {
+    renderWithProvider(
+      <Breadcrumb>
+        <Breadcrumb.List>
+          <Breadcrumb.Item current>Home</Breadcrumb.Item>
+        </Breadcrumb.List>
+      </Breadcrumb>,
+      { lang: "en" },
+    );
+
+    expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toBeTruthy();
+  });
 });

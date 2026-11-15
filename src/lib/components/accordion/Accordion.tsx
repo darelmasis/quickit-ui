@@ -44,6 +44,7 @@ const Accordion = forwardRef(function Accordion({
   onValueChange,
   type = "single",
   value: controlledValue,
+  ...props
 }, ref) {
   // single y multiple comparten la misma API externa; openValues normaliza
   // ambos modos para simplificar el resto del árbol.
@@ -121,7 +122,11 @@ const Accordion = forwardRef(function Accordion({
 
   return (
     <AccordionContext.Provider value={contextValue}>
-      <div ref={useMergeRefs(rootRef, ref)} className={cn("flex w-full flex-col gap-3", className)}>
+      <div
+        ref={useMergeRefs(rootRef, ref)}
+        className={cn("flex w-full flex-col gap-3", className)}
+        {...props}
+      >
         {children}
       </div>
     </AccordionContext.Provider>

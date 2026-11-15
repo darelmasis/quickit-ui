@@ -39,6 +39,15 @@ describe("enhanced input actions", () => {
     expect(onPasswordVisibilityChange).toHaveBeenCalledWith(true);
   });
 
+  it("localizes default password toggle labels", () => {
+    renderWithProvider(
+      <Input type="password" passwordToggle placeholder="Password" />,
+      { lang: "en" },
+    );
+
+    expect(screen.getByRole("button", { name: "Show password" })).toBeTruthy();
+  });
+
   it("lets password autocomplete be overridden manually", () => {
     renderWithProvider(
       <Input

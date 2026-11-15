@@ -196,7 +196,7 @@ export function ButtonFormas() {
     </div>
   );
 }`,
-    note: "En `square` y `circle` el `pressEffect=\"transform\"` se desactiva por defecto. Para botones solo-icono usa `aria-label`."
+    note: "El efecto de presión puede configurarse globalmente en QuickitProvider o por instancia con `pressEffect`."
   }, {
     id: "ejemplos-colores",
     title: "Colores",

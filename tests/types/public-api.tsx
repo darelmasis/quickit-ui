@@ -10,6 +10,8 @@ import {
   Button,
   ButtonGroup,
   ButtonGroupDivider,
+  Card,
+  Accordion,
   CHECKBOX_RADIUS_BY_SIZE,
   CONTROL_RADIUS_BY_SIZE,
   Checkbox,
@@ -30,6 +32,8 @@ import {
   Link,
   Match,
   Modal,
+  Pagination,
+  Progress,
   QUICKIT_ACCENT_COLORS,
   QUICKIT_BUTTON_SHAPES,
   QUICKIT_BREAKPOINTS,
@@ -63,6 +67,7 @@ import {
   Range,
   RenderSwitch,
   Select,
+  Stepper,
   Show,
   Switch,
   Tabs,
@@ -76,6 +81,7 @@ import {
   type ButtonProps,
   type ButtonGroupDividerProps,
   type LinkProps,
+  type QuickitFormControlContextValue,
   type QuickitBreakpoint,
   type QuickitBreakpoints,
   type QuickitCheckedChangeEvent,
@@ -123,6 +129,18 @@ const pressEffect: QuickitPressEffect = QUICKIT_PRESS_EFFECTS[0];
 const rippleComponent: QuickitRippleComponent = QUICKIT_RIPPLE_COMPONENTS[0];
 const controllerValue: QuickitThemeControllerValue | null = null;
 const themeOption: QuickitThemeOption = QUICKIT_THEME_OPTIONS[0];
+const formControlValue: QuickitFormControlContextValue = {
+  controlId: "field",
+  descriptionId: null,
+  disabled: false,
+  invalid: false,
+  labelId: null,
+  messageId: null,
+  required: false,
+  setDescriptionId: () => {},
+  setLabelId: () => {},
+  setMessageId: () => {},
+};
 const focusRingConfig = normalizeQuickitFocusRingConfig(true);
 const rippleConfig = normalizeQuickitRippleConfig(true);
 void AVATAR_RADIUS_BY_SIZE;
@@ -177,9 +195,28 @@ function ConsumerPreviewInner() {
       <Alert
         color="warning"
         dismissible
+        dismissButtonProps={{ title: "Cerrar aviso" }}
         autoDismiss={2500}
         title="Espacio casi lleno"
       />
+      <Progress value={65} valueText="65 por ciento" color="success" />
+      <Stepper
+        color="primary"
+        data-testid="stepper"
+        steps={[{ title: "Datos" }, { title: "Confirmación" }]}
+      />
+      <Card color="secondary">
+        <Card.Header color="primary">Título</Card.Header>
+        <Card.Body>Contenido</Card.Body>
+        <Card.Footer color="neutral">Acciones</Card.Footer>
+      </Card>
+      <Accordion data-testid="accordion">
+        <Accordion.Item value="details">
+          <Accordion.Trigger>Detalles</Accordion.Trigger>
+          <Accordion.Content>Contenido</Accordion.Content>
+        </Accordion.Item>
+      </Accordion>
+      <Pagination count={3} data-testid="pagination" />
       <DataTable<DataTablePreviewRow>
         color="primary"
         stickyHeader={false}
@@ -209,6 +246,9 @@ function ConsumerPreviewInner() {
         minTime="08:00"
         maxTime="18:00"
         clearButtonLabel="Limpiar hora"
+        dialogLabel="Elegir hora"
+        cancelLabel="Descartar"
+        applyLabel="Confirmar"
         onChange={(value) => value}
       />
       <Input
@@ -325,9 +365,13 @@ function ConsumerPreviewInner() {
           <Button color="neutral">Abrir</Button>
         </Modal.Trigger>
       </Modal>
+      <Modal>
+        <Modal.Trigger type="submit">Enviar</Modal.Trigger>
+      </Modal>
       <Modal closeOnEscape outsideClick={false} showCloseButton />
       <Drawer closeOnEscape outsideClick={false} showCloseButton />
       <Container size="lg" padding="md" center />
+      <span>{formControlValue.controlId}</span>
     </QuickitProvider>
   );
 }

@@ -39,7 +39,7 @@ Estructura:
 | Quickit Testing & Reliability Engineer | Tests y prevención de regresiones |
 | Quickit API & Compatibility Engineer | Exports, tipos, contratos y compatibilidad |
 | Quickit Documentation & DX Engineer | Documentación técnica y experiencia del desarrollador |
-| Quickit Website & Showcase Designer | UX del website, demos y playground |
+| Quickit Website & Showcase Designer | UX del website y demos |
 | Quickit Performance Engineer | Rendimiento y tamaño de bundles |
 | Quickit Security & Supply Chain Reviewer | Seguridad y dependencias |
 | Quickit Release & Maintenance Manager | Versionado y releases |

@@ -14,9 +14,6 @@ import NotFoundPage from "@/website/sections/NotFoundPage";
 
 const DocsPage = lazy(() => import("@/website/sections/DocsPage"));
 const ExamplesPage = lazy(() => import("@/website/sections/ExamplesPage"));
-const PlaygroundPage = lazy(() =>
-  import("@/website/sections/PlaygroundPage"),
-);
 
 function WebsitePageLoadError() {
   return (
@@ -55,6 +52,15 @@ function WebsitePageLoadError() {
 
 class WebsitePageErrorBoundary extends Component {
   state = { hasError: false };
+
+  componentDidUpdate(previousProps) {
+    if (
+      this.state.hasError &&
+      previousProps.resetKey !== this.props.resetKey
+    ) {
+      this.setState({ hasError: false });
+    }
+  }
 
   static getDerivedStateFromError() {
     return { hasError: true };
@@ -170,7 +176,7 @@ export default function WebsiteApp() {
   return (
     <div className="min-h-screen bg-white text-neutral-950 dark:bg-neutral-950 dark:text-neutral-50">
       <WebsiteHeader activePath={activePath} />
-      <WebsitePageErrorBoundary key={activePath}>
+      <WebsitePageErrorBoundary resetKey={activePath}>
         {isKnownWebsitePath(activePath) ? (
           <Suspense
             fallback={
@@ -192,9 +198,6 @@ export default function WebsiteApp() {
               </Match>
               <Match when={WEBSITE_ROUTES.examples}>
                 <ExamplesPage hash={window.location.hash} />
-              </Match>
-              <Match when={WEBSITE_ROUTES.playground}>
-                <PlaygroundPage />
               </Match>
               <Default>
                 <NotFoundPage />

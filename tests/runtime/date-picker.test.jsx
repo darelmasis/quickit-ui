@@ -5,27 +5,25 @@ import { DatePicker } from "@/lib";
 import { renderWithProvider } from "./test-utils";
 
 describe("DatePicker", () => {
-  it("provides a 24px calendar target without enlarging its icon", () => {
+  it("opens the calendar from the field without rendering a caret button", async () => {
+    const user = userEvent.setup();
     renderWithProvider(<DatePicker />);
 
-    const calendarButton = screen.getByRole("button", {
-      name: "Abrir calendario",
-    });
+    const input = screen.getByRole("combobox");
+    expect(
+      screen.queryByRole("button", { name: "Abrir calendario" }),
+    ).toBeNull();
 
-    expect(calendarButton.className).toContain("p-1");
-    expect(calendarButton.querySelector("svg")?.getAttribute("class")).toContain(
-      "size-4",
-    );
+    await user.click(input);
+    expect(
+      await screen.findByRole("dialog", { name: "Selector de fecha" }),
+    ).toBeTruthy();
   });
 
-  it("keeps the calendar button disabled when the field is disabled", () => {
+  it("keeps the field disabled", () => {
     renderWithProvider(<DatePicker disabled />);
 
-    const calendarButton = screen.getByRole("button", {
-      name: "Abrir calendario",
-    });
-
-    expect(calendarButton.disabled).toBe(true);
+    expect(screen.getByRole("combobox").disabled).toBe(true);
   });
 
   it("opens and closes the calendar with the keyboard", async () => {
@@ -82,4 +80,63 @@ describe("DatePicker", () => {
       within(dialog).getByRole("button", { name: "Mayo 2027" }),
     ).toBeTruthy();
   }, 10000);
+
+  it("joins adjacent selected days without changing the calendar cell gaps", async () => {
+    const user = userEvent.setup();
+
+    renderWithProvider(
+      <DatePicker
+        selectionMode="between"
+        defaultValue={{
+          from: new Date(2025, 4, 5),
+          to: new Date(2025, 4, 7),
+        }}
+      />,
+    );
+
+    await user.click(screen.getByRole("combobox"));
+    const calendar = await screen.findByRole("dialog", {
+      name: "Selector de rango de fechas",
+    });
+    const start = within(calendar).getByRole("button", {
+      name: "5 Mayo 2025",
+    });
+    const middle = within(calendar).getByRole("button", {
+      name: "6 Mayo 2025",
+    });
+    const end = within(calendar).getByRole("button", {
+      name: "7 Mayo 2025",
+    });
+
+    expect(start.parentElement.querySelector('[aria-hidden="true"]')).toBeTruthy();
+    expect(middle.parentElement.querySelector('[aria-hidden="true"]')).toBeTruthy();
+    expect(end.parentElement.querySelector('[aria-hidden="true"]')).toBeNull();
+    expect(start.parentElement.parentElement.className).toContain("gap-0.5");
+  });
+
+  it("previews a range without outlining each hovered date", async () => {
+    const user = userEvent.setup();
+
+    renderWithProvider(
+      <DatePicker
+        selectionMode="between"
+        defaultValue={{ from: new Date(2025, 4, 5), to: null }}
+      />,
+    );
+
+    await user.click(screen.getByRole("combobox"));
+    const calendar = await screen.findByRole("dialog", {
+      name: "Selector de rango de fechas",
+    });
+    const middle = within(calendar).getByRole("button", {
+      name: "6 Mayo 2025",
+    });
+
+    await user.hover(
+      within(calendar).getByRole("button", { name: "7 Mayo 2025" }),
+    );
+
+    expect(middle.className).toContain("bg-neutral-400/25");
+    expect(middle.className).not.toContain("ring-1");
+  });
 });

@@ -27,8 +27,7 @@ export function isKnownWebsitePath(pathname) {
   if (
     normalizedPath === WEBSITE_ROUTES.landing ||
     normalizedPath === WEBSITE_ROUTES.docs ||
-    normalizedPath === WEBSITE_ROUTES.examples ||
-    normalizedPath === WEBSITE_ROUTES.playground
+    normalizedPath === WEBSITE_ROUTES.examples
   ) {
     return true;
   }

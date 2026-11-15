@@ -265,8 +265,8 @@ describe("WebsiteApp", () => {
       within(drawer).getByRole("link", { name: "Documentación" }),
     ).toBeTruthy();
     expect(
-      within(drawer).getByRole("link", { name: "Playground" }),
-    ).toBeTruthy();
+      within(drawer).queryByRole("link", { name: "Playground" }),
+    ).toBeNull();
     expect(
       within(drawer).getByRole("link", { name: "Ejemplos" }),
     ).toBeTruthy();
@@ -331,6 +331,17 @@ describe("WebsiteApp", () => {
     });
     const currentLink = within(drawer).getByRole("link", { name: "Button" });
     expect(currentLink.getAttribute("aria-current")).toBe("page");
+    expect(currentLink.className).toContain("bg-neutral-100");
+    expect(
+      within(drawer).getByRole("heading", { name: "Documentación" }),
+    ).toBeTruthy();
+    expect(
+      within(drawer).getByRole("heading", { name: "Componentes" }),
+    ).toBeTruthy();
+    const newComponentLink = within(drawer).getByRole("link", {
+      name: "ButtonGroup",
+    });
+    expect(newComponentLink.className).not.toContain("bg-green-400");
 
     await user.click(within(drawer).getByRole("link", { name: "Instalación" }));
     expect(await screen.findByRole("heading", { name: "Instalación" })).toBeTruthy();
@@ -340,6 +351,43 @@ describe("WebsiteApp", () => {
       ).toBeNull();
     });
     expect(window.location.pathname).toBe("/docs/installation");
+  }, 15000);
+
+  it("preserves the sidebar scroll when navigating between documentation pages", async () => {
+    const user = userEvent.setup();
+    window.history.pushState(null, "", "/docs/components/button");
+
+    render(
+      <QuickitThemeProvider
+        defaultTheme="light"
+        storageKey={WEBSITE_THEME_STORAGE_KEY}
+      >
+        <WebsiteApp />
+      </QuickitThemeProvider>,
+    );
+
+    expect(await screen.findByRole("heading", { name: "Button" })).toBeTruthy();
+    const sidebar = document.querySelector("aside.border-r");
+    expect(sidebar).toBeTruthy();
+    sidebar.scrollTop = 180;
+
+    await user.click(
+      within(sidebar).getByRole("link", { name: "Instalación" }),
+    );
+
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: "Instalación de Quickit UI",
+      }),
+    ).toBeTruthy();
+    expect(document.querySelector("aside.border-r")).toBe(sidebar);
+    expect(sidebar.scrollTop).toBe(180);
+    expect(
+      within(sidebar)
+        .getByRole("link", { name: "Instalación" })
+        .getAttribute("aria-current"),
+    ).toBe("page");
   }, 15000);
 
   it("exposes the page index on mobile and navigates to its anchors", async () => {
@@ -395,6 +443,23 @@ describe("WebsiteApp", () => {
       }),
     ).toBeTruthy();
     expect(window.location.pathname).toBe("/");
+  }, 15000);
+
+  it("renders the removed Playground route as not found", async () => {
+    window.history.pushState(null, "", "/playground");
+
+    render(
+      <QuickitThemeProvider
+        defaultTheme="light"
+        storageKey={WEBSITE_THEME_STORAGE_KEY}
+      >
+        <WebsiteApp />
+      </QuickitThemeProvider>,
+    );
+
+    expect(
+      await screen.findByRole("heading", { name: "Página no encontrada" }),
+    ).toBeTruthy();
   }, 15000);
 
   it("scrolls to a scheduling deep link after the lazy examples page mounts", async () => {

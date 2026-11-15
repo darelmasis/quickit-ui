@@ -129,20 +129,19 @@ export function AlertError() {
         <div className="flex flex-col gap-3">
           <Alert
             color="success"
-            icon={<CheckFillIcon />}
+            icon={<span aria-hidden="true">✓</span>}
             title="Operación exitosa"
             description="Los datos se guardaron correctamente."
           />
           <Alert
             color="danger"
-            icon={<CloseIcon />}
+            icon={<span aria-hidden="true">×</span>}
             title="Error"
             description="No se pudo completar la operación."
           />
         </div>
       ),
-      code: `import { Alert } from "quickit-ui";
-import { CheckFillIcon, CloseIcon } from "quickit-ui/assets/icons";
+      code: `      import { Alert } from "quickit-ui";
 
 export function AlertIcono() {
   return (
@@ -249,6 +248,9 @@ export function AlertColores() {
         },
         {
           name: "dismissLabel", type: "string", defaultValue: `"Cerrar"`, description: "Label accesible del botón de cierre."
+        },
+        {
+          name: "dismissButtonProps", type: "Partial<ButtonProps>", defaultValue: "undefined", description: "Props adicionales para el botón de cierre."
         },
         {
           name: "autoDismiss", type: "number", defaultValue: "undefined", description: "Cierra automáticamente tras N ms."

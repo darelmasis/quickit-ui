@@ -51,6 +51,7 @@ const Pagination = forwardRef(function Pagination({
   page: controlledPage,
   renderButton,
   siblingCount = 1,
+  ...props
 }, ref) {
 
   const { isMobile } = useBreakpoint();
@@ -103,6 +104,7 @@ const Pagination = forwardRef(function Pagination({
         "flex w-full flex-wrap items-center justify-center gap-1.5 sm:gap-2",
         className,
       )}
+      {...props}
     >
       {btn(
         {

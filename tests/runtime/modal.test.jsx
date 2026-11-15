@@ -10,6 +10,24 @@ import {
 import { renderWithProvider } from "./test-utils";
 
 describe("Modal", () => {
+  it("uses a non-submit type by default and preserves explicit button types", () => {
+    renderWithProvider(
+      <>
+        <Modal>
+          <Modal.Trigger>Open</Modal.Trigger>
+        </Modal>
+        <Modal>
+          <Modal.Trigger type="submit">Submit</Modal.Trigger>
+        </Modal>
+      </>,
+    );
+
+    expect(screen.getByRole("button", { name: "Open" }).getAttribute("type"))
+      .toBe("button");
+    expect(screen.getByRole("button", { name: "Submit" }).getAttribute("type"))
+      .toBe("submit");
+  });
+
   it("opens from trigger and closes from action", async () => {
     const user = userEvent.setup();
 

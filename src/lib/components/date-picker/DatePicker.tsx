@@ -3,12 +3,11 @@ import Button from "@/lib/components/button/Button";
 import Popover from "@/lib/components/popover/Popover";
 import {
   getInputClassName,
-  INPUT_ACTION_PADDING_CLASSES,
   INPUT_PRIMITIVES,
   useInputFieldState,
 } from "@/lib/components/input/input.shared";
 import { useInputGroup } from "@/lib/components/input/input-group.context";
-import { ChevronDownIcon, ChevronRightIcon } from "@/lib/assets/icons";
+import { ChevronRightIcon } from "@/lib/assets/icons";
 import { resolveFormFieldColor } from "@/lib/components/_shared/form-field";
 import { CALENDAR_RANGE_CELL_CLASSES } from "@/lib/theme/theme-classes";
 import { cn } from "@/lib/utils";
@@ -33,7 +32,12 @@ function getCalendarRangeSurfaceClasses(semanticColor) {
   const key = resolveFormFieldColor(semanticColor);
   const row =
     CALENDAR_RANGE_CELL_CLASSES[key] ?? CALENDAR_RANGE_CELL_CLASSES.primary;
-  return { committed: row.committed, hover: row.hover };
+  return {
+    committed: row.committed,
+    committedConnector: row.committedConnector,
+    hover: row.hover,
+    hoverConnector: row.hoverConnector,
+  };
 }
 
 /**
@@ -318,7 +322,6 @@ export const DatePicker = forwardRef(function DatePicker(
     [controlledValue, max, min, onChange, selectedRange],
   );
 
-  const paddingEndClassName = INPUT_ACTION_PADDING_CLASSES.element[size];
   const headerLabel =
     calendarView === "day"
       ? `${TXT.MONTHS_LONG[visibleMonth.getMonth()]} ${visibleMonth.getFullYear()}`
@@ -460,12 +463,34 @@ export const DatePicker = forwardRef(function DatePicker(
               const inCommittedSpan = hasCommitted && isStrictlyBetween(date, rf, rt);
               const inHoverSpan = selectingEnd && hover && isStrictlyBetween(date, rf, hover);
 
-              const rangeStart = (hasCommitted && isSameDay(date, rf)) || (selectingEnd && isSameDay(date, rf));
-              const rangeEnd = (hasCommitted && isSameDay(date, rt)) || (selectingEnd && hover && isSameDay(date, hover));
+              const previewStart = selectingEnd && hover && dayTime(hover) < dayTime(rf) ? hover : rf;
+              const previewEnd = selectingEnd && hover && dayTime(hover) < dayTime(rf) ? rf : hover;
+              const rangeStart =
+                (hasCommitted && isSameDay(date, rf)) ||
+                (selectingEnd && isSameDay(date, previewStart));
+              const rangeEnd =
+                (hasCommitted && isSameDay(date, rt)) ||
+                (selectingEnd && hover && isSameDay(date, previewEnd));
               const inRange = inCommittedSpan || inHoverSpan;
               const col = cellIndex % 7;
               const isRowStart = col === 0;
               const isRowEnd = col === 6;
+              const spanStart = hasCommitted ? rf : selectingEnd && hover ? previewStart : null;
+              const spanEnd = hasCommitted ? rt : selectingEnd && hover ? previewEnd : null;
+              const dateInSpan =
+                spanStart &&
+                spanEnd &&
+                dayTime(date) >= dayTime(spanStart) &&
+                dayTime(date) <= dayTime(spanEnd);
+              const nextCell = grid[cellIndex + 1];
+              const connectsRight =
+                dateInSpan &&
+                !isRowEnd &&
+                nextCell &&
+                dayTime(nextCell.date) <= dayTime(spanEnd);
+              const connectorSurface = hasCommitted
+                ? rangeSurface.committedConnector
+                : rangeSurface.hoverConnector;
 
               let roundClass = "rounded-lg";
               if (rangeStart && rangeEnd) {
@@ -479,31 +504,46 @@ export const DatePicker = forwardRef(function DatePicker(
               }
 
               return (
-                <Button
+                <div
                   key={cell.key}
-                  type="button"
-                  variant={rangeEndpointSolid ? "solid" : "ghost"}
-                  color={rangeEndpointSolid ? calendarAccent : "neutral"}
-                  size="sm"
-                  shape="square"
-                  aria-label={`${date.getDate()} ${TXT.MONTHS_LONG[date.getMonth()]} ${date.getFullYear()}`}
-                  disabled={out || resolvedDisabled}
-                  onClick={() => commitRange(date)}
-                  onPointerEnter={() => {
-                    if (selectingEnd && !out && !resolvedDisabled) setRangeHoverDate(startOfDay(date));
-                  }}
-                  className={cn(
-                    "min-h-8 min-w-8 sm:min-h-9 sm:min-w-9 p-0 text-xs sm:text-sm font-normal tabular-nums transition-colors duration-150",
-                    roundClass,
-                    !rangeEndpointSolid && inCommittedSpan && rangeSurface.committed,
-                    !rangeEndpointSolid && inHoverSpan && !inCommittedSpan && rangeSurface.hover,
-                    !rangeEndpointSolid && !inCommittedSpan && !inHoverSpan && outsideMonth && !out && "text-neutral-300 dark:text-neutral-600",
-                    !rangeEndpointSolid && !inCommittedSpan && !inHoverSpan && !outsideMonth && !out && "text-neutral-800 dark:text-neutral-100",
-                    out && "cursor-not-allowed opacity-20",
-                  )}
+                  className="relative flex h-8 items-center justify-center sm:h-9"
                 >
-                  {cell.day}
-                </Button>
+                  {connectsRight ? (
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        "pointer-events-none absolute left-[calc(50%_+_1rem)] top-1/2 z-0 h-8 w-[calc(100%_+_0.125rem_-_2rem)] -translate-y-1/2 sm:left-[calc(50%_+_1.125rem)] sm:h-9 sm:w-[calc(100%_+_0.25rem_-_2.25rem)]",
+                        connectorSurface,
+                      )}
+                    />
+                  ) : null}
+                  <Button
+                    type="button"
+                    variant={rangeEndpointSolid ? "solid" : "ghost"}
+                    color={rangeEndpointSolid ? calendarAccent : "neutral"}
+                    size="sm"
+                    shape="square"
+                    aria-label={`${date.getDate()} ${TXT.MONTHS_LONG[date.getMonth()]} ${date.getFullYear()}`}
+                    disabled={out || resolvedDisabled}
+                    onClick={() => commitRange(date)}
+                    onPointerEnter={() => {
+                      if (selectingEnd && !out && !resolvedDisabled) {
+                        setRangeHoverDate(startOfDay(date));
+                      }
+                    }}
+                    className={cn(
+                      "relative z-10 min-h-8 min-w-8 sm:min-h-9 sm:min-w-9 p-0 text-xs sm:text-sm font-normal tabular-nums transition-colors duration-150",
+                      roundClass,
+                      !rangeEndpointSolid && inCommittedSpan && rangeSurface.committed,
+                      !rangeEndpointSolid && inHoverSpan && !inCommittedSpan && rangeSurface.hover,
+                      !rangeEndpointSolid && !inCommittedSpan && !inHoverSpan && outsideMonth && !out && "text-neutral-300 dark:text-neutral-600",
+                      !rangeEndpointSolid && !inCommittedSpan && !inHoverSpan && !outsideMonth && !out && "text-neutral-800 dark:text-neutral-100",
+                      out && "cursor-not-allowed opacity-20",
+                    )}
+                  >
+                    {cell.day}
+                  </Button>
+                </div>
               );
             })}
           </div>
@@ -635,32 +675,9 @@ export const DatePicker = forwardRef(function DatePicker(
             resolvedInvalid,
             size,
             ui,
-            paddingEndClassName,
           })}
         />
       </Popover>
-      <button
-        type="button"
-        aria-label={calendarOpen ? TXT.CLOSE_CALENDAR : TXT.OPEN_CALENDAR}
-        aria-controls={calendarOpen ? popupId : undefined}
-        aria-haspopup="dialog"
-        aria-expanded={calendarOpen}
-        disabled={resolvedDisabled}
-        className={cn(
-          "absolute right-2 top-1/2 z-[1] -translate-y-1/2 rounded-md p-1 text-neutral-500 dark:text-neutral-400",
-          "pointer-events-auto hover:text-neutral-700 dark:hover:text-neutral-200",
-        )}
-        onClick={(e) => {
-          e.preventDefault();
-          if (!resolvedDisabled) {
-            handleCalendarOpenChange(!calendarOpen);
-          }
-        }}
-      >
-        <ChevronDownIcon
-          className={cn("size-4 fill-current", calendarOpen && "rotate-180")}
-        />
-      </button>
     </div>
   );
 });

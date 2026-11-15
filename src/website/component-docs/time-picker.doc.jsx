@@ -10,7 +10,7 @@ function TimePickerPreviewCanvas() {
 }
 export const timePickerDoc = {
   name: "TimePicker",
-  description: "Selector de hora con popover y valor normalizado HH:mm.",
+  description: "Selector compacto con controles incrementales y valor normalizado HH:mm.",
   previewCode: `import { useState } from "react";
 import { TimePicker } from "quickit-ui";
 
@@ -142,7 +142,7 @@ export function TimePickerRango() {
       name: "hourCycle",
       type: `"12h" | "24h"`,
       defaultValue: `"12h"`,
-      description: "12h (AM/PM) o 24h."
+      description: "Controles de hora en ciclo de 12 h (AM/PM) o 24 h."
     }, {
       name: "minuteStep",
       type: "number",
@@ -168,6 +168,16 @@ export function TimePickerRango() {
       type: "string",
       defaultValue: "undefined",
       description: "Serializa con hidden input."
+    }, {
+      name: "clearButton",
+      type: "boolean",
+      defaultValue: "true",
+      description: "Muestra la acción para limpiar cuando hay un valor."
+    }, {
+      name: "clearButtonLabel / dialogLabel / cancelLabel / applyLabel",
+      type: "string",
+      defaultValue: "Etiquetas localizadas",
+      description: "Personaliza los nombres accesibles y las acciones del selector."
     }],
     notes: ["El input es de solo lectura; usa popover + listas.", "Si limpias el valor, onChange recibe null."]
   }]

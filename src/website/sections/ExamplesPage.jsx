@@ -135,7 +135,7 @@ function ExamplesSidebar({ hash, mobile = false }) {
         <For each={filteredGroups}>
           {(group) => (
             <div key={group.category} className="mb-5">
-              <p className={SIDEBAR_GROUP_CLASSES}>{group.category}</p>
+              <h2 className={SIDEBAR_GROUP_CLASSES}>{group.category}</h2>
               <div className="mt-2 flex flex-col gap-0.5">
                 <For each={group.flows}>
                   {(flow) => (

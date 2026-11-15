@@ -17,6 +17,7 @@ const Stepper = forwardRef(function Stepper({
   id,
   onStepChange,
   orientation = "horizontal",
+  ...props
 }, ref) {
 
   const { theme } = useQuickitControlState("stepper");
@@ -28,19 +29,20 @@ const Stepper = forwardRef(function Stepper({
 
   return (
     <nav
+      ref={ref}
       id={id}
       aria-label={TXT.STEPPER_LABEL}
       className={cn("w-full", className)}
+      {...props}
     >
       <ol
-        ref={ref}
         className={cn(
           "flex gap-0",
           isVertical ? "flex-col" : "flex-row items-start",
         )}
       >
         {steps.map((step, index) => {
-          const title = step?.title ?? `Paso ${index + 1}`;
+          const title = step?.title ?? TXT.STEPPER_DEFAULT_STEP(index + 1);
           const description = step?.description;
           const done = index < activeStep;
           const current = index === activeStep;

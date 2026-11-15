@@ -23,6 +23,14 @@ const TEXTAREA_FONT_SIZE_CLASSES = {
   "2xl": "text-lg",
 };
 
+const TEXTAREA_PADDING_CLASSES = {
+  sm: "px-2.5 py-2",
+  md: "px-3.5 py-2.5",
+  lg: "px-4 py-3",
+  xl: "px-4 py-3.5",
+  "2xl": "px-5 py-4",
+};
+
 const TEXTAREA_PRIMITIVES = {
   base: [
     FORM_FIELD_AUTOFILL_CLASS,
@@ -87,6 +95,7 @@ const Textarea = forwardRef(function Textarea(
       className={cn(
         resolveQuickitFocusRingClasses(focusRingEnabled, TEXTAREA_PRIMITIVES.base),
         TEXTAREA_FONT_SIZE_CLASSES[size] ?? TEXTAREA_FONT_SIZE_CLASSES.md,
+        TEXTAREA_PADDING_CLASSES[size] ?? TEXTAREA_PADDING_CLASSES.md,
         getFormFieldRadius(shape, size),
         resolveQuickitFocusRingClasses(
           focusRingEnabled,

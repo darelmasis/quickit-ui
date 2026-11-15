@@ -142,6 +142,19 @@ describe("Range", () => {
     ).toHaveLength(1);
   });
 
+  it("combina aria-label con la etiqueta de cada control en modo rango", () => {
+    renderWithProvider(
+      <Range range aria-label="Precio" defaultValue={[10, 70]} />,
+    );
+
+    expect(
+      screen.getByRole("slider", { name: "Precio Valor mínimo" }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("slider", { name: "Precio Valor máximo" }),
+    ).toBeTruthy();
+  });
+
   it("expone un nombre accesible y permite enfocar el slider con teclado", async () => {
     const user = userEvent.setup();
 
@@ -225,6 +238,42 @@ describe("Range", () => {
 
     expect(onValueChange).toHaveBeenCalledWith(45);
     expect(slider.value).toBe("40");
+  });
+
+  it("notifica onChange al mover el slider con puntero", () => {
+    const onChange = vi.fn();
+    const onValueChange = vi.fn();
+
+    renderWithProvider(
+      <Range
+        aria-label="Volumen"
+        min={0}
+        max={100}
+        defaultValue={20}
+        onChange={onChange}
+        onValueChange={onValueChange}
+      />,
+    );
+
+    const slider = screen.getByRole("slider", { name: "Volumen" });
+    const root = slider.parentElement;
+    vi.spyOn(root, "getBoundingClientRect").mockReturnValue({
+      width: 100,
+      height: 40,
+      left: 0,
+      top: 0,
+      right: 100,
+      bottom: 40,
+      x: 0,
+      y: 0,
+      toJSON: () => ({}),
+    });
+
+    fireEvent.pointerDown(root, { clientX: 75, clientY: 20 });
+
+    expect(slider.value).toBe("75");
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onValueChange).toHaveBeenLastCalledWith(75);
   });
 
   it("expone el estado disabled del slider", () => {

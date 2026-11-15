@@ -51,7 +51,7 @@ const Input = forwardRef(function Input(
     defaultPasswordVisible = false,
     disabled = false,
     hidePasswordIcon,
-    hidePasswordLabel = "Ocultar contraseña",
+    hidePasswordLabel,
     id,
     incrementLabel,
     invalid = false,
@@ -66,7 +66,7 @@ const Input = forwardRef(function Input(
     rightElement,
     shape: shapeProp,
     showPasswordIcon,
-    showPasswordLabel = "Mostrar contraseña",
+    showPasswordLabel,
     passwordToggle,
     size: sizeProp,
     style,
@@ -76,6 +76,8 @@ const Input = forwardRef(function Input(
 ) {
 
   const TXT = useTXT();
+  const resolvedHidePasswordLabel = hidePasswordLabel ?? TXT.HIDE_PASSWORD;
+  const resolvedShowPasswordLabel = showPasswordLabel ?? TXT.SHOW_PASSWORD;
   const resolvedClearButtonLabel = clearButtonLabel ?? TXT.CLEAR_SEARCH;
   const resolvedDecrementLabel = decrementLabel ?? TXT.DECREMENT;
   const resolvedIncrementLabel = incrementLabel ?? TXT.INCREMENT;
@@ -603,10 +605,18 @@ const Input = forwardRef(function Input(
                 <button
                   type="button"
                   tabIndex={-1}
-                  aria-label={passwordVisible ? hidePasswordLabel : showPasswordLabel}
+                  aria-label={
+                    passwordVisible
+                      ? resolvedHidePasswordLabel
+                      : resolvedShowPasswordLabel
+                  }
                   aria-pressed={passwordVisible}
                   disabled={resolvedDisabled}
-                  title={passwordVisible ? hidePasswordLabel : showPasswordLabel}
+                  title={
+                    passwordVisible
+                      ? resolvedHidePasswordLabel
+                      : resolvedShowPasswordLabel
+                  }
                   className={getInputActionButtonClassName({
                     shape: resolvedActionShape,
                     size: resolvedActionSize,

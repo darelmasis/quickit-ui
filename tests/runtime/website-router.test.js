@@ -34,6 +34,7 @@ describe("website router", () => {
     expect(isKnownWebsitePath("/docs/not-a-guide")).toBe(false);
     expect(isKnownWebsitePath("/docs/components/not-a-component")).toBe(false);
     expect(isKnownWebsitePath("/examples/not-a-page")).toBe(false);
+    expect(isKnownWebsitePath("/playground")).toBe(false);
   });
 
   it("resolves hash, internal, external, and ignored links", () => {

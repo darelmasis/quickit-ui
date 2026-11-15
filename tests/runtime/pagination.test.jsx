@@ -38,4 +38,10 @@ describe("Pagination", () => {
     const nav = container.querySelector("nav");
     expect(nav?.getAttribute("aria-label")).toBeTruthy();
   });
+
+  it("forwards HTML attributes to its navigation element", () => {
+    renderWithProvider(<Pagination count={3} data-testid="pagination" />);
+
+    expect(screen.getByTestId("pagination").tagName).toBe("NAV");
+  });
 });

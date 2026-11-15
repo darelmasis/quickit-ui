@@ -367,11 +367,15 @@ export declare function useMediaQuery(
 
 export interface QuickitFormControlContextValue {
   controlId: string;
-  descriptionId: string;
+  descriptionId: string | null;
   disabled: boolean;
   invalid: boolean;
-  messageId: string;
+  labelId: string | null;
+  messageId: string | null;
   required: boolean;
+  setDescriptionId: React.Dispatch<React.SetStateAction<string | null>>;
+  setLabelId: React.Dispatch<React.SetStateAction<string | null>>;
+  setMessageId: React.Dispatch<React.SetStateAction<string | null>>;
 }
 
 export interface FormControlProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -619,6 +623,7 @@ export interface AlertProps
   defaultOpen?: boolean;
   description?: React.ReactNode;
   dismissible?: boolean;
+  dismissButtonProps?: Partial<ButtonProps>;
   dismissLabel?: string;
   icon?: React.ReactNode;
   onDismiss?: (reason: AlertDismissReason) => void;
@@ -1208,6 +1213,7 @@ export interface ModalTriggerProps {
   className?: string;
   disabled?: boolean;
   onClick?: React.MouseEventHandler<HTMLElement>;
+  type?: "button" | "submit" | "reset";
   [key: string]: unknown;
 }
 export interface ModalContentProps extends React.HTMLAttributes<HTMLDivElement> {}
@@ -1320,6 +1326,7 @@ export interface ProgressProps extends React.HTMLAttributes<HTMLDivElement> {
   min?: number;
   size?: "sm" | "md" | "lg";
   value?: number;
+  valueText?: string;
 }
 export declare const Progress: React.ForwardRefExoticComponent<
   ProgressProps & React.RefAttributes<HTMLDivElement>
@@ -1497,16 +1504,17 @@ export interface StepperStep {
   title?: React.ReactNode;
 }
 
-export interface StepperProps {
+export interface StepperProps extends React.HTMLAttributes<HTMLElement> {
   activeStep?: number;
-  className?: string;
-  id?: string;
+  color?: QuickitSemanticColor;
   onStepChange?: (index: number) => void;
   orientation?: "horizontal" | "vertical";
   steps?: readonly StepperStep[];
 }
 
-export declare function Stepper(props: StepperProps): React.JSX.Element;
+export declare const Stepper: React.ForwardRefExoticComponent<
+  StepperProps & React.RefAttributes<HTMLElement>
+>;
 
 export type DatePickerSelectionMode = "between" | "single";
 
@@ -1587,8 +1595,11 @@ export interface TimePickerProps
   clearButton?: boolean;
   clearButtonLabel?: string;
   color?: QuickitSemanticColor;
+  dialogLabel?: string;
   defaultValue?: Date | string | number | null;
   hourCycle?: "12h" | "24h";
+  cancelLabel?: string;
+  applyLabel?: string;
   maxTime?: Date | string | number;
   minTime?: Date | string | number;
   minuteStep?: number;
@@ -1653,20 +1664,25 @@ export declare const Container: React.ForwardRefExoticComponent<
   ContainerProps & React.RefAttributes<HTMLDivElement>
 >;
 
-export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {}
+export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+  color?: QuickitSemanticColor;
+}
 export interface CardSectionProps
   extends React.HTMLAttributes<HTMLDivElement> {}
+export interface CardColoredSectionProps extends CardSectionProps {
+  color?: QuickitSemanticColor;
+}
 export type CardComponent = React.ForwardRefExoticComponent<
   CardProps & React.RefAttributes<HTMLDivElement>
 > & {
   Header: React.ForwardRefExoticComponent<
-    CardSectionProps & React.RefAttributes<HTMLDivElement>
+    CardColoredSectionProps & React.RefAttributes<HTMLDivElement>
   >;
   Body: React.ForwardRefExoticComponent<
     CardSectionProps & React.RefAttributes<HTMLDivElement>
   >;
   Footer: React.ForwardRefExoticComponent<
-    CardSectionProps & React.RefAttributes<HTMLDivElement>
+    CardColoredSectionProps & React.RefAttributes<HTMLDivElement>
   >;
 };
 export declare const Card: CardComponent;

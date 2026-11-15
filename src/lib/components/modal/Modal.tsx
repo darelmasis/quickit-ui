@@ -302,6 +302,7 @@ const ModalTrigger = forwardRef(function ModalTrigger({
   children,
   className,
   disabled = false,
+  type = "button",
   ...props
 }: {
   as?: "button" | "a" | React.ElementType;
@@ -309,6 +310,7 @@ const ModalTrigger = forwardRef(function ModalTrigger({
   children: ReactNode;
   className?: string;
   disabled?: boolean;
+  type?: "button" | "submit" | "reset";
   onClick?: (event: MouseEvent) => void;
   [key: string]: unknown;
 }, ref) {
@@ -326,6 +328,9 @@ const ModalTrigger = forwardRef(function ModalTrigger({
     const childProps = {
       className: cn(child.props.className, className),
       ...props,
+      ...(child.type === "button"
+        ? { type: child.props.type ?? type }
+        : {}),
     };
 
     if (isTriggerDisabled(child)) {
@@ -353,6 +358,7 @@ const ModalTrigger = forwardRef(function ModalTrigger({
       {...props}
       className={cn("cursor-pointer", className)}
       disabled={disabled}
+      type={as === "button" ? type : undefined}
       onClick={(event: MouseEvent) => {
         props.onClick?.(event);
 

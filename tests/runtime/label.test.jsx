@@ -30,4 +30,10 @@ describe("Label", () => {
     renderWithProvider(<Label optional>Teléfono</Label>);
     expect(screen.getByText("Teléfono")).toBeTruthy();
   });
+
+  it("localizes optional text", () => {
+    renderWithProvider(<Label optional>Phone</Label>, { lang: "en" });
+
+    expect(screen.getByText("(Optional)")).toBeTruthy();
+  });
 });

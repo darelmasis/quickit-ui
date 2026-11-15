@@ -5,6 +5,20 @@ import { Accordion, Button } from "@/lib";
 import { renderWithProvider } from "./test-utils";
 
 describe("Accordion", () => {
+  it("forwards HTML attributes to its root element", () => {
+    renderWithProvider(
+      <Accordion data-testid="accordion-root" aria-label="Details">
+        <Accordion.Item value="item">
+          <Accordion.Trigger>Details</Accordion.Trigger>
+          <Accordion.Content>Content</Accordion.Content>
+        </Accordion.Item>
+      </Accordion>,
+    );
+
+    expect(screen.getByTestId("accordion-root").getAttribute("aria-label"))
+      .toBe("Details");
+  });
+
   it("does not close on outside click by default", async () => {
     const user = userEvent.setup();
 

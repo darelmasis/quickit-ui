@@ -4,7 +4,6 @@ export const WEBSITE_ROUTES = {
   landing: "/",
   docs: "/docs",
   examples: "/examples",
-  playground: "/playground",
 };
 
 export function getWebsiteSection(pathname) {
@@ -26,10 +25,6 @@ export function getWebsiteSection(pathname) {
     return WEBSITE_ROUTES.examples;
   }
 
-  if (pathname === WEBSITE_ROUTES.playground) {
-    return WEBSITE_ROUTES.playground;
-  }
-
   return null;
 }
 
@@ -39,6 +34,5 @@ export function getWebsiteComponentRoute(slug) {
 
 export const WEBSITE_NAV = [
   { href: WEBSITE_ROUTES.docs, label: "Docs" },
-  { href: WEBSITE_ROUTES.playground, label: "Playground" },
   { href: WEBSITE_ROUTES.examples, label: "Ejemplos" },
 ];

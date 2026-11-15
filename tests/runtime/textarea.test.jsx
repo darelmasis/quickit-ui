@@ -14,6 +14,17 @@ describe("Textarea", () => {
     expect(screen.getByPlaceholderText("Escribe aquí")).toBeTruthy();
   });
 
+  it("applies size-specific padding to the field", () => {
+    const { unmount } = renderWithProvider(<Textarea size="md" />);
+    expect(screen.getByRole("textbox").className).toContain("px-3.5");
+    expect(screen.getByRole("textbox").className).toContain("py-2.5");
+
+    unmount();
+    renderWithProvider(<Textarea size="xl" />);
+    expect(screen.getByRole("textbox").className).toContain("px-4");
+    expect(screen.getByRole("textbox").className).toContain("py-3.5");
+  });
+
   it("accepts defaultValue", () => {
     renderWithProvider(<Textarea defaultValue="Contenido inicial" />);
     const textarea = screen.getByRole("textbox");
