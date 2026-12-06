@@ -4,7 +4,7 @@ const RANGE_PREVIEW_CODE = `import { Range } from "quickit-ui";
 
 export function RangePreview() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="w-full max-w-md flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <p className="text-xs font-medium text-neutral-500">Valor único</p>
         <Range aria-label="Valor único" defaultValue={40} />
@@ -61,7 +61,7 @@ export function RangeBasico() {
     id: "ejemplos-colores",
     title: "Colores",
     description: "Usa tokens semánticos para mantener consistencia.",
-    preview: <div className="flex flex-col gap-3">
+    preview: <div className="w-full max-w-md flex flex-col gap-3">
           <Range aria-label="Valor neutral" defaultValue={10} color="neutral" />
           <Range aria-label="Valor primario" defaultValue={20} color="primary" />
           <Range aria-label="Valor secundario" defaultValue={25} color="secondary" />
@@ -72,7 +72,7 @@ export function RangeBasico() {
 
 export function RangeColores() {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="w-full max-w-md flex flex-col gap-3">
       <Range aria-label="Valor neutral" defaultValue={10} color="neutral" />
       <Range aria-label="Valor primario" defaultValue={20} color="primary" />
       <Range aria-label="Valor secundario" defaultValue={25} color="secondary" />
@@ -85,7 +85,7 @@ export function RangeColores() {
     id: "ejemplos-doble-thumb",
     title: "Rango doble (inicio/fin)",
     description: "Activa range para renderizar dos thumbs y seleccionar un intervalo.",
-    preview: <div className="flex flex-col gap-4">
+    preview: <div className="w-full max-w-md flex flex-col gap-4">
           <Range aria-label="Intervalo de valores" range defaultValue={[15, 65]} />
           <Range range name="priceMin" endName="priceMax" defaultValue={[30, 90]} color="primary" startLabel="Precio mínimo" endLabel="Precio máximo" showValueTooltip />
         </div>,
@@ -93,7 +93,7 @@ export function RangeColores() {
 
 export function RangeDoble() {
   return (
-    <div className="flex flex-col gap-4">
+    <div className="w-full max-w-md flex flex-col gap-4">
       <Range aria-label="Intervalo de valores" range defaultValue={[15, 65]} />
       <Range
         range

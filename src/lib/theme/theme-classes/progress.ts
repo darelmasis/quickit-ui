@@ -3,6 +3,17 @@ export const PROGRESS_THEME_CLASSES = {
     light: "bg-neutral-200",
     dark: "bg-neutral-800",
   },
+  trackByColor: {
+    light: {
+      light: "bg-neutral-800",
+      success: "bg-neutral-50",
+      warning: "bg-neutral-800",
+      info: "bg-neutral-50",
+    },
+    dark: {
+      dark: "bg-neutral-100",
+    },
+  },
   fill: {
     light: {
       neutral: "bg-neutral-900",
@@ -16,7 +27,7 @@ export const PROGRESS_THEME_CLASSES = {
       dark: "bg-neutral-950",
     },
     dark: {
-      neutral: "bg-neutral-700",
+      neutral: "bg-neutral-400",
       primary: "bg-blue-300",
       secondary: "bg-purple-300",
       success: "bg-green-300",

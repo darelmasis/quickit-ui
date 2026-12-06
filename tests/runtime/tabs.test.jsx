@@ -6,6 +6,44 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/lib";
 import { renderWithProvider } from "./test-utils";
 
 describe("Tabs", () => {
+  it("keeps idle and selected labels legible against their tab surfaces", () => {
+    renderWithProvider(
+      <Tabs color="light" defaultValue="selected">
+        <TabsList aria-label="Temas">
+          <TabsTrigger value="selected">Seleccionada</TabsTrigger>
+          <TabsTrigger value="idle">Inactiva</TabsTrigger>
+        </TabsList>
+        <TabsContent value="selected">Panel seleccionado</TabsContent>
+        <TabsContent value="idle">Panel inactivo</TabsContent>
+      </Tabs>,
+      { theme: "dark" },
+    );
+
+    expect(
+      screen.getByRole("tab", { name: "Seleccionada" }).className,
+    ).toContain("text-neutral-100");
+    expect(
+      screen.getByRole("tab", { name: "Inactiva" }).className,
+    ).toContain("text-neutral-400");
+  });
+
+  it("uses stronger neutral text for idle labels in light theme", () => {
+    renderWithProvider(
+      <Tabs defaultValue="selected">
+        <TabsList aria-label="Sections">
+          <TabsTrigger value="selected">Selected</TabsTrigger>
+          <TabsTrigger value="idle">Idle</TabsTrigger>
+        </TabsList>
+        <TabsContent value="selected">Selected panel</TabsContent>
+        <TabsContent value="idle">Idle panel</TabsContent>
+      </Tabs>,
+    );
+
+    expect(screen.getByRole("tab", { name: "Idle" }).className).toContain(
+      "text-neutral-600",
+    );
+  });
+
   it("skips disabled tabs during automatic keyboard navigation", async () => {
     const user = userEvent.setup();
 

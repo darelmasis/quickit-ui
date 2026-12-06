@@ -15,6 +15,9 @@ const SECTION_PAGES = {
     import("@/website/docs-pages/overview/ChangelogDocsPage"),
   ),
   tema: lazy(() => import("@/website/docs-pages/overview/ThemeDocsPage")),
+  contraste: lazy(() =>
+    import("@/website/docs-pages/overview/ContrastDocsPage"),
+  ),
   comportamiento: lazy(() =>
     import("@/website/docs-pages/overview/BehaviorDocsPage"),
   ),

@@ -35,6 +35,9 @@ const Progress = forwardRef(function Progress(
     : min;
   const percentage =
     max > min ? ((clampedValue - min) / (max - min)) * 100 : 0;
+  const trackClass =
+    PROGRESS_THEME_CLASSES.trackByColor[theme]?.[resolvedColor] ??
+    PROGRESS_THEME_CLASSES.track[theme];
 
   return (
     <div
@@ -47,7 +50,7 @@ const Progress = forwardRef(function Progress(
       className={cn(
         "relative w-full overflow-hidden rounded-full",
         resolvedSize,
-        PROGRESS_THEME_CLASSES.track[theme],
+        trackClass,
         className,
       )}
       {...props}

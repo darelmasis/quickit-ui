@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.9.1] — 2026-12-06
+
+### Changed
+- Se mejora el contraste y la visibilidad de estados interactivos en controles de selección, progreso y navegación, en temas claro y oscuro.
+- La documentación incorpora una galería de contraste y guías de integración por componente.
+
+### Fixed
+- `Input` numérico: los controles de incremento y decremento quedan alineados con el borde del campo.
+- Se amplía la verificación automática de accesibilidad para controles de formulario y widgets de navegación.
+- Se actualizan dependencias de desarrollo con avisos de seguridad conocidos.
+
 ## [1.9.0] — 2026-11-15
 
 ### Added

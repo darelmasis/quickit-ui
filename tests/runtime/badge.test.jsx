@@ -14,6 +14,30 @@ describe("Badge", () => {
     expect(screen.getByText("Primary")).toBeTruthy();
   });
 
+  it("uses accessible contrast for light solid semantic colors", () => {
+    const colors = [
+      { color: "primary", fill: "blue" },
+      { color: "success", fill: "green" },
+      { color: "info", fill: "cyan" },
+    ];
+
+    renderWithProvider(
+      <div>
+        {colors.map(({ color }) => (
+          <Badge key={color} color={color} variant="solid">
+            {color}
+          </Badge>
+        ))}
+      </div>,
+    );
+
+    for (const { color, fill } of colors) {
+      const badge = screen.getByText(color);
+      expect(badge.className).toContain(`bg-${fill}-700`);
+      expect(badge.className).toContain("text-white");
+    }
+  });
+
   it("renders as a span element", () => {
     renderWithProvider(<Badge>Tag</Badge>);
     expect(screen.getByText("Tag").tagName).toBe("SPAN");

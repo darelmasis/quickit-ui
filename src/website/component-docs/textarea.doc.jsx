@@ -27,7 +27,7 @@ export const textareaDoc = {
     id: "ejemplos-formulario-mensaje",
     title: "Formulario de mensaje",
     description: "Ejemplo realista de formulario de contacto con textarea.",
-    preview: <div className="flex flex-col gap-4 p-4">
+    preview: <div className="w-full max-w-md flex flex-col gap-4 p-4">
         <div className="flex flex-col gap-2">
           <Label htmlFor="contacto-asunto">Asunto</Label>
           <input type="text" id="contacto-asunto" placeholder="Escribe el asunto..." className="rounded-lg border border-neutral-300 px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100" />
@@ -41,7 +41,7 @@ export const textareaDoc = {
 
 export function TextareaFormularioMensaje() {
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="w-full max-w-md flex flex-col gap-4 p-4">
       <div className="flex flex-col gap-2">
         <Label htmlFor="contacto-asunto">Asunto</Label>
         <input type="text" id="contacto-asunto" placeholder="Escribe el asunto..." className="rounded-lg border px-3 py-2 text-sm" />
@@ -57,7 +57,7 @@ export function TextareaFormularioMensaje() {
     id: "ejemplos-descripcion-producto",
     title: "Descripción de producto",
     description: "Ejemplo realista de textarea para descripciones largas.",
-    preview: <div className="flex flex-col gap-4 p-4">
+    preview: <div className="w-full max-w-md flex flex-col gap-4 p-4">
         <div className="flex flex-col gap-2">
           <Label htmlFor="producto-nombre">Nombre del producto</Label>
           <input type="text" id="producto-nombre" placeholder="Ej: Camiseta básica" className="rounded-lg border border-neutral-300 px-3 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100" />
@@ -71,7 +71,7 @@ export function TextareaFormularioMensaje() {
 
 export function TextareaDescripcionProducto() {
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="w-full max-w-md flex flex-col gap-4 p-4">
       <div className="flex flex-col gap-2">
         <Label htmlFor="producto-nombre">Nombre del producto</Label>
         <input type="text" id="producto-nombre" placeholder="Ej: Camiseta básica" className="rounded-lg border px-3 py-2 text-sm" />
@@ -87,7 +87,7 @@ export function TextareaDescripcionProducto() {
     id: "ejemplos-comentarios",
     title: "Sección de comentarios",
     description: "Ejemplo realista de textarea para comentarios o reviews.",
-    preview: <div className="flex flex-col gap-4 p-4">
+    preview: <div className="w-full max-w-md flex flex-col gap-4 p-4">
         <div className="flex flex-col gap-2">
           <Label htmlFor="comentario-texto">Tu comentario</Label>
           <Textarea id="comentario-texto" minRows={3} placeholder="Comparte tu opinión sobre este producto..." />
@@ -101,7 +101,7 @@ export function TextareaDescripcionProducto() {
 
 export function TextareaComentarios() {
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="w-full max-w-md flex flex-col gap-4 p-4">
       <div className="flex flex-col gap-2">
         <Label htmlFor="comentario-texto">Tu comentario</Label>
         <Textarea id="comentario-texto" minRows={3} placeholder="Comparte tu opinión sobre este producto..." />

@@ -4,11 +4,24 @@ import { describe, expect, it } from "vitest";
 import { axe } from "jest-axe";
 
 import {
+  Accordion,
   Button,
+  Checkbox,
+  DatePicker,
   Drawer,
+  Input,
   Modal,
+  Pagination,
   Popover,
+  Progress,
+  Radio,
+  Range,
   Select,
+  Stepper,
+  Switch,
+  Tabs,
+  Textarea,
+  TimePicker,
 } from "@/lib";
 import { renderWithProvider } from "./test-utils";
 
@@ -74,6 +87,40 @@ describe("a11y: axe no violations", () => {
     await user.click(screen.getByRole("combobox"));
     const listbox = await screen.findByRole("listbox");
     await expectNoViolations(listbox);
+    await expectNoViolations(container);
+  });
+
+  it("common form controls and navigation widgets have no violations", async () => {
+    const { container } = renderWithProvider(
+      <>
+        <Input aria-label="Correo electrónico" />
+        <Textarea aria-label="Comentarios" />
+        <Checkbox label="Acepto los términos" />
+        <Radio name="shipping" value="standard" label="Envío estándar" />
+        <Switch label="Notificaciones" />
+        <Range aria-label="Volumen" defaultValue={50} />
+        <Progress aria-label="Carga del archivo" value={50} />
+        <DatePicker aria-label="Fecha de entrega" />
+        <TimePicker aria-label="Hora de entrega" />
+        <Pagination count={3} />
+        <Stepper steps={[{ title: "Datos" }, { title: "Pago" }]} />
+        <Tabs defaultValue="overview">
+          <Tabs.List aria-label="Secciones">
+            <Tabs.Trigger value="overview">Resumen</Tabs.Trigger>
+            <Tabs.Trigger value="settings">Configuración</Tabs.Trigger>
+          </Tabs.List>
+          <Tabs.Content value="overview">Contenido del resumen</Tabs.Content>
+          <Tabs.Content value="settings">Contenido de configuración</Tabs.Content>
+        </Tabs>
+        <Accordion type="single">
+          <Accordion.Item value="details">
+            <Accordion.Trigger>Detalles</Accordion.Trigger>
+            <Accordion.Content>Información adicional</Accordion.Content>
+          </Accordion.Item>
+        </Accordion>
+      </>,
+    );
+
     await expectNoViolations(container);
   });
 });

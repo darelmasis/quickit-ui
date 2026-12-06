@@ -22,7 +22,7 @@ export const SWITCH_THEME_CLASSES = {
   dark: {
     idle: "border-neutral-700 bg-neutral-900 hover:border-neutral-600 hover:bg-neutral-800 focus-visible:outline-neutral-500",
     checked: {
-      neutral: "border-neutral-700 bg-neutral-700",
+      neutral: "border-neutral-500 bg-neutral-600",
       primary: "border-blue-300 bg-blue-300 text-neutral-950",
       secondary: "border-purple-300 bg-purple-300 text-neutral-950",
       success: "border-green-300 bg-green-300 text-neutral-950",
@@ -30,19 +30,20 @@ export const SWITCH_THEME_CLASSES = {
       warning: "border-amber-300 bg-amber-300 text-neutral-950",
       info: "border-cyan-300 bg-cyan-300 text-neutral-950",
       light: "border-neutral-100 bg-neutral-100",
-      dark: "border-neutral-950 bg-neutral-950",
+      dark: "border-neutral-500 bg-neutral-800",
     },
     invalid: "border-red-500/70 bg-red-500/18 focus-visible:outline-red-400",
     thumb: "border-neutral-300/70 bg-neutral-100",
     thumbChecked: {
-      neutral: "border-neutral-950 bg-neutral-950",
+      neutral: "border-neutral-100 bg-neutral-100",
       primary: "border-neutral-950 bg-neutral-950",
+      secondary: "border-neutral-950 bg-neutral-950",
       success: "border-neutral-950 bg-neutral-950",
       danger: "border-neutral-950 bg-neutral-950",
       warning: "border-neutral-950 bg-neutral-950",
       info: "border-neutral-950 bg-neutral-950",
       light: "border-neutral-950 bg-neutral-950",
-      dark: "border-neutral-950 bg-neutral-950",
+      dark: "border-neutral-100 bg-neutral-100",
     },
   },
 };

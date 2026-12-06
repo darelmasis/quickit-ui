@@ -212,6 +212,7 @@ export default function WebsiteDocsSidebar({
                                     key={child.id}
                                     href={child.href}
                                     underline="none"
+                                    tabIndex={isExpanded ? undefined : -1}
                                     aria-current={
                                       isCurrentChild ? "page" : undefined
                                     }

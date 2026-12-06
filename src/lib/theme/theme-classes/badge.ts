@@ -2,12 +2,12 @@ export const BADGE_THEME_CLASSES = {
   light: {
     solid: {
       neutral: "border-neutral-800 bg-neutral-800 text-white",
-      primary: "border-blue-600 bg-blue-600 text-white",
+      primary: "border-blue-700 bg-blue-700 text-white",
       secondary: "border-purple-600 bg-purple-600 text-white",
-      success: "border-green-600 bg-green-600 text-white",
+      success: "border-green-700 bg-green-700 text-white",
       danger: "border-red-600 bg-red-600 text-white",
       warning: "border-amber-500 bg-amber-500 text-neutral-950",
-      info: "border-cyan-600 bg-cyan-600 text-white",
+      info: "border-cyan-700 bg-cyan-700 text-white",
       light: "border-neutral-100 bg-white text-neutral-900",
       dark: "border-neutral-950 bg-neutral-950 text-white",
     },

@@ -12,8 +12,14 @@ describe("Link", () => {
   });
 
   it("renders as button appearance", () => {
-    renderWithProvider(<Link appearance="button" href="#">Click</Link>);
-    expect(screen.getByText("Click")).toBeTruthy();
+    renderWithProvider(
+      <Link appearance="button" color="primary" href="#">
+        Click
+      </Link>,
+    );
+
+    const link = screen.getByRole("link", { name: "Click" });
+    expect(link.className).toContain("bg-blue-700");
   });
 
   it("applies disabled state", () => {

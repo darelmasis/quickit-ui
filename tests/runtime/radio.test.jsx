@@ -4,6 +4,26 @@ import { FormControl, Radio } from "@/lib";
 import { renderWithProvider } from "./test-utils";
 
 describe("Radio", () => {
+  it("uses a visible unchecked border in light and dark themes", () => {
+    const lightView = renderWithProvider(
+      <Radio label="Light" name="theme" value="light" />,
+    );
+    const lightBox = screen.getByRole("radio").nextElementSibling;
+
+    expect(lightBox.className).toContain("border-neutral-500");
+    expect(lightBox.className).toContain("peer-hover:border-neutral-600");
+    lightView.unmount();
+
+    renderWithProvider(
+      <Radio label="Dark" name="theme" value="dark" />,
+      { theme: "dark" },
+    );
+    const darkBox = screen.getByRole("radio").nextElementSibling;
+
+    expect(darkBox.className).toContain("border-neutral-500");
+    expect(darkBox.className).toContain("peer-hover:border-neutral-400");
+  });
+
   it("no reutiliza el mismo id contextual para radios hermanos", () => {
     renderWithProvider(
       <FormControl controlId="shipping">

@@ -296,34 +296,34 @@ function ScrollbarInfo() {
 }`;
 
 export const QUICKIT_V1_RELEASE = {
-  version: "1.9.0",
-  date: "14 de noviembre de 2026",
+  version: "1.9.1",
+  date: "6 de diciembre de 2026",
   summary:
-    "Quickit UI 1.9.0 añade ButtonGroupDivider como export nombrado, manteniendo ButtonGroup.Divider.",
+    "Quickit UI 1.9.1 mejora la legibilidad de los estados interactivos y conserva la compatibilidad de la API.",
   highlights: [
-    "`ButtonGroupDivider` puede importarse directamente desde `quickit-ui`.",
-    "`ButtonGroup.Divider` sigue disponible; no se requiere migración.",
-    "`Stepper`, `DatePicker` y `Range` reciben mejoras de accesibilidad y foco.",
+    "Mejora el contraste de controles en temas claro y oscuro.",
+    "Añade una galería de contraste y documentación detallada por componente.",
+    "Amplía las verificaciones automáticas de accesibilidad.",
   ],
   notableChanges: [
-    "Los consumidores pueden usar el export nombrado o la propiedad compuesta existente.",
-    "Los pasos del `Stepper` comunican estado y posición; el disparador del `DatePicker` tiene un objetivo táctil mayor.",
-    "`Range` muestra el foco del thumb activo durante la navegación por teclado.",
+    "No se cambian exports ni contratos públicos.",
+    "Los cambios de dependencias se limitan a herramientas de desarrollo.",
+    "La compatibilidad de `ButtonGroupDivider` y `ButtonGroup.Divider` se mantiene.",
   ],
 };
 
 export const QUICKIT_V1_MIGRATION = {
   fromVersion: "1.2.0",
-  toVersion: "1.9.0",
+  toVersion: "1.9.1",
   summary:
-    "El changelog registra incorporaciones y correcciones desde 1.2.0 hasta 1.9.0, sin declarar cambios incompatibles en ese intervalo. Revisa las opciones nuevas solo si las necesitas.",
+    "El changelog registra incorporaciones y correcciones desde 1.2.0 hasta 1.9.1, sin declarar cambios incompatibles en ese intervalo. Revisa las opciones nuevas solo si las necesitas.",
   steps: [
     {
       title: "Actualiza el paquete",
       description:
         "Actualiza a la versión actual documentada.",
       beforeCode: "npm install quickit-ui@1.2.0",
-      afterCode: "npm install quickit-ui@1.9.0",
+      afterCode: "npm install quickit-ui@1.9.1",
       language: "bash",
     },
     {

@@ -46,7 +46,7 @@ export default function WebsiteCodeBlock({
                     {...lineProps}
                   >
                     <span
-                      className={`select-none text-right text-[0.75rem] ${isDark ? "text-neutral-600" : "text-neutral-400"}`}
+                      className="select-none text-right text-[0.75rem] text-neutral-400"
                     >
                       {index + 1}
                     </span>

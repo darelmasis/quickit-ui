@@ -2,14 +2,17 @@
 import { FormControl, Label, Select } from "@/lib";
 import { QUICKIT_CONTROL_SIZES, QUICKIT_SEMANTIC_COLORS } from "@/lib/tokens";
 import { useState } from "react";
-const SELECT_PREVIEW_CODE = `import { Select } from "quickit-ui";
+const SELECT_PREVIEW_CODE = `import { Label, Select } from "quickit-ui";
 
 export function SelectPreview() {
   return (
-    <Select placeholder="Selecciona estado">
-      <option value="active">Activo</option>
-      <option value="paused">Pausado</option>
-    </Select>
+    <div className="w-full max-w-xs flex flex-col gap-3">
+      <Label htmlFor="estado">Estado</Label>
+      <Select id="estado" placeholder="Selecciona estado">
+        <option value="active">Activo</option>
+        <option value="paused">Pausado</option>
+      </Select>
+    </div>
   );
 }`;
 function SelectPreviewCanvas() {
@@ -24,7 +27,8 @@ function SelectPreviewCanvas() {
 function ControlledSelectPreview() {
   const [value, setValue] = useState("active");
   return <div className="flex flex-col gap-2">
-      <Select value={value} onValueChange={setValue}>
+      <Label htmlFor="doc-controlled-select">Estado</Label>
+      <Select id="doc-controlled-select" value={value} onValueChange={setValue}>
         <option value="active">Activo</option>
         <option value="paused">Pausado</option>
       </Select>
@@ -41,7 +45,7 @@ export const selectDoc = {
     id: "ejemplos-registro",
     title: "Formulario de registro",
     description: "Ejemplo realista de formulario de registro con selección de país.",
-    preview: <div className="flex flex-col gap-4 p-4">
+    preview: <div className="w-full max-w-xs flex flex-col gap-4 p-4">
         <div className="flex flex-col gap-2">
           <Label htmlFor="registro-pais">País</Label>
           <Select id="registro-pais" placeholder="Selecciona tu país">
@@ -67,7 +71,7 @@ export const selectDoc = {
 
 export function SelectRegistro() {
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="w-full max-w-xs flex flex-col gap-4 p-4">
       <div className="flex flex-col gap-2">
         <Label htmlFor="registro-pais">País</Label>
         <Select id="registro-pais" placeholder="Selecciona tu país">
@@ -95,7 +99,7 @@ export function SelectRegistro() {
     id: "ejemplos-configuracion",
     title: "Configuración de usuario",
     description: "Ejemplo realista de configuración con selección de rol y categoría.",
-    preview: <div className="flex flex-col gap-4 p-4">
+    preview: <div className="w-full max-w-xs flex flex-col gap-4 p-4">
         <div className="flex flex-col gap-2">
           <Label htmlFor="config-rol">Rol del usuario</Label>
           <Select id="config-rol" placeholder="Selecciona rol">
@@ -119,7 +123,7 @@ export function SelectRegistro() {
 
 export function SelectConfiguracion() {
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="w-full max-w-xs flex flex-col gap-4 p-4">
       <div className="flex flex-col gap-2">
         <Label htmlFor="config-rol">Rol del usuario</Label>
         <Select id="config-rol" placeholder="Selecciona rol">
@@ -145,7 +149,7 @@ export function SelectConfiguracion() {
     id: "ejemplos-filtros",
     title: "Filtros de búsqueda",
     description: "Ejemplo realista de filtros de búsqueda con múltiples selects.",
-    preview: <div className="flex flex-col gap-4 p-4">
+    preview: <div className="w-full max-w-xs flex flex-col gap-4 p-4">
         <div className="flex flex-col gap-2">
           <Label htmlFor="filtro-categoria">Categoría</Label>
           <Select id="filtro-categoria" placeholder="Todas las categorías">
@@ -179,7 +183,7 @@ export function SelectConfiguracion() {
 
 export function SelectFiltros() {
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="w-full max-w-xs flex flex-col gap-4 p-4">
       <div className="flex flex-col gap-2">
         <Label htmlFor="filtro-categoria">Categoría</Label>
         <Select id="filtro-categoria" placeholder="Todas las categorías">

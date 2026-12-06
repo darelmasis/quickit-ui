@@ -1,6 +1,6 @@
 export const RADIO_THEME_CLASSES = {
   light: {
-    box: "border-neutral-300 bg-white peer-hover:border-neutral-400 peer-hover:bg-neutral-50",
+    box: "border-neutral-500 bg-white peer-hover:border-neutral-600 peer-hover:bg-neutral-50",
     focus:
       "peer-focus-visible:outline-neutral-500 peer-focus-visible:ring-neutral-400/45 peer-focus-visible:ring-offset-white",
     colors: {
@@ -45,7 +45,7 @@ export const RADIO_THEME_CLASSES = {
     invalidDot: "bg-white",
   },
   dark: {
-    box: "border-neutral-700 bg-neutral-900 peer-hover:border-neutral-600 peer-hover:bg-neutral-800",
+    box: "border-neutral-500 bg-neutral-900 peer-hover:border-neutral-400 peer-hover:bg-neutral-800",
     focus:
       "peer-focus-visible:outline-neutral-400 peer-focus-visible:ring-neutral-400/35 peer-focus-visible:ring-offset-[#09090b]",
     colors: {

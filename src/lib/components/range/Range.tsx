@@ -195,6 +195,7 @@ const Range = forwardRef(function Range(
 
   const fillLeft = isDual ? startPercent : 0;
   const fillWidth = isDual ? Math.max(0, endPercent - startPercent) : startPercent;
+  const trackClass = ui.trackByColor[color] ?? ui.track;
   const resolvedTooltipPlacement = tooltipPlacement ?? (isVertical ? "right" : "top");
   const tooltipFloatingOffset = useMemo(() => {
     const mainAxis = Number.isFinite(Number(tooltipOffset))
@@ -451,7 +452,7 @@ const Range = forwardRef(function Range(
         className={cn(
           RANGE_PRIMITIVES.track,
           isVertical ? "h-full w-2 grow-0 shrink-0" : "h-2 w-full",
-          ui.track,
+          trackClass,
         )}
       >
         <div

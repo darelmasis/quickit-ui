@@ -32,6 +32,26 @@ describe("Switch", () => {
     expect(screen.getByRole("switch", { name: "Notificaciones" })).toBeTruthy();
   });
 
+  it("distingue el estado activado de Switch neutral y dark en tema oscuro", () => {
+    renderWithProvider(
+      <>
+        <Switch checked label="Neutral activo" />
+        <Switch checked color="dark" label="Oscuro activo" />
+      </>,
+      { theme: "dark" },
+    );
+
+    const neutral = screen.getByRole("switch", { name: "Neutral activo" });
+    const dark = screen.getByRole("switch", { name: "Oscuro activo" });
+
+    expect(neutral.className).toContain("border-neutral-500");
+    expect(neutral.className).toContain("bg-neutral-600");
+    expect(neutral.querySelector("span").className).toContain("bg-neutral-100");
+    expect(dark.className).toContain("border-neutral-500");
+    expect(dark.className).toContain("bg-neutral-800");
+    expect(dark.querySelector("span").className).toContain("bg-neutral-100");
+  });
+
   it("emite onCheckedChange y onChange con el valor siguiente", async () => {
     const user = userEvent.setup();
     const handleCheckedChange = vi.fn();

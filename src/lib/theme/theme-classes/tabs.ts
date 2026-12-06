@@ -2,7 +2,7 @@ export const TABS_THEME_CLASSES = {
   light: {
     list: "border-neutral-200 bg-neutral-100",
     triggerIdle:
-      "text-neutral-500 hover:text-neutral-950 focus-visible:outline-neutral-300",
+      "text-neutral-600 hover:text-neutral-950 focus-visible:outline-neutral-600",
     triggerActive: {
       neutral: "text-neutral-900",
       primary: "text-blue-800",
@@ -30,7 +30,7 @@ export const TABS_THEME_CLASSES = {
   dark: {
     list: "border-neutral-800 bg-neutral-900",
     triggerIdle:
-      "text-neutral-400 hover:text-neutral-50 focus-visible:outline-neutral-700",
+      "text-neutral-400 hover:text-neutral-50 focus-visible:outline-neutral-500",
     triggerActive: {
       neutral: "text-neutral-100",
       primary: "text-blue-200",
@@ -39,7 +39,7 @@ export const TABS_THEME_CLASSES = {
       danger: "text-red-200",
       warning: "text-amber-200",
       info: "text-cyan-200",
-      light: "text-neutral-400",
+      light: "text-neutral-100",
       dark: "text-white",
     },
     bubbleActive: {

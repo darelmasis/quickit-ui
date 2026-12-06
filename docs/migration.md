@@ -1,23 +1,24 @@
 # Guía de migración
 
-Esta guía se basa en los cambios registrados en [CHANGELOG.md](../CHANGELOG.md). La versión actual del paquete es `1.9.0`. No se atribuye una fecha de migración a cambios que el changelog no identifica.
+Esta guía se basa en los cambios registrados en [CHANGELOG.md](../CHANGELOG.md). La versión actual del paquete es `1.9.1`. No se atribuye una fecha de migración a cambios que el changelog no identifica.
 
-## De 1.2.0 a 1.9.0
+## De 1.2.0 a 1.9.1
 
-El changelog no marca cambios incompatibles posteriores a `1.2.0`. Sí incluye cambios de comportamiento y correcciones; revisa las entradas de cada versión si dependes de esos comportamientos. `1.9.0` añade props opcionales y controles accesibles/localizados, sin requerir cambios de migración. Actualiza el paquete y adopta las nuevas opciones solo si las necesitas:
+El changelog no marca cambios incompatibles posteriores a `1.2.0`. Sí incluye cambios de comportamiento y correcciones; revisa las entradas de cada versión si dependes de esos comportamientos. `1.9.1` conserva la compatibilidad e incorpora mejoras visuales y de calidad sobre `1.9.0`, sin requerir cambios de migración. Actualiza el paquete y adopta las opciones nuevas solo si las necesitas:
 
 ```bash
-npm install quickit-ui@1.9.0
+npm install quickit-ui@1.9.1
 ```
 
 | Versión | Cambio documentado |
 | --- | --- |
-| `1.3.0` | Se añade la variante `ghost` a `Badge` y `Alert`. |
+| `1.3.0` | El changelog anuncia la variante `ghost` para `Badge` y `Alert`, pero el runtime `1.9.1` no la implementa; usa `soft`, `solid` u `outline`. |
 | `1.5.0` | Los providers aceptan `lang`; se exporta `EmptyStateIcon`. |
 | `1.6.0` | `Select` añade `maxHeight`; el contenido de `Dropdown` se limita y permite scroll. |
 | `1.7.0` y `1.7.1` | Correcciones de visualización de la flecha en `Dropdown` y `Popover`. |
 | `1.8.1` | `Dropdown`, `Popover` y `Tooltip` añaden `arrowPosition`. La flecha de `TimePicker` queda desactivada. |
 | `1.9.0` | Se añade `ButtonGroupDivider` como export nombrado; `ButtonGroup.Divider` se mantiene. Se agregan opciones a `Card`, `Stepper`, `Progress`, `Alert` y `TimePicker`, además de mejoras accesibles y localizadas en controles de formulario. |
+| `1.9.1` | Mejoras de contraste en estados interactivos, galería de contraste, documentación por componente y ampliación de pruebas de accesibilidad. Sin cambios incompatibles. |
 
 Ejemplos de las props añadidas:
 
@@ -28,8 +29,8 @@ function Example() {
   return (
     <QuickitThemeProvider defaultTheme="system" lang="es">
       <>
-        <Badge variant="ghost">Activo</Badge>
-        <Alert variant="ghost" title="Aviso" />
+        <Badge variant="outline">Activo</Badge>
+        <Alert variant="outline" title="Aviso" />
         <Select maxHeight="20rem">
           <option value="one">Uno</option>
         </Select>

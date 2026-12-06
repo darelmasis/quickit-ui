@@ -75,6 +75,37 @@ describe("action controls", () => {
     expect(button.className).toContain("border-neutral-600");
   });
 
+  it("uses accessible foreground contrast for light semantic button colors", () => {
+    const colorStates = [
+      { color: "primary", fill: "blue" },
+      { color: "success", fill: "green" },
+      { color: "info", fill: "cyan" },
+    ];
+
+    renderWithProvider(
+      <div>
+        {colorStates.flatMap(({ color }) => [
+          <Button key={`${color}-solid`} color={color} variant="solid">
+            {color} sólido
+          </Button>,
+          <Button key={`${color}-soft`} color={color} variant="soft">
+            {color} suave
+          </Button>,
+        ])}
+      </div>,
+    );
+
+    for (const { color, fill } of colorStates) {
+      const solid = screen.getByRole("button", { name: `${color} sólido` });
+      const soft = screen.getByRole("button", { name: `${color} suave` });
+
+      expect(solid.className).toContain(`bg-${fill}-700`);
+      expect(solid.className).toContain(`hover:bg-${fill}-800`);
+      expect(soft.className).toContain(`hover:bg-${fill}-700`);
+      expect(soft.className).toContain("hover:text-white");
+    }
+  });
+
   it("switches the default press effect from transform to ripple through QuickitProvider", () => {
     renderWithProvider(
       <Button color="neutral">Guardar</Button>,

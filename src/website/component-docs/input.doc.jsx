@@ -32,7 +32,7 @@ export const inputDoc = {
     id: "ejemplos-formulario-contacto",
     title: "Formulario de contacto",
     description: "Ejemplo realista de formulario de contacto con diferentes tipos de inputs.",
-    preview: <div className="flex flex-col gap-4 p-4">
+    preview: <div className="w-full max-w-md flex flex-col gap-4 p-4">
         <div className="flex flex-col gap-2">
           <Label htmlFor="contacto-nombre">Nombre completo</Label>
           <Input id="contacto-nombre" placeholder="Juan Pérez" />
@@ -50,7 +50,7 @@ export const inputDoc = {
 
 export function InputFormularioContacto() {
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="w-full max-w-md flex flex-col gap-4 p-4">
       <div className="flex flex-col gap-2">
         <Label htmlFor="contacto-nombre">Nombre completo</Label>
         <Input id="contacto-nombre" placeholder="Juan Pérez" />
@@ -70,7 +70,7 @@ export function InputFormularioContacto() {
     id: "ejemplos-login",
     title: "Formulario de login",
     description: "Ejemplo realista de formulario de login con password y validación.",
-    preview: <div className="flex flex-col gap-4 p-4">
+    preview: <div className="w-full max-w-md flex flex-col gap-4 p-4">
         <div className="flex flex-col gap-2">
           <Label htmlFor="login-email">Email</Label>
           <Input id="login-email" type="email" placeholder="tu@email.com" />
@@ -84,7 +84,7 @@ export function InputFormularioContacto() {
 
 export function InputLogin() {
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="w-full max-w-md flex flex-col gap-4 p-4">
       <div className="flex flex-col gap-2">
         <Label htmlFor="login-email">Email</Label>
         <Input id="login-email" type="email" placeholder="tu@email.com" />
@@ -100,7 +100,7 @@ export function InputLogin() {
     id: "ejemplos-busqueda",
     title: "Búsqueda con filtros",
     description: "Ejemplo realista de búsqueda con botón de limpiar y validación.",
-    preview: <div className="flex flex-col gap-4 p-4">
+    preview: <div className="w-full max-w-md flex flex-col gap-4 p-4">
         <div className="flex flex-col gap-2">
           <Label htmlFor="busqueda-termino">Buscar</Label>
           <Input id="busqueda-termino" type="search" placeholder="Buscar productos..." clearButton />
@@ -114,7 +114,7 @@ export function InputLogin() {
 
 export function InputBusqueda() {
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="w-full max-w-md flex flex-col gap-4 p-4">
       <div className="flex flex-col gap-2">
         <Label htmlFor="busqueda-termino">Buscar</Label>
         <Input id="busqueda-termino" type="search" placeholder="Buscar productos..." clearButton />
@@ -151,26 +151,26 @@ export function InputTamanos() {
     title: "Colores",
     description: `Colores disponibles: ${QUICKIT_SEMANTIC_COLORS.join(", ")}.`,
     preview: <div className="grid gap-3 sm:grid-cols-2">
-          <Input color="neutral" defaultValue="Neutral" />
-          <Input color="primary" defaultValue="Primary" />
-          <Input color="secondary" defaultValue="Secondary" />
-          <Input color="success" defaultValue="Success" />
-          <Input color="danger" defaultValue="Danger" />
-          <Input color="warning" defaultValue="Warning" />
-          <Input color="info" defaultValue="Info" />
+          <Input color="neutral" defaultValue="Neutral" aria-label="Campo neutral" />
+          <Input color="primary" defaultValue="Primary" aria-label="Campo primario" />
+          <Input color="secondary" defaultValue="Secondary" aria-label="Campo secundario" />
+          <Input color="success" defaultValue="Success" aria-label="Campo de éxito" />
+          <Input color="danger" defaultValue="Danger" aria-label="Campo de peligro" />
+          <Input color="warning" defaultValue="Warning" aria-label="Campo de advertencia" />
+          <Input color="info" defaultValue="Info" aria-label="Campo informativo" />
         </div>,
     code: `import { Input } from "quickit-ui";
 
 export function InputColores() {
   return (
     <div className="grid gap-3 sm:grid-cols-2">
-      <Input color="neutral" defaultValue="Neutral" />
-      <Input color="primary" defaultValue="Primary" />
-      <Input color="secondary" defaultValue="Secondary" />
-      <Input color="success" defaultValue="Success" />
-      <Input color="danger" defaultValue="Danger" />
-      <Input color="warning" defaultValue="Warning" />
-      <Input color="info" defaultValue="Info" />
+      <Input color="neutral" defaultValue="Neutral" aria-label="Campo neutral" />
+      <Input color="primary" defaultValue="Primary" aria-label="Campo primario" />
+      <Input color="secondary" defaultValue="Secondary" aria-label="Campo secundario" />
+      <Input color="success" defaultValue="Success" aria-label="Campo de éxito" />
+      <Input color="danger" defaultValue="Danger" aria-label="Campo de peligro" />
+      <Input color="warning" defaultValue="Warning" aria-label="Campo de advertencia" />
+      <Input color="info" defaultValue="Info" aria-label="Campo informativo" />
     </div>
   );
 }`

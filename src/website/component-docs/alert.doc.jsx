@@ -126,7 +126,7 @@ export function AlertError() {
       title: "Icono personalizado",
       description: "Alert con icono decorativo al inicio.",
       preview: (
-        <div className="flex flex-col gap-3">
+        <div className="w-full max-w-xl flex flex-col gap-3">
           <Alert
             color="success"
             icon={<span aria-hidden="true">✓</span>}
@@ -145,7 +145,7 @@ export function AlertError() {
 
 export function AlertIcono() {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="w-full max-w-xl flex flex-col gap-3">
       <Alert
         color="success"
         icon={<CheckFillIcon />}
@@ -196,7 +196,7 @@ export function AlertAutoDismiss() {
       title: "Colores",
       description: "Variantes: neutral, info, success, danger, warning.",
       preview: (
-        <div className="flex flex-col gap-3">
+        <div className="w-full max-w-xl flex flex-col gap-3">
           <Alert color="neutral" title="Neutral" description="Mensaje neutro por defecto." />
           <Alert color="info" title="Información" description="Este es un mensaje informativo." />
           <Alert color="success" title="Éxito" description="Operación completada correctamente." />
@@ -208,7 +208,7 @@ export function AlertAutoDismiss() {
 
 export function AlertColores() {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="w-full max-w-xl flex flex-col gap-3">
       <Alert color="neutral" title="Neutral" description="Mensaje neutro por defecto." />
       <Alert color="info" title="Información" description="Este es un mensaje informativo." />
       <Alert color="success" title="Éxito" description="Operación completada correctamente." />

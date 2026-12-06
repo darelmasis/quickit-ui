@@ -41,6 +41,7 @@ describe("DocsPage smoke", () => {
       "/docs/migration",
       "/docs/changelog",
       "/docs/theme",
+      "/docs/contrast",
       "/docs/behavior",
       "/docs/tokens",
       "/docs/components",

@@ -1,6 +1,8 @@
 # Quickit UI
 
-Quickit UI es una librería de componentes para React 18.2+ / 19+ y Tailwind CSS 4. Está pensada para construir interfaces reales con una API consistente, soporte de tema, primitives compuestos y documentación integrada.
+Quickit UI es una librería de componentes para React 18.2+ / 19+ con estilos precompilados. Está pensada para construir interfaces reales con una API consistente, soporte de tema, primitives compuestos y documentación integrada.
+
+No necesitas Tailwind CSS para consumir la librería: `quickit-ui/styles.css` ya incluye las utilidades compiladas. Si tu aplicación usa Tailwind CSS 4, puedes compartir sus tokens y utilidades (ver [Estilos](#estilos)).
 
 ## Instalación
 
@@ -99,9 +101,23 @@ export function AppProviders({ children }) {
 
 > **i18n**: Ambos providers aceptan `lang="es"` | `"en"`. Los textos internos (ARIA labels, placeholders, mensajes de error) se traducen automáticamente. Puedes importar los objetos completos con `import { TXT_ES, TXT_EN } from "quickit-ui"`.
 
+Ambos providers comparten estas props de configuración:
+
+| Prop | Tipo | Default | Descripción |
+| --- | --- | --- | --- |
+| `theme` | `string` (`"light"` \| `"dark"`) | `"light"` en `QuickitProvider` | Tema efectivo usado por los componentes. |
+| `defaultTheme` | `"light"` \| `"dark"` \| `"system"` | `"system"` en `QuickitThemeProvider` | Preferencia inicial persistida. |
+| `lang` | `"es"` \| `"en"` | `"es"` | Idioma de los textos internos. |
+| `focusRing` | `boolean` \| `{ enabled?, disabledComponents? }` | `true` | Anillos de foco globales. |
+| `ripple` | `boolean` \| `{ enabled?, disabledComponents? }` | `true` | Habilita la política de ripple. |
+| `pressEffect` | `"none"` \| `"transform"` \| `"ripple"` | `"transform"` | Feedback de presión global. |
+| `radius` | `"sharp"` \| `"xs"` \| `"sm"` \| `"md"` \| `"lg"` \| `"xl"` \| `"2xl"` \| CSS length | `"sm"` | Radio base propagado como `--qk-radius`. |
+| `customScrollbar` | `boolean` | `true` | Scrollbar personalizado global. |
+| `storageKey` | `string` | `"quickit-ui-theme"` | Clave de `localStorage` (solo `QuickitThemeProvider`). |
+
 ### Ripple global
 
-Para activar el ripple globalmente no basta con pasar `ripple={true}`. En Quickit UI el efecto visual de ripple solo se aplica cuando la política global de `pressEffect` está en `"ripple"`.
+`ripple` está habilitado por defecto, pero el efecto visual solo se dibuja cuando la política global de `pressEffect` está en `"ripple"`. Para verlo, configura ambas cosas:
 
 ```jsx
 import { QuickitThemeProvider } from "quickit-ui";
@@ -133,9 +149,10 @@ También puedes activarlo globalmente y excluir componentes concretos:
 
 Notas:
 
-- El ripple global aplica a `Button` y `Link`.
-- Si usas `ripple={true}` pero dejas `pressEffect="transform"`, no verás ripple.
-- `QuickitProvider` y `QuickitThemeProvider` aceptan la misma configuración de `ripple`, `focusRing` y `pressEffect`.
+- El ripple global aplica a `Button` y `Link` (tanto en apariencia de texto como de botón).
+- `ripple` está activo por defecto, pero el efecto solo se dibuja cuando la política global es `pressEffect="ripple"`.
+- Si usas `ripple={true}` pero dejas `pressEffect="transform"` o `"none"`, no verás ripple.
+- `QuickitProvider` y `QuickitThemeProvider` aceptan la misma configuración de `ripple`, `focusRing`, `pressEffect`, `radius` y `customScrollbar`.
 
 ## Uso básico
 
@@ -164,23 +181,47 @@ export default function App() {
 
 ## Qué incluye
 
-- Formularios: `Input`, `Textarea`, `Select`, `DatePicker`, `TimePicker`, `Checkbox`, `Radio`, `Switch`, `Range`, `FormControl`
-- Overlays: `Modal`, `Drawer`, `Popover`, `Tooltip`, `Dropdown`, `Toaster`
+- Acciones: `Button`, `ButtonGroup` (+ `ButtonGroupDivider`), `Link`, `Badge`
+- Formularios: `FormControl`, `Label`, `Input`, `InputGroup`, `Textarea`, `Select`, `DatePicker`, `TimePicker`, `Checkbox`, `Radio`, `Switch`, `Range`
 - Navegación: `Tabs`, `Accordion`, `Breadcrumb`, `Pagination`, `Stepper`
-- Datos y feedback: `DataTable`, `Alert`, `EmptyState`, `Skeleton`, `Progress`, `Badge`
-- Identidad y acciones: `Button`, `Link`, `Avatar`
+- Overlays: `Modal`, `Drawer`, `Popover`, `Tooltip`, `Dropdown`, `Toaster`
+- Datos y feedback: `DataTable`, `Alert`, `EmptyState`, `Skeleton`, `Progress`
+- Identidad: `Avatar`, `AvatarGroup`, `AvatarPresence`, `UserChip`, `Initials`
+- Layout: `Card`, `Container`, `Divider`
 - Lógica declarativa: `Show`, `For`, `RenderSwitch`, `Match`, `Default`
-- Hooks: `useBreakpoint`, `useFloatingLayer`, `useMediaQuery`, `useQuickitTheme`, `useQuickitThemeController`, `useQuickitFocusRing`, `useQuickitFocusRingConfig`, `useQuickitRipple`, `useQuickitRippleConfig`, `useQuickitPressEffect`, `useFormControl`
-- Utilidades y tokens: `cn`, `getControlRadius`, `getAvatarRadius`, `lockAppScroll`, `unlockAppScroll`, `useMergeRefs`, `resolveQuickitToken`, `isQuickitTokenValue`, `resolveQuickitThemeMode`
+- Hooks: `useBreakpoint`, `useMediaQuery`, `useFloatingLayer`, `useQuickitTheme`, `useQuickitThemeController`, `useQuickitLang`, `useTXT`, `useQuickitFocusRing`, `useQuickitFocusRingConfig`, `useQuickitRipple`, `useQuickitRippleConfig`, `useQuickitPressEffect`, `useQuickitRadius`, `useQuickitCustomScrollbar`, `useFormControl`, `useTabs`, `useDropdown`, `useModal`
+- Utilidades y tokens: `cn`, `getControlRadius`, `getCheckboxRadius`, `getAvatarRadius`, `getInitials`, `lockAppScroll`, `unlockAppScroll`, `useMergeRefs`, `resolveQuickitToken`, `isQuickitTokenValue`, `resolveQuickitThemeMode`, `normalizeQuickitFocusRingConfig`, `normalizeQuickitRippleConfig`, `normalizeQuickitPressEffect`, `normalizeQuickitRadius`, `normalizeQuickitCustomScrollbar`, y las colecciones `QUICKIT_*`
+
+Los detalles de cada prop están en el [manual](./Quicki-UI-manual.md), en la [documentación por componente](./docs/components/README.md) y en la documentación del sitio.
 
 ## Notas de integración
 
 - `Range`: en modo `range`, `name` serializa el valor inicial y `endName` el valor final. Por defecto `endName` será `${name}End`.
 - `Switch`: `onCheckedChange` recibe `(checked, event)`, alineado con `Checkbox` y `Radio`; el segundo argumento puede ignorarse si no lo necesitas.
+- `TimePicker`: usa controles de incremento/decremento de hora y minuto, con el atajo «Ahora»; ya no emplea listas desplegables.
+
+## Novedades de 1.9.0
+
+- `ButtonGroupDivider` se exporta directamente desde `quickit-ui`, además de seguir disponible como `ButtonGroup.Divider`.
+- `Card` y `Stepper` aceptan `color`; `Progress` acepta `valueText`; `Alert` permite personalizar el botón de cierre con `dismissButtonProps` y `dismissLabel`.
+- `TimePicker` añade `dialogLabel`, `cancelLabel` y `applyLabel`, junto con controles incrementales y el atajo «Ahora».
+- Mejoras de accesibilidad en `Stepper`, `DatePicker`, `Range` y en la sincronización de etiquetas, descripciones y mensajes de los controles de formulario.
+- Varios textos accesibles de formularios se localizan automáticamente según `lang`.
+
+Consulta el [CHANGELOG](./CHANGELOG.md) para el detalle completo.
+
+## Novedades de 1.9.1
+
+- Mejora la visibilidad y el contraste de estados de Button, Badge, controles de selección, Progress, Range y Tabs en temas claro y oscuro.
+- Añade una galería de contraste y documentación detallada por componente.
+- Refuerza las pruebas automáticas de accesibilidad y actualiza dependencias de desarrollo vulnerables.
 
 ## Documentación
 
 - Sitio: [https://quickit-ui.vercel.app](https://quickit-ui.vercel.app)
+- Manual completo: [Quicki-UI-manual.md](./Quicki-UI-manual.md)
+- Documentación por componente: [docs/components/README.md](./docs/components/README.md)
+- Guía de integración para agentes: [docs/agent-integration.md](./docs/agent-integration.md)
 - Docs locales:
 
 ```bash
@@ -202,11 +243,13 @@ npm run build:docs
 
 ## Validación del paquete
 
+La CI ejecuta `lint → test → build`. Para validar el paquete completo en local, sigue el mismo orden lógico y termina con la verificación del tarball:
+
 ```bash
 npm run lint
-npm run build
-npm run test
+npm test
 npm run test:types
+npm run build
 npm run pack:check
 ```
 
@@ -216,17 +259,19 @@ npm run pack:check
 
 - Changelog: [CHANGELOG.md](./CHANGELOG.md)
 - Guía de migración: [docs/migration.md](./docs/migration.md)
+- Documentación por componente: [docs/components/README.md](./docs/components/README.md)
+- Integración con agentes: [docs/agent-integration.md](./docs/agent-integration.md)
 
-Versión actual: `1.9.0`
+Versión actual: `1.9.1`
 
 ## Requisitos para consumidores
 
 - React `^18.2.0 || ^19.0.0`
 - React DOM `^18.2.0 || ^19.0.0`
 - Node.js `>=18`
-- Tailwind CSS 4
+- Tailwind CSS 4 **solo si tu aplicación ya lo usa** (no es obligatorio para consumir Quickit)
 
-El requisito de Node para consumir el paquete se mantiene en `>=18`. Para desarrollar Quickit UI y ejecutar sus herramientas de build, Vite 8 requiere Node.js `^20.19.0 || >=22.12.0`; CI valida Node 20.19, 22.12 y 24.
+El paquete publica ESM (`dist/quickit-ui.js`), CJS (`dist/quickit-ui.cjs`), tipos (`dist/quickit-ui.d.ts`) y los estilos compilados (`dist/styles.css`). El requisito de Node para consumir el paquete se mantiene en `>=18`; para desarrollar Quickit UI, Vite 8 requiere Node.js `^20.19.0 || >=22.12.0` y la CI valida Node 20.19, 22.12 y 24.
 
 ## Licencia
 

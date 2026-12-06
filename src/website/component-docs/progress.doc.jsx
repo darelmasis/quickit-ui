@@ -3,16 +3,25 @@ import { Progress } from "@/lib";
 const PROGRESS_PREVIEW_CODE = `import { Progress } from "quickit-ui";
 
 export function ProgressPreview() {
-  return <Progress value={62} />;
+  return (
+    <div className="w-full max-w-md flex flex-col gap-4">
+      <Progress value={80} color="neutral" aria-label="Progreso general" />
+      <Progress value={65} color="primary" aria-label="Progreso primario" />
+      <Progress value={55} color="success" aria-label="Progreso exitoso" />
+      <Progress value={50} color="danger" aria-label="Progreso de peligro" />
+      <Progress value={45} color="warning" aria-label="Progreso de advertencia" />
+      <Progress value={40} color="info" aria-label="Progreso informativo" />
+    </div>
+  );
 }`;
 function ProgressPreviewCanvas() {
   return <div className="w-full max-w-md flex flex-col gap-4">
-      <Progress value={80} color="neutral" />
-      <Progress value={65} color="primary" />
-      <Progress value={55} color="success" />
-      <Progress value={50} color="danger" />
-      <Progress value={45} color="warning" />
-      <Progress value={40} color="info" />
+      <Progress value={80} color="neutral" aria-label="Progreso general" />
+      <Progress value={65} color="primary" aria-label="Progreso primario" />
+      <Progress value={55} color="success" aria-label="Progreso exitoso" />
+      <Progress value={50} color="danger" aria-label="Progreso de peligro" />
+      <Progress value={45} color="warning" aria-label="Progreso de advertencia" />
+      <Progress value={40} color="info" aria-label="Progreso informativo" />
     </div>;
 }
 export const progressDoc = {
@@ -26,16 +35,16 @@ export const progressDoc = {
     title: "Básico",
     description: "Progress simple con value.",
     preview: <div className="w-full max-w-md flex flex-col gap-3">
-          <Progress value={45} />
-          <Progress value={78} />
+          <Progress value={45} aria-label="Progreso del proceso" />
+          <Progress value={78} aria-label="Progreso de la tarea" />
         </div>,
     code: `import { Progress } from "quickit-ui";
 
 export function ProgressBasico() {
   return (
-    <div className="flex flex-col gap-3">
-      <Progress value={45} />
-      <Progress value={78} />
+    <div className="w-full max-w-md flex flex-col gap-3">
+      <Progress value={45} aria-label="Progreso del proceso" />
+      <Progress value={78} aria-label="Progreso de la tarea" />
     </div>
   );
 }`
@@ -43,21 +52,21 @@ export function ProgressBasico() {
     id: "ejemplos-colores",
     title: "Colores",
     description: "Selecciona color por semántica.",
-    preview: <div className="flex flex-col gap-3">
-          <Progress value={30} color="neutral" />
-          <Progress value={60} color="primary" />
-          <Progress value={45} color="secondary" />
-          <Progress value={80} color="success" />
+    preview: <div className="w-full max-w-md flex flex-col gap-3">
+          <Progress value={30} color="neutral" aria-label="Progreso neutral" />
+          <Progress value={60} color="primary" aria-label="Progreso primario" />
+          <Progress value={45} color="secondary" aria-label="Progreso secundario" />
+          <Progress value={80} color="success" aria-label="Progreso exitoso" />
         </div>,
     code: `import { Progress } from "quickit-ui";
 
 export function ProgressColores() {
   return (
-    <div className="flex flex-col gap-3">
-      <Progress value={30} color="neutral" />
-      <Progress value={60} color="primary" />
-      <Progress value={45} color="secondary" />
-      <Progress value={80} color="success" />
+    <div className="w-full max-w-md flex flex-col gap-3">
+      <Progress value={30} color="neutral" aria-label="Progreso neutral" />
+      <Progress value={60} color="primary" aria-label="Progreso primario" />
+      <Progress value={45} color="secondary" aria-label="Progreso secundario" />
+      <Progress value={80} color="success" aria-label="Progreso exitoso" />
     </div>
   );
 }`
@@ -65,19 +74,19 @@ export function ProgressColores() {
     id: "ejemplos-tamanos",
     title: "Tamaños",
     description: "Altura sm, md, lg.",
-    preview: <div className="flex flex-col gap-3">
-          <Progress value={40} size="sm" />
-          <Progress value={60} size="md" />
-          <Progress value={80} size="lg" />
+    preview: <div className="w-full max-w-md flex flex-col gap-3">
+          <Progress value={40} size="sm" aria-label="Progreso pequeño" />
+          <Progress value={60} size="md" aria-label="Progreso mediano" />
+          <Progress value={80} size="lg" aria-label="Progreso grande" />
         </div>,
     code: `import { Progress } from "quickit-ui";
 
 export function ProgressTamanos() {
   return (
-    <div className="flex flex-col gap-3">
-      <Progress value={40} size="sm" />
-      <Progress value={60} size="md" />
-      <Progress value={80} size="lg" />
+    <div className="w-full max-w-md flex flex-col gap-3">
+      <Progress value={40} size="sm" aria-label="Progreso pequeño" />
+      <Progress value={60} size="md" aria-label="Progreso mediano" />
+      <Progress value={80} size="lg" aria-label="Progreso grande" />
     </div>
   );
 }`

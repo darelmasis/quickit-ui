@@ -4,6 +4,29 @@ import { Progress } from "@/lib";
 import { renderWithProvider } from "./test-utils";
 
 describe("Progress", () => {
+  it("keeps dark neutral and light/dark semantic fills distinguishable", () => {
+    const darkView = renderWithProvider(
+      <>
+        <Progress value={50} />
+        <Progress color="dark" value={50} />
+      </>,
+      { theme: "dark" },
+    );
+    const [darkNeutral, darkColor] = screen.getAllByRole("progressbar");
+
+    expect(darkNeutral.className).toContain("bg-neutral-800");
+    expect(darkNeutral.firstElementChild.className).toContain("bg-neutral-400");
+    expect(darkColor.className).toContain("bg-neutral-100");
+    expect(darkColor.firstElementChild.className).toContain("bg-neutral-950");
+    darkView.unmount();
+
+    renderWithProvider(<Progress color="light" value={50} />);
+    const lightColor = screen.getByRole("progressbar");
+
+    expect(lightColor.className).toContain("bg-neutral-800");
+    expect(lightColor.firstElementChild.className).toContain("bg-neutral-100");
+  });
+
   it("renders with progressbar role", () => {
     renderWithProvider(<Progress value={50} />);
     expect(screen.getByRole("progressbar")).toBeTruthy();

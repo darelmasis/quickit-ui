@@ -158,6 +158,23 @@ describe("enhanced input actions", () => {
     }
   });
 
+  it("keeps number stepper buttons flush with the control edge at responsive sizes", () => {
+    renderWithProvider(
+      <>
+        <Input type="number" numberButtons numberLayout="horizontal" />
+        <Input type="number" numberButtons numberLayout="vertical" />
+      </>,
+    );
+
+    const numberControls = document.querySelectorAll(
+      '[data-slot="input-number"]',
+    );
+    expect(numberControls).toHaveLength(2);
+    numberControls.forEach((control) => {
+      expect(control.className).toContain("sm:px-0");
+    });
+  });
+
   it("renders left and right embedded elements inside the input", () => {
     renderWithProvider(
       <Input

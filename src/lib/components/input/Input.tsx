@@ -215,7 +215,7 @@ const Input = forwardRef(function Input(
     attached: isAttached,
     className: cn(
       className,
-      "flex items-stretch overflow-hidden p-0",
+      "flex items-stretch overflow-hidden p-0 sm:px-0",
       numberFocusWithinClassName,
       resolvedDisabled && "cursor-not-allowed opacity-60",
     ),

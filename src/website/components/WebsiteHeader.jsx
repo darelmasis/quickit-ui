@@ -194,7 +194,7 @@ export default function WebsiteHeader({ activePath }) {
         <a
           href={WEBSITE_ROUTES.landing}
           className="flex items-center shrink-0"
-          aria-label="Ir al inicio de Quickit UI"
+          aria-label={`Ir al inicio de Quickit UI, versión v${version}`}
         >
           <WebsiteLogo className="h-5 w-auto text-neutral-950 dark:text-neutral-50" />
           <span className="ml-2 rounded-full border border-neutral-200 bg-neutral-100 px-2 py-0.5 text-[0.6875rem] font-semibold leading-none text-neutral-600 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300">

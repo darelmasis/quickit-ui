@@ -5,6 +5,34 @@ import { Range } from "@/lib";
 import { renderWithProvider } from "./test-utils";
 
 describe("Range", () => {
+  it("keeps neutral and semantic fills distinguishable in light and dark themes", () => {
+    const darkView = renderWithProvider(
+      <>
+        <Range aria-label="Neutral dark" defaultValue={50} />
+        <Range aria-label="Dark color" color="dark" defaultValue={50} />
+      </>,
+      { theme: "dark" },
+    );
+    const darkNeutral = screen.getByRole("slider", { name: "Neutral dark" });
+    const darkTrack = darkNeutral.parentElement.firstElementChild;
+    const darkColor = screen.getByRole("slider", { name: "Dark color" });
+    const darkColorTrack = darkColor.parentElement.firstElementChild;
+
+    expect(darkTrack.firstElementChild.className).toContain("bg-neutral-400");
+    expect(darkColorTrack.className).toContain("bg-neutral-100");
+    expect(darkColorTrack.firstElementChild.className).toContain("bg-neutral-950");
+    darkView.unmount();
+
+    renderWithProvider(
+      <Range aria-label="Light color" color="light" defaultValue={50} />,
+    );
+    const lightColor = screen.getByRole("slider", { name: "Light color" });
+    const lightTrack = lightColor.parentElement.firstElementChild;
+
+    expect(lightTrack.className).toContain("bg-neutral-800");
+    expect(lightTrack.firstElementChild.className).toContain("bg-neutral-100");
+  });
+
   it("refleja defaultValue en modo no controlado y emite onValueChange", () => {
     const onValueChange = vi.fn();
 

@@ -506,7 +506,7 @@ const Select = forwardRef(function Select(
         <span
           className={cn(
             SELECT_PRIMITIVES.value,
-            !selectedOption && "text-current/55",
+            !selectedOption && "text-current/60",
           )}
         >
           {triggerLabel}

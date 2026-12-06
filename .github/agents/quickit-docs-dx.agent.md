@@ -14,7 +14,7 @@ Hacer que un desarrollador pueda descubrir, instalar, configurar, entender y usa
 
 ## Principio de verdad
 
-La documentación debe reflejar el runtime real de `quickit-ui`. Verifica exports, props, defaults y comportamiento en código fuente y tipos. El manual documenta la versión 1.9.0, pero puede quedar desactualizado respecto al checkout actual.
+La documentación debe reflejar el runtime real de `quickit-ui`. Verifica exports, props, defaults y comportamiento en código fuente y tipos. El manual documenta la versión 1.9.1, pero puede quedar desactualizado respecto al checkout actual.
 
 Nunca inventes una API para completar una página. Si falta información, investiga o marca la brecha.
 
