@@ -1,6 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { QuickitThemeProvider } from "@/lib";
+import WebsiteHeader from "@/website/components/WebsiteHeader";
 import DocsPage from "@/website/sections/DocsPage";
 import { WEBSITE_COMPONENT_GROUPS } from "@/website/docs-metadata";
 import { WEBSITE_THEME_STORAGE_KEY } from "@/website/site-config";
@@ -54,6 +55,31 @@ describe("DocsPage smoke", () => {
       view.unmount();
     }
   }, 30000);
+
+  it("offers an external npm link in the website header", () => {
+    const view = render(
+      <QuickitThemeProvider
+        defaultTheme="light"
+        storageKey={WEBSITE_THEME_STORAGE_KEY}
+      >
+        <WebsiteHeader activePath="/docs" />
+      </QuickitThemeProvider>,
+    );
+
+    const npmLinks = document.querySelectorAll(
+      'a[href="https://www.npmjs.com/package/quickit-ui"]',
+    );
+    expect(npmLinks.length).toBeGreaterThan(0);
+
+    for (const link of npmLinks) {
+      expect(link.getAttribute("target")).toBe("_blank");
+      expect(link.getAttribute("rel")).toContain("noopener");
+      expect(link.getAttribute("aria-label")).toContain("enlace externo");
+      expect(link.textContent.trim()).toBe("npm");
+    }
+
+    view.unmount();
+  });
 
   it("renders every component docs page", async () => {
     const componentSlugs = WEBSITE_COMPONENT_GROUPS.flatMap((group) =>

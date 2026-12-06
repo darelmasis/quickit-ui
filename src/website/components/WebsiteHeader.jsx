@@ -119,6 +119,34 @@ function GithubIcon() {
   );
 }
 
+function ExternalLinkIcon() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      fill="none"
+      className="size-3.5"
+      aria-hidden="true"
+    >
+      <path
+        d="M9 3h4v4m0-4L7 9"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M11 9v4H3V5h4"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+const NPM_PACKAGE_URL = "https://www.npmjs.com/package/quickit-ui";
+
 export default function WebsiteHeader({ activePath }) {
   const { resolvedTheme, setTheme, theme } = useQuickitThemeController();
   const isDark = resolvedTheme === "dark";
@@ -223,6 +251,16 @@ export default function WebsiteHeader({ activePath }) {
               </a>
             )}
           </For>
+          <a
+            href={NPM_PACKAGE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="npm, enlace externo al paquete Quickit UI"
+            className="inline-flex items-center gap-1.5 rounded-md px-3 py-2 text-sm font-medium text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-950 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 dark:text-neutral-400 dark:hover:bg-neutral-900 dark:hover:text-neutral-100"
+          >
+            npm
+            <ExternalLinkIcon />
+          </a>
         </nav>
 
         <div className="ml-auto flex items-center gap-1">
@@ -473,6 +511,16 @@ export default function WebsiteHeader({ activePath }) {
                       </a>
                     )}
                   </For>
+                  <a
+                    href={NPM_PACKAGE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="npm, enlace externo al paquete Quickit UI"
+                    className="flex min-h-10 items-center gap-1.5 rounded-md px-3 text-sm font-medium text-neutral-700 hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary-600 dark:text-neutral-300 dark:hover:bg-neutral-800"
+                  >
+                    npm
+                    <ExternalLinkIcon />
+                  </a>
                 </nav>
 
                 <nav
